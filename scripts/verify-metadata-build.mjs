@@ -76,7 +76,8 @@ const INDEXABLE_CASE_ROUTES = [
   "/artistic-research/public-surface-case/2026-11-26/",
   "/artistic-research/public-surface-case/2026-11-26-between-two-pairs-of-hands/",
   "/artistic-research/public-surface-case/2026-11-27/",
-  "/artistic-research/public-surface-case/2026-11-28/"
+  "/artistic-research/public-surface-case/2026-11-28/",
+  "/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/"
 ];
 const UNCHANGED_NOINDEX_CASE_ROUTE = "/artistic-research/public-surface-case/2026-08-22/";
 const JSON_ENDPOINTS = [
@@ -475,7 +476,7 @@ export async function verifyMetadataBuild({ port, testHooks } = {}) {
   const { expected, findings: robotsFindings } = buildExpectedRouteSet({ pagesDir: PAGES_DIR });
   for (const f of robotsFindings) check(false, "ROBOTS_CONTRACT", "page robots contract unambiguous", f.message);
   const indexableRoutes = [...expected].sort();
-  check(indexableRoutes.length === 56, "INDEXABLE_COUNT", "exactly 56 indexable routes", `${indexableRoutes.length}`);
+  check(indexableRoutes.length === 57, "INDEXABLE_COUNT", "exactly 57 indexable routes", `${indexableRoutes.length}`);
   for (const route of INDEXABLE_CASE_ROUTES) {
     check(expected.has(route), "CASE_INDEXABLE_MEMBER", "authorized case is in the independently derived indexable set", route);
   }
@@ -492,7 +493,7 @@ export async function verifyMetadataBuild({ port, testHooks } = {}) {
   }
 
   await withLocalServer(async (origin, renderRoute) => {
-    // --- 56 indexable routes ---------------------------------------------
+    // --- 57 indexable routes ---------------------------------------------
     for (const route of indexableRoutes) {
       const policy = ROUTE_METADATA_REGISTRY[route];
       const expectedLang = policy ? policy.language : "en";

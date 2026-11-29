@@ -27,9 +27,9 @@ test('homepage retains the four accepted v4 SVGs exactly, including mobile crop 
 function assertReadingLinks(markup: string) {
   // Count all opening anchors before reading attributes or nested text, so
   // a differently formatted duplicate cannot disappear from the contract.
-  assert.equal((markup.match(/<a\b[^>]*>/gi) ?? []).length, 16, 'exactly sixteen reading anchors');
+  assert.equal((markup.match(/<a\b[^>]*>/gi) ?? []).length, 17, 'exactly seventeen reading anchors');
   const anchors = [...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)];
-  assert.equal(anchors.length, 16, 'all reading anchors are closed');
+  assert.equal(anchors.length, 17, 'all reading anchors are closed');
   const links = anchors.map(([, attributes, contents]) => {
     const href = attributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
     assert.ok(href, 'every reading anchor has a quoted href');
@@ -52,10 +52,11 @@ function assertReadingLinks(markup: string) {
     ['/artistic-research/public-surface-case/2026-11-26-between-two-pairs-of-hands/', 'Read Between Two Pairs of Hands · 26 November 2026'],
     ['/artistic-research/public-surface-case/2026-11-27/', 'Read How Taiwan Is Seen · 27 November 2026'],
     ['/artistic-research/public-surface-case/2026-11-28/', 'Read After the Count · 28 November 2026'],
+  ['/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/', 'Read Makes No Difference to Me · 29 November 2026'],
   ]);
 }
 
-test('responsive artwork keeps one set of the sixteen approved reading links', () => {
+test('responsive artwork keeps one set of the seventeen approved reading links', () => {
   assertReadingLinks(source);
 });
 
@@ -64,7 +65,7 @@ test('reading-link contract rejects duplicates with extra attributes or nested t
   const extraAttributes = first.replace('<a href=', '<a class="duplicate" href=');
   const nestedText = first.replace('18 August 2026: the first reading', '<span>18 August 2026: the first reading</span>');
   for (const duplicate of [extraAttributes, nestedText]) {
-    assert.throws(() => assertReadingLinks(source + duplicate), /exactly sixteen reading anchors/);
+    assert.throws(() => assertReadingLinks(source + duplicate), /exactly seventeen reading anchors/);
   }
   const second = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/g)![1];
   assert.throws(() => assertReadingLinks(source.replace(second, extraAttributes)));
@@ -101,7 +102,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-08-18', '2026-09-19', '2026-10-04', '2026-10-18', '2026-11-15', '2026-11-18', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-26', '2026-11-26', '2026-11-27', '2026-11-28'];
+  const dates = ['2026-08-18', '2026-09-19', '2026-10-04', '2026-10-18', '2026-11-15', '2026-11-18', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-26', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29'];
   assert.deepEqual([...source.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)].map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
   const label = date => format.format(new Date(date));
@@ -210,4 +211,19 @@ test('After the Count has one homepage cover, a text-only research entry, and fi
   assert.ok(article.includes('11:29 p.m. Taiwan time'));
   assert.equal(XMLValidator.validate(svg), true);
   assert.deepEqual([...article.matchAll(/<li id="(s[1-5])">/g)].map(match => match[1]), ['s1','s2','s3','s4','s5']);
+});
+
+test('Makes No Difference to Me uses one homepage cover and an independent text-only article', () => {
+  const route = '/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/';
+  const asset = '/assets/public-surface-case/makes-no-difference-to-me/cover.png';
+  const research = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+  const article = readFileSync(new URL('../src/data/public-surface-case/makes-no-difference-to-me/rendered-body.en.html', import.meta.url), 'utf8');
+  const cover = readFileSync(new URL('../public' + asset, import.meta.url));
+  assert.equal(source.split(asset).length - 1, 1);
+  assert.ok(research.includes(route) && !research.includes(asset));
+  assert.ok(!/<(?:img|svg)\b/.test(article));
+  assert.ok(article.includes('NT$6.85 billion'));
+  assert.ok(article.includes('More than 7.4 million people voted yes.'));
+  assert.ok(article.includes('Sources</h2>'));
+  assert.equal(cover.toString('ascii', 1, 4), 'PNG');
 });

@@ -256,6 +256,12 @@ The count settles who won in Yunlin, Taoyuan, and Taipei. A flashlight at a 1977
 
 [Enter Public Surface Case — After the Count](/artistic-research/public-surface-case/2026-11-28/)
 
+#### 29 November 2026 — Makes No Difference to Me
+
+A fisherman at the harbor, a joke after the 2018 referendums, and a baby who has something to say.
+
+[Enter Public Surface Case — Makes No Difference to Me](/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/)
+
 ## Exhibition or Presentation Version
 
 If presented in an art context, the work does not need to be separated from the website or repository.

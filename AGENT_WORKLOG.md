@@ -373,3 +373,9 @@ Agent: Gary (OpenAI). Added the approved English reading, its homepage-only cove
 Validation: 328 focused tests passed. The local Cloudflare build stopped at an environment network-interface error; full Site CI is pending.
 
 Follow-up: Added a keyboard skip link before navigation on the 28 November reading. 328 focused checks passed.
+
+### 2026-11-29: Add Makes No Difference to Me
+
+Agent: Gary (OpenAI). Added the independent English reading, its homepage cover, and a text-only Artistic Research entry. Updated the route and its checks.
+
+Validation: Astro build and focused route and layout checks passed. Full CI and review pending.
