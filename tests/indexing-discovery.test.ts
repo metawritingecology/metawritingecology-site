@@ -1672,6 +1672,7 @@ test("forbidden origins: functional URLs flagged, prose platform names are not",
 
 test("canonical parity: eligible pages use BaseLayout or the exact standalone metadata contracts", () => {
   const standalone = new Set([
+    "/artistic-research/public-slice/2026-11-28/",
     "/artistic-research/public-surface-case/2026-08-18/",
     "/artistic-research/public-surface-case/2026-09-19/",
     "/artistic-research/public-surface-case/2026-10-04/",
@@ -1909,10 +1910,10 @@ test("classifyRobots: duplicate name/content WITHIN one meta tag fails closed (n
   );
 });
 
-test("buildExpectedRouteSet: real repo yields 57 routes, includes /about/, excludes prototype/interactive/404", () => {
+test("buildExpectedRouteSet: real repo yields 58 routes, includes /about/, excludes prototype/interactive/404", () => {
   const { expected, findings } = buildExpectedRouteSet({ pagesDir: DEFAULT_PAGES_DIR });
   assert.deepEqual(findings, [], `unexpected robots findings: ${findings.map((f) => f.message).join("; ")}`);
-  assert.equal(expected.size, 57);
+  assert.equal(expected.size, 58);
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-08-18/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-09-19/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-10-04/"));

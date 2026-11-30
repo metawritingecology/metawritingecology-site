@@ -1,0 +1,188 @@
+---
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import SchemaJsonLd from "../../../components/SchemaJsonLd.astro";
+import { resolvePublicMetadata, buildJsonLd, APPROVED_PRODUCTION_ORIGIN } from "../../../lib/publicMetadata";
+import "../../../styles/global.css";
+
+const siteOrigin = (Astro.site ?? new URL(APPROVED_PRODUCTION_ORIGIN)).origin;
+const publicMetadata = resolvePublicMetadata({
+  route: Astro.url.pathname,
+  title: "Public Slice 02: The Work Between the Slices",
+  description: "A record of relative AI use through 28 November 2026, alongside selected public work.",
+  siteOrigin
+});
+const jsonLd = buildJsonLd(publicMetadata, siteOrigin);
+---
+<!doctype html>
+<html lang={publicMetadata.language}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{publicMetadata.title}</title>
+  <meta name="description" content={publicMetadata.description} />
+  <link rel="canonical" href={publicMetadata.canonicalUrl} />
+  {jsonLd && <SchemaJsonLd data={jsonLd} />}
+</head>
+<body>
+<SiteHeader articleShell />
+<main class="usage-slice"><p class="eyebrow">Artistic Research / Public Slice 02</p><h1>The work between the slices</h1><p class="sub">Record through 28 November 2026 · UTC</p>
+<section class="story" aria-labelledby="work"><div><h2 id="work">Picking up where July stopped</h2><p>The July slice put writing, publication, and recorded AI use next to each other. This time the record of use rose more visibly than the amount of new writing. To see what changed, it helps to look at the work that never became a new page.</p></div><aside class="aside"><p><a href="/artistic-research/public-slice/2026-07-31/">Read the July slice</a><br>July is shown at its recorded level on the same scale as the later months.</p></aside></section>
+<figure class="panel" aria-labelledby="chart" aria-describedby="chartnote"><h2 id="chart">Recorded AI use by month</h2>
+<svg class="monthly-line" viewBox="0 0 438 205" role="img" aria-labelledby="series-title series-desc"><title id="series-title">Relative recorded AI use, July to November 2026</title><desc id="series-desc">The five monthly points share a linear scale. Recorded use rose from July to September, fell in October, then reached its highest point by 28 November.</desc>
+<text x="77" y="17" class="svg-axis">Relative recorded use</text>
+<line x1="77" y1="37" x2="396" y2="37" class="svg-grid"/>
+<line x1="77" y1="74" x2="396" y2="74" class="svg-grid"/>
+<line x1="77" y1="111" x2="396" y2="111" class="svg-grid"/>
+<line x1="77" y1="148" x2="396" y2="148" class="svg-grid"/>
+<polyline fill="none" class="svg-series" points="77,139.88 156,126.43 236,94.51 316,119.83 396,37.00"/>
+<circle cx="77" cy="139.88" r="3" class="svg-dot"/><text x="77" y="177" text-anchor="middle" class="svg-axis">Jul</text>
+<circle cx="156" cy="126.43" r="3" class="svg-dot"/><text x="156" y="177" text-anchor="middle" class="svg-axis">Aug</text>
+<circle cx="236" cy="94.51" r="3" class="svg-dot"/><text x="236" y="177" text-anchor="middle" class="svg-axis">Sep</text>
+<circle cx="316" cy="119.83" r="3" class="svg-dot"/><text x="316" y="177" text-anchor="middle" class="svg-axis">Oct</text>
+<circle cx="396" cy="37.00" r="4" class="svg-dot partial"/><text x="396" y="177" text-anchor="middle" class="svg-axis">Nov*</text>
+</svg><figcaption id="chartnote">July retains the figure from the first slice. August to November come from the later export. All five points use the same scale, but the records may not cover the same activity. * November ends on the 28th (UTC). The chart does not measure AI use in individual works.</figcaption></figure>
+<section class="worknote" aria-label="Reading the chart and the work behind it">
+<p>Recorded use rose from July to September, fell in October, and reached its highest point by 28 November. The chart tracks recorded use, not how much it helped.</p>
+<p>Much of that time went into organizing existing material, including parts of an unfinished novel in the overflow, and writing code for mobile devices and backup systems. Some work continued without triggering the existing stopping rules. A later review showed how little that extra work had added. The pieces below are a selection of what was already public, not a full account of those months.</p>
+</section>
+<section class="public" aria-labelledby="gallery-title"><h2 id="gallery-title">Public time slices</h2><p>Selected works from the site archive.</p><h3>Public Surface Cases</h3><ul class="gallery"><li><a href="/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/makes-no-difference-to-me/cover.png" alt="" loading="lazy" decoding="async"></div><span>Makes No Difference to Me</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-28/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/after-the-count/cover.svg" alt="" loading="lazy" decoding="async"></div><span>After the Count</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-27/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/how-taiwan-is-seen/cover.svg" alt="" loading="lazy" decoding="async"></div><span>How Taiwan Is Seen</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-26-between-two-pairs-of-hands/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/between-two-pairs-of-hands/cover.svg" alt="" loading="lazy" decoding="async"></div><span>Between Two Pairs of Hands</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-26/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/2026-11-26/balance-cover.svg" alt="" loading="lazy" decoding="async"></div><span>Neutrality Is Not the Middle</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-23/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/2026-11-23/convergence-cover.svg" alt="" loading="lazy" decoding="async"></div><span>After the Votes Are Counted</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-22/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/2026-11-22/ballot-cover.svg" alt="" loading="lazy" decoding="async"></div><span>The Name on the Ballot</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-21/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/2026-11-21/harbour-projection.webp" alt="" loading="lazy" decoding="async"></div><span>The City Between Shows</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-18/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/2026-11-18/beiyang-platform.png" alt="" loading="lazy" decoding="async"></div><span>The Beiyang Government, Reassembled</span></a></li><li><a href="/artistic-research/public-surface-case/2026-11-15/"><div class="tile-art" aria-hidden="true"><img src="/assets/public-surface-case/2026-11-15/guandu-ribbons.png" alt="" loading="lazy" decoding="async"></div><span>From Formosa to Guandu</span></a></li><li><a href="/artistic-research/public-surface-case/2026-10-18/"><div class="tile-art" aria-hidden="true"><svg class="history-art" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="250 215 1170 505" width="1170" height="505" preserveAspectRatio="xMidYMid meet">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#9bbfc1" stroke-width="1.7" opacity=".76">
+<path d="M254 238H573M667 238H903M957 280V205H1148M1098 250V271H1075M910 314H992M1136 314H1166M1260 238V253M1339 326H1367V347H1342M1149 511H1177M1358 452V527M1392 511H1426M319 535H344M319 535V724M254 684H344M537 752H1358M1071 686V755M999 532V666M1039 523V668"/>
+<path d="M321 254V511M321 551V682" stroke-dasharray="8 9"/>
+</g>
+<g stroke="#c5addf" stroke-width="1.7" opacity=".75">
+<path d="M1122 181H1151M1151 174V264M992 653H1071M1330 576V752M1280 698H1392"/>
+<path d="M1195 698H1268" stroke-dasharray="9 10"/>
+</g>
+<g stroke="#d6b16f" stroke-width="2" opacity=".9">
+<path d="M291 523V205H574M1183 205H1392V484M1095 752H1330V698M254 724H1005"/>
+</g>
+<g stroke="#645746" stroke-width="1.2" opacity=".4">
+<path d="M259 256V678M469 752H551M551 741V758M1123 175V294M1151 370V510M1260 620V643M1392 486V500M1349 336H1383"/>
+</g>
+<g stroke="#e8c584" stroke-width="2.2">
+<path d="M344 724V557L340 552L344 546H890L894 552L889 557V724M344 557H889M344 639H889M344 546H889"/>
+<path d="M344 546L381 474H409L436 546M381 474V460M409 474V460M381 465H409M380 473H409"/>
+<path d="M437 546L495 424H575M650 424H744L798 546M798 546L829 475H857L889 546M829 475V461M857 475V461M829 465H857"/>
+<path d="M460 496V414H477V459M459 414H478M461 414V403H476V414M765 467V422H779V498M763 422H781V415H763Z"/>
+<path d="M497 424V418M552 424V415M658 423L735 373L739 363M681 393V437M712 385V438M725 390L738 415M694 401L715 414M722 425V432"/>
+<path d="M550 546L579 389M646 389L671 546M579 389L596 385H625L646 390M580 389V372L576 367L585 363V294L581 289L585 284V275L589 273C589 256 596 246 606 242M623 242C634 246 641 256 641 273L644 275V285L647 289L642 295V363L647 367L645 373V390"/>
+<path d="M581 289L599 283H625L647 289M585 295L599 290H625L642 295M585 362L599 357H625L642 363M577 367L599 361H626L647 367M581 373L599 367H626L645 373M599 367V386M626 367V386"/>
+<path d="M589 273L599 270H625L641 273M585 284L599 281H625L644 285M599 271V283M625 271V283M599 291V358M625 291V358"/>
+<path d="M599 270C599 256 601 248 607 243H620C625 249 625 259 625 270M606 242C607 236 602 231 604 225C605 218 608 215 613 212C619 215 624 220 624 226C624 232 620 236 622 242ZM614 212V173M611 190H617M614 199L610 207L614 212L618 207Z"/>
+<path d="M605 348V310C605 296 622 294 622 310V348Z"/>
+<path d="M550 546L572 530Q587 519 582 501L579 499L611 481L643 499L639 501Q637 520 652 530L671 546M581 501H641M605 479L611 475V467M610 473L615 477"/>
+<circle cx="611" cy="522" r="14"/>
+<path d="M557 539L556 530Q550 525 556 518Q562 523 559 529L562 537M661 539L660 529Q654 524 660 517Q667 522 665 530L668 539"/>
+<path d="M435 557V706H433V724M447 557V706H449V724M435 567H447M433 706H449"/>
+<path d="M552 557V706H550V724M564 557V706H566V724M552 567H564M550 706H566"/>
+<path d="M666 557V706H664V724M678 557V706H680V724M666 567H678M664 706H680"/>
+<path d="M785 557V706H783V724M797 557V706H799V724M785 567H797M783 706H799"/>
+<path d="M380 544V518L378 517L393 509L407 517L404 519V544M379 518H406M386 541V526Q393 519 400 526V541Z"/>
+<path d="M489 544V510L487 509L502 501L516 509L513 511V544M488 510H515M495 541V518Q502 511 509 518V541Z"/>
+<path d="M712 544V510L710 509L725 501L739 509L736 511V544M711 510H738M718 541V518Q725 511 732 518V541Z"/>
+<path d="M829 544V518L827 517L842 509L856 517L853 519V544M828 518H855M835 541V526Q842 519 849 526V541Z"/>
+<path d="M489 637V594Q489 584 502 583Q515 584 515 594V637Z"/>
+<path d="M712 637V594Q712 584 725 583Q738 584 738 594V637Z"/>
+<path d="M599 638V596Q599 583 611 583Q624 583 624 596V638ZM380 637V587Q393 584 405 587V637ZM829 637V587Q842 584 854 587V637Z"/>
+<path d="M374 724V681C374 655 412 655 412 681V724"/>
+<path d="M483 724V681C483 655 521 655 521 681V724"/>
+<path d="M706 724V681C706 655 744 655 744 681V724"/>
+<path d="M822 724V681C822 655 860 655 860 681V724"/>
+<path d="M585 724V679C585 645 637 645 637 679V724"/>
+</g>
+<g stroke="#e8c584" stroke-width="2.2">
+<path d="M928 346C951 337 958 322 972 297C989 267 1007 247 1039 248C1072 247 1089 271 1101 296C1114 325 1120 336 1144 346C1145 356 1124 359 1103 353C1085 347 1068 339 1040 339C1011 338 989 347 966 353C947 359 932 355 928 346Z"/>
+<path d="M937 343C964 330 967 299 991 276M1074 259C1098 278 1103 329 1140 345M1054 339L1060 299M1065 340L1067 300M1065 271L1068 258"/>
+<circle cx="1065" cy="286" r="15"/><circle cx="1065" cy="286" r="10"/>
+<path transform="rotate(0 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(30 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(60 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(90 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(120 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(150 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(180 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(210 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(240 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(270 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(300 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<path transform="rotate(330 1259 336)" d="M1251 303Q1249 285 1259 266Q1269 286 1267 303"/>
+<circle cx="1259" cy="336" r="34"/>
+<path d="M1039 525C1035 484 1027 425 1073 391C1060 410 1063 430 1062 440C1077 433 1098 430 1111 443C1090 439 1082 451 1070 463C1055 478 1048 472 1039 525Z"/>
+<path d="M1039 525C1023 495 988 475 940 476C959 447 994 444 1018 465C1034 480 1038 499 1039 525M940 476C964 458 1005 461 1036 506M1039 524C1040 489 1052 454 1080 442M1039 487C1026 458 1013 442 996 426M1038 480L1005 421M1039 467L1019 419"/>
+<circle cx="992" cy="424" r="4"/><circle cx="1004" cy="418" r="4"/><circle cx="1018" cy="416" r="4"/>
+</g><g stroke="#9bbfc1" stroke-width="2.2">
+<path d="M1039 525V652M1039 582C1051 541 1074 515 1108 489C1093 532 1070 555 1039 582ZM1040 578L1107 490"/>
+</g>
+<g stroke="#e8c584" stroke-width="2.2">
+<path d="M1179 512C1195 472 1229 444 1268 443C1308 444 1344 471 1358 512Q1336 504 1311 512Q1272 507 1234 512Q1207 503 1179 512ZM1234 512C1239 486 1249 462 1268 443C1291 461 1309 485 1311 512M1268 443V432M1268 512V599C1268 625 1242 621 1242 601V597"/>
+<path d="M1098 602C1111 588 1127 581 1145 581C1163 581 1179 588 1193 602C1198 659 1181 701 1145 715C1109 702 1090 658 1098 602ZM1145 581V715M1106 635Q1121 621 1135 635Q1123 652 1106 635ZM1154 635Q1169 621 1183 635Q1170 650 1154 635ZM1144 644L1136 667H1149M1132 685H1157"/>
+</g></g></svg></div><span>When History Returns to the Street</span></a></li></ul></section>
+</main>
+<SiteFooter articleShell />
+</body></html>
+<style>
+a:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.usage-slice{--panel:#1a211b;--mute:#b6b7a9;--line:#3c473d;--head:#e1e8db;--b:#86b59a;padding-block:62px 72px}
+h1,h2{color:var(--head);line-height:1.16;font-weight:600;margin:0}
+h1{font-size:clamp(2.45rem,6.4vw,4.65rem);letter-spacing:-.058em;max-width:14ch;text-wrap:balance}
+h2{font-size:1.3rem;letter-spacing:-.016em}
+.sub,figcaption{color:var(--mute)}
+.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--b);font-weight:650;margin:0 0 15px}
+.sub{margin:16px 0 0;font-size:.9rem}
+.story{display:grid;grid-template-columns:1fr .45fr;gap:clamp(18px,6vw,70px);margin:54px 0 46px;align-items:start}
+.story p{margin:14px 0 0}
+.aside{border-left:1px solid var(--line);padding-left:20px;font-size:.89rem}
+.aside p{margin:0}
+.panel{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(17px,4vw,34px)}
+figcaption{font-size:.8rem;margin-top:18px}
+.public{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.public ul{padding-left:1.2rem}
+.public li{margin:.35rem 0}
+@media(max-width:650px){.usage-slice{padding-top:44px}
+.story{grid-template-columns:1fr;margin:36px 0;gap:18px}
+.aside{padding-left:13px}}
+@media print{:root{color-scheme:light;--bg:white;--panel:#f4f5f1;--ink:#202820;--head:#202820;--mute:#414c41;--line:#aab4aa}
+*{print-color-adjust:exact}
+a{color:#334d3d}}
+.worknote{margin:45px 0 0;max-width:64ch}
+.worknote p{margin:12px 0 0}
+.monthly-line{display:block;width:100%;height:auto;margin:12px 0 0;overflow:visible}
+.svg-axis{fill:var(--mute);font-size:12px}
+.svg-grid{stroke:var(--line);stroke-width:1}
+.svg-series{stroke:var(--b);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.svg-dot{fill:var(--b);stroke:var(--panel);stroke-width:1.4}
+.svg-dot.partial{fill:var(--panel);stroke:var(--b);stroke-width:1.8}
+.public h3{font-size:.83rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:24px 0 10px}
+.public .gallery{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0}
+.public .gallery li{margin:0;min-width:0}
+.gallery a{height:100%;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:9px;overflow:hidden;text-decoration:none;color:var(--head);background:var(--panel);line-height:1.35;font-size:.94rem}
+.gallery a:hover{border-color:var(--b)}
+.gallery a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.gallery a span{padding:11px 12px 13px;overflow-wrap:break-word}
+.tile-art{aspect-ratio:16/10;background:#141815;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.tile-art img,.tile-art svg{width:100%;height:100%;display:block;object-fit:contain;max-height:100%}
+.tile-art svg{max-width:100%;min-height:0}
+@media(max-width:710px){.public .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.gallery a span{padding:9px;font-size:.83rem}}
+.usage-slice{padding-top:54px}
+h1{font-size:clamp(2rem,5.2vw,3.55rem);letter-spacing:-.05em}
+h2{font-size:1.16rem}
+.monthly-line{max-width:690px;margin:9px auto 0}
+.svg-series{stroke-width:1.45}
+.svg-dot{r:2.65px;stroke-width:1}
+.svg-dot.partial{r:3.4px;stroke-width:1.35}
+.svg-grid{stroke-width:.75}
+@media(max-width:650px){.usage-slice{padding-top:40px}}
+.story{grid-template-columns:minmax(0,1fr) minmax(0,.45fr)}
+.story>div{max-width:64ch}
+.panel,.public{min-width:0}
+.monthly-line{max-width:690px}
+.public .gallery{gap:18px}
+@media(max-width:710px){.public .gallery{gap:11px}}
+@media(max-width:650px){.story{grid-template-columns:minmax(0,1fr)}
+.panel{padding-inline:12px}
+.svg-axis{font-size:15px}}
+</style>

@@ -63,6 +63,7 @@ const PROTOTYPE_ROUTE = "/language-pressure-test-lab-prototype/";
 const NOT_FOUND_PROBE = "/package-d-metadata-verifier-404-probe/";
 // Exact authorized promotions, independent of the registry and total count.
 const INDEXABLE_CASE_ROUTES = [
+  "/artistic-research/public-slice/2026-11-28/",
   "/artistic-research/public-surface-case/2026-08-18/",
   "/artistic-research/public-surface-case/2026-09-19/",
   "/artistic-research/public-surface-case/2026-10-04/",
