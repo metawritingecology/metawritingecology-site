@@ -15,7 +15,7 @@ const publicMetadata = resolvePublicMetadata({
 const jsonLd = buildJsonLd(publicMetadata, siteOrigin);
 ---
 <!doctype html>
-<html lang={publicMetadata.language}>
+<html lang={publicMetadata.language} class="usage-slice-page">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,8 +25,9 @@ const jsonLd = buildJsonLd(publicMetadata, siteOrigin);
   {jsonLd && <SchemaJsonLd data={jsonLd} />}
 </head>
 <body>
+<a class="skip" href="#article">Skip to article</a>
 <SiteHeader articleShell />
-<main class="usage-slice"><p class="eyebrow">Artistic Research / Public Slice 02</p><h1>The work between the slices</h1><p class="sub">Record through 28 November 2026 · UTC</p>
+<main id="article" tabindex="-1" class="usage-slice"><p class="eyebrow">Artistic Research / Public Slice 02</p><h1>The work between the slices</h1><p class="sub">Record through 28 November 2026 · UTC</p>
 <section class="story" aria-labelledby="work"><div><h2 id="work">Picking up where July stopped</h2><p>The July slice put writing, publication, and recorded AI use next to each other. This time the record of use rose more visibly than the amount of new writing. To see what changed, it helps to look at the work that never became a new page.</p></div><aside class="aside"><p><a href="/artistic-research/public-slice/2026-07-31/">Read the July slice</a><br>July is shown at its recorded level on the same scale as the later months.</p></aside></section>
 <figure class="panel" aria-labelledby="chart" aria-describedby="chartnote"><h2 id="chart">Recorded AI use by month</h2>
 <svg class="monthly-line" viewBox="0 0 438 205" role="img" aria-labelledby="series-title series-desc"><title id="series-title">Relative recorded AI use, July to November 2026</title><desc id="series-desc">The five monthly points share a linear scale. Recorded use rose from July to September, fell in October, then reached its highest point by 28 November.</desc>
@@ -124,6 +125,8 @@ const jsonLd = buildJsonLd(publicMetadata, siteOrigin);
 <SiteFooter articleShell />
 </body></html>
 <style>
+body > a.skip{position:absolute;left:-10000px}
+body > a.skip:focus{left:12px;top:12px;z-index:10;background:var(--surface);color:var(--text);padding:8px;outline:2px solid var(--accent);outline-offset:4px}
 a:focus-visible{outline:2px solid var(--b);outline-offset:4px}
 .usage-slice{--panel:#1a211b;--mute:#b6b7a9;--line:#3c473d;--head:#e1e8db;--b:#86b59a;padding-block:62px 72px}
 h1,h2{color:var(--head);line-height:1.16;font-weight:600;margin:0}
@@ -144,9 +147,28 @@ figcaption{font-size:.8rem;margin-top:18px}
 @media(max-width:650px){.usage-slice{padding-top:44px}
 .story{grid-template-columns:1fr;margin:36px 0;gap:18px}
 .aside{padding-left:13px}}
-@media print{:root{color-scheme:light;--bg:white;--panel:#f4f5f1;--ink:#202820;--head:#202820;--mute:#414c41;--line:#aab4aa}
-*{print-color-adjust:exact}
-a{color:#334d3d}}
+@media print {
+  :global(html.usage-slice-page) {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #f6f6f4;
+    --text: #202820;
+    --muted: #414c41;
+    --line: #aab4aa;
+    --accent: #264735;
+    --link: #244533;
+    --link-hover: #1e3b2a;
+  }
+  .usage-slice {
+    --panel: #f4f5f1;
+    --head: #202820;
+    --mute: #414c41;
+    --line: #aab4aa;
+    --b: #315b46;
+    print-color-adjust: exact;
+  }
+  body > a.skip { display: none; }
+}
 .worknote{margin:45px 0 0;max-width:64ch}
 .worknote p{margin:12px 0 0}
 .monthly-line{display:block;width:100%;height:auto;margin:12px 0 0;overflow:visible}
