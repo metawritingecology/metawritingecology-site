@@ -477,7 +477,7 @@ export async function verifyMetadataBuild({ port, testHooks } = {}) {
   const { expected, findings: robotsFindings } = buildExpectedRouteSet({ pagesDir: PAGES_DIR });
   for (const f of robotsFindings) check(false, "ROBOTS_CONTRACT", "page robots contract unambiguous", f.message);
   const indexableRoutes = [...expected].sort();
-  check(indexableRoutes.length === 57, "INDEXABLE_COUNT", "exactly 57 indexable routes", `${indexableRoutes.length}`);
+  check(indexableRoutes.length === 58, "INDEXABLE_COUNT", "exactly 58 indexable routes", `${indexableRoutes.length}`);
   for (const route of INDEXABLE_CASE_ROUTES) {
     check(expected.has(route), "CASE_INDEXABLE_MEMBER", "authorized case is in the independently derived indexable set", route);
   }
