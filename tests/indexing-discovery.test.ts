@@ -1911,10 +1911,10 @@ test("classifyRobots: duplicate name/content WITHIN one meta tag fails closed (n
   );
 });
 
-test("buildExpectedRouteSet: real repo yields 59 routes, includes /about/, excludes prototype/interactive/404", () => {
+test("buildExpectedRouteSet: real repo yields 61 routes, includes /about/, excludes prototype/interactive/404", () => {
   const { expected, findings } = buildExpectedRouteSet({ pagesDir: DEFAULT_PAGES_DIR });
   assert.deepEqual(findings, [], `unexpected robots findings: ${findings.map((f) => f.message).join("; ")}`);
-  assert.equal(expected.size, 59);
+  assert.equal(expected.size, 61);
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-08-18/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-09-19/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-10-04/"));

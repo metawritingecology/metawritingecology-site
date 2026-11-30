@@ -391,3 +391,7 @@ Inventory: no open PRs; prior slice and related editorial branches are merged. V
 Agent: Gary (OpenAI). Added the English article, its homepage cover, and the Artistic Research entry. Updated the date-based route and its checks.
 
 Validation: Static preview built; 331 focused tests passed. Site CI pending.
+
+### 2026-11-30: The First Northern Championships
+
+Added the fictional poster, its homepage and Artistic Research entries, and a static return-date teaser.

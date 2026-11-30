@@ -274,6 +274,12 @@ An election-night chronicle of old names, new countries, and borders still being
 
 [Enter Public Surface Case — The First Year of Several Countries](/artistic-research/public-surface-case/2026-11-30/)
 
+#### The First Northern Championships
+
+A fictional competition inspired by the aftermath of Taiwan’s local elections.
+
+[Enter Public Surface Case — The First Northern Championships](/artistic-research/public-surface-case/the-first-northern-championships/)
+
 ## Exhibition or Presentation Version
 
 If presented in an art context, the work does not need to be separated from the website or repository.

@@ -49,7 +49,7 @@ const INTERACTIVE = "/public-surface-map/interactive/";
 const EXPANDED = "/public-surface-map/expanded/";
 
 // The two noindex interactive previews. Every other registered route is one of
-// the 59 indexable routes.
+// the 61 indexable routes.
 const NOINDEX_PREVIEWS = [INTERACTIVE, EXPANDED];
 // An explicit technical metadata scope; no genre is inferred for these pages.
 const CASE_ROUTES = [
@@ -69,7 +69,9 @@ const CASE_ROUTES = [
   "/artistic-research/public-surface-case/2026-11-27/",
   "/artistic-research/public-surface-case/2026-11-28/",
   "/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/",
-  "/artistic-research/public-surface-case/2026-11-30/"
+  "/artistic-research/public-surface-case/2026-11-30/",
+  "/artistic-research/public-surface-case/the-first-northern-championships/",
+  "/northern-championships-registration/"
 ];
 const registeredRoutes = getRegisteredRoutes();
 const indexableRegistered = registeredRoutes.filter((r) => !NOINDEX_PREVIEWS.includes(r));
@@ -93,8 +95,8 @@ test("approved production origin equals Package C PRODUCTION_ORIGIN", () => {
 
 // --- 1 / 3: registration count and cardinality -----------------------------
 
-test("registry has exactly 59 indexable routes and 2 interactive noindex routes", () => {
-  assert.equal(indexableRegistered.length, 59);
+test("registry has exactly 61 indexable routes and 2 interactive noindex routes", () => {
+  assert.equal(indexableRegistered.length, 61);
   for (const route of NOINDEX_PREVIEWS) {
     const policy = getRoutePolicy(route);
     assert.ok(policy, route);
@@ -105,8 +107,8 @@ test("registry has exactly 59 indexable routes and 2 interactive noindex routes"
     assert.equal(policy.structuredData.type, "WebPage", route);
     assert.equal(policy.language, "en", route);
   }
-  // total registered = 61
-  assert.equal(registeredRoutes.length, 61);
+  // total registered = 63
+  assert.equal(registeredRoutes.length, 63);
   // Each noindex preview is registered exactly once.
   for (const route of NOINDEX_PREVIEWS) {
     assert.equal(registeredRoutes.filter((r) => r === route).length, 1, route);

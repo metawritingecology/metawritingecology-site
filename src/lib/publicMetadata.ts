@@ -230,6 +230,8 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/artistic-research/public-surface-case/2026-11-28/": casePage(),
   "/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/": casePage(),
   "/artistic-research/public-surface-case/2026-11-30/": casePage(),
+  "/artistic-research/public-surface-case/the-first-northern-championships/": casePage(),
+  "/northern-championships-registration/": casePage(),
   "/atlas/": en(),
   "/boundary-preserving-use-conditions/": en(),
   "/boundary/": en(),
