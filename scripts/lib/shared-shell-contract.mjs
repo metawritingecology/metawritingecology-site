@@ -3,6 +3,7 @@ export const DATED_SHELL_ROUTES = [
   '/artistic-research/public-slice/2026-07-25/',
   '/artistic-research/public-slice/2026-07-31/',
   '/artistic-research/public-slice/2026-08-07/',
+  '/artistic-research/public-slice/2026-11-28/',
   '/artistic-research/public-surface-case/2026-08-18/',
   '/artistic-research/public-surface-case/2026-08-22/',
   '/artistic-research/public-surface-case/2026-09-19/',
@@ -60,7 +61,8 @@ export function assertShellCounts(counts, { present, dated }, route) {
   }
   if (counts.printMarkers !== (dated ? 2 : 0)) throw new Error(`${route}: dated print marker count ${counts.printMarkers}`);
   if (dated) {
-    const withoutArticleFooter = route.includes('/2026-10-04') ||
+    const withoutArticleFooter = route === '/artistic-research/public-slice/2026-11-28/' ||
+      route.includes('/2026-10-04') ||
       route === '/artistic-research/public-surface-case/2026-11-18/' ||
       route === '/artistic-research/public-surface-case/2026-11-21/' ||
       route === '/artistic-research/public-surface-case/2026-11-22/' ||

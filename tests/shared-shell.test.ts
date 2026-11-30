@@ -12,6 +12,7 @@ const approvedDatePresentation=JSON.parse(read('tests/fixtures/dated-shell-date-
 test('shell route coverage is the approved dated routes and two preserved exceptions',()=>{
  assert.deepEqual(DATED_SHELL_ROUTES,[
   '/artistic-research/public-slice/2026-07-25/','/artistic-research/public-slice/2026-07-31/','/artistic-research/public-slice/2026-08-07/',
+  '/artistic-research/public-slice/2026-11-28/',
   '/artistic-research/public-surface-case/2026-08-18/','/artistic-research/public-surface-case/2026-08-22/','/artistic-research/public-surface-case/2026-09-19/',
   '/artistic-research/public-surface-case/2026-10-04/','/artistic-research/public-surface-case/2026-10-04-revisited/',
   '/artistic-research/public-surface-case/2026-10-18/',
@@ -85,6 +86,12 @@ test('rendered shell counter recognizes real markup, boolean attrs and quoted an
  assertShellCounts(shellCounts(valid),{present:true,dated:false},'/');
  assertShellCounts(shellCounts(valid.replace('<header','<header data-description="x > y"')),{present:true,dated:false},'/');
  assertShellCounts(shellCounts(valid.replace('<header ','<header data-article-shell ').replace('<footer ','<footer data-article-shell ')+'<footer role="note">Original article boundary</footer>'),{present:true,dated:true},'/dated');
+});
+test('the second usage slice has the dated site shell without a separate article footer',()=>{
+ const route='/artistic-research/public-slice/2026-11-28/';
+ const html=valid.replace('<header ','<header data-article-shell ').replace('<footer ','<footer data-article-shell ');
+ assertShellCounts(shellCounts(html),{present:true,dated:true},route);
+ assert.throws(()=>assertShellCounts(shellCounts(html+'<footer role="note">Unexpected article footer</footer>'),{present:true,dated:true},route),/original article footer count/);
 });
 test('rendered shell counter rejects missing/duplicate shells and ignores script/comment spoofs',()=>{
  for(const s of [valid+valid,valid.replace('class="site-footer"','data-class="site-footer"'),valid.replace('class="site-nav"','class="site-nav-copy"')]) assert.throws(()=>assertShellCounts(shellCounts(s),{present:true,dated:false},'/'));

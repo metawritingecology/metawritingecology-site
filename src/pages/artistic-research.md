@@ -172,6 +172,12 @@ Public forms can also be read through the permissions attached to them. This sli
 
 [Enter Public Slice — 7 August 2026](/artistic-research/public-slice/2026-08-07/)
 
+### Public Slice — The Work Between the Slices
+
+A second record of AI use, through 28 November 2026, alongside selected public work.
+
+[Enter Public Slice — The Work Between the Slices](/artistic-research/public-slice/2026-11-28/)
+
 ### Public Surface Case
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. A dated specimen is preserved as written; a later reading is added as a separate page rather than as a revision.

@@ -379,3 +379,9 @@ Follow-up: Added a keyboard skip link before navigation on the 28 November readi
 Agent: Gary (OpenAI). Added the independent English reading, its homepage cover, and a text-only Artistic Research entry. Updated the route and its checks.
 
 Validation: Astro build and focused route and layout checks passed. Full CI and review pending.
+
+### 2026-11-30: Add The Work Between the Slices
+
+Agent-assisted edit. Added the second AI-use slice and its Artistic Research entry, with route metadata and checks. The homepage is unchanged. The chart shows relative use only.
+
+Inventory: no open PRs; prior slice and related editorial branches are merged. Validation: 338 focused checks passed; chart, links, and images checked. Independent review and Site CI pending.

@@ -213,6 +213,7 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/ai-training-boundary/": en(),
   "/application-boundary/": en("Public boundary page"),
   "/artistic-research/": en(),
+  "/artistic-research/public-slice/2026-11-28/": casePage(),
   "/artistic-research/public-surface-case/2026-08-18/": casePage(),
   "/artistic-research/public-surface-case/2026-09-19/": casePage(),
   "/artistic-research/public-surface-case/2026-10-04/": casePage(),
