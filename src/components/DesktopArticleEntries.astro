@@ -1,5 +1,9 @@
+---
+import "../styles/northern-championships.css";
+---
 <!-- Accepted v4 desktop and mobile artwork; one shared set of reading links at every width. -->
 <section class="scene-entry" aria-labelledby="scene-title"><h2 id="scene-title">Start with a scene</h2>
+<article class="nc-card" aria-label="The First Northern Championships"><div><h3><a href="/artistic-research/public-surface-case/the-first-northern-championships/"><span class="nc-kicker">The First</span> Northern<br /> Championships</a></h3><p class="nc-copy">A fictional competition inspired by the aftermath of Taiwan’s local elections.</p></div><img class="nc-icon" src="/assets/northern-championships/stairs-and-ballot.svg" width="210" height="124" alt="" /></article>
 <article class="plate" aria-labelledby="stage-title"><svg class="plate-art" aria-hidden="true" focusable="false" width="712" height="340" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 340" fill="none">
 <g stroke="#332f28" stroke-width="1">
 <path vector-effect="non-scaling-stroke" d="M-18 18H716M-8 322H730M454 -12V354"/>
@@ -290,6 +294,9 @@
   .scene-entry article p { font-size: 1rem; line-height: 1.55; margin: 0 0 1.1rem; }
   .scene-entry article .date { color: var(--muted); font-size: .8rem; margin: 0 0 .65rem; }
   .scene-entry article a { font-size: .94rem; line-height: 1.55; }
+  .scene-entry article.nc-card h3 { font: 850 clamp(1.45rem, 5.9vw, 4.35rem)/.97 system-ui, sans-serif; letter-spacing: -.045em; margin: 0; }
+  .scene-entry article.nc-card h3 a { font: inherit; }
+  .scene-entry article.nc-card .nc-copy { font-size: clamp(.79rem, 2vw, 1rem); margin: 1.3em 0 0; }
   .plate-links { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
   .plate-links a { position: static; display: inline; }
   .plate-links a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }

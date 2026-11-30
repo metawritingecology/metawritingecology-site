@@ -27,15 +27,16 @@ test('homepage retains the four accepted v4 SVGs exactly, including mobile crop 
 function assertReadingLinks(markup: string) {
   // Count all opening anchors before reading attributes or nested text, so
   // a differently formatted duplicate cannot disappear from the contract.
-  assert.equal((markup.match(/<a\b[^>]*>/gi) ?? []).length, 18, 'exactly eighteen reading anchors');
+  assert.equal((markup.match(/<a\b[^>]*>/gi) ?? []).length, 19, 'exactly nineteen reading anchors');
   const anchors = [...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)];
-  assert.equal(anchors.length, 18, 'all reading anchors are closed');
+  assert.equal(anchors.length, 19, 'all reading anchors are closed');
   const links = anchors.map(([, attributes, contents]) => {
     const href = attributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
     assert.ok(href, 'every reading anchor has a quoted href');
     return [href[2], contents.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()];
   });
   assert.deepEqual(links, [
+    ['/artistic-research/public-surface-case/the-first-northern-championships/', 'The First Northern Championships'],
     ['/artistic-research/public-surface-case/2026-08-18/', '18 August 2026: the first reading'],
     ['/artistic-research/public-surface-case/2026-09-19/', '19 September 2026: one month on'],
     ['/artistic-research/public-surface-case/2026-10-04/', '4 October 2026 · Original essay'],
@@ -57,7 +58,7 @@ function assertReadingLinks(markup: string) {
   ]);
 }
 
-test('responsive artwork keeps one set of the eighteen approved reading links', () => {
+test('responsive artwork keeps one set of the nineteen approved reading links', () => {
   assertReadingLinks(source);
 });
 
@@ -66,7 +67,7 @@ test('reading-link contract rejects duplicates with extra attributes or nested t
   const extraAttributes = first.replace('<a href=', '<a class="duplicate" href=');
   const nestedText = first.replace('18 August 2026: the first reading', '<span>18 August 2026: the first reading</span>');
   for (const duplicate of [extraAttributes, nestedText]) {
-    assert.throws(() => assertReadingLinks(source + duplicate), /exactly eighteen reading anchors/);
+    assert.throws(() => assertReadingLinks(source + duplicate), /exactly nineteen reading anchors/);
   }
   const second = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/g)![1];
   assert.throws(() => assertReadingLinks(source.replace(second, extraAttributes)));
@@ -241,4 +242,22 @@ test('The First Year of Several Countries uses the existing entry pattern and re
   assert.equal(new Set(refs).size, 9);
   for (const id of refs) assert.ok(article.includes('id="source-' + id + '"'));
   assert.equal(readFileSync(new URL('../public' + asset, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
+});
+
+test('the Northern Championships has two reading entries and a separate non-collecting registration teaser', () => {
+  const route = '/artistic-research/public-surface-case/the-first-northern-championships/';
+  const registration = '/northern-championships-registration/';
+  const asset = '/assets/northern-championships/stairs-and-ballot.svg';
+  const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+  const poster = readFileSync(new URL('../src/pages' + route.slice(0, -1) + '.astro', import.meta.url), 'utf8');
+  const teaser = readFileSync(new URL('../src/pages' + registration.slice(0, -1) + '.astro', import.meta.url), 'utf8');
+  assert.equal(source.split(`href="${route}"`).length - 1, 1);
+  assert.equal(source.split(`src="${asset}"`).length - 1, 1);
+  assert.equal(XMLValidator.validate(readFileSync(new URL('../public' + asset, import.meta.url), 'utf8')), true);
+  assert.ok(art.includes(`(${route})`) && !art.includes(asset));
+  assert.ok(poster.includes(`href="${registration}"`));
+  assert.match(poster, /href="https:\/\/web\.cec\.gov\.tw\/english\/"[^>]*>CEC<\/a>/);
+  assert.match(poster, /Northern Championships Organising Committee/);
+  assert.match(teaser, /will return in January 2028\./);
+  assert.doesNotMatch(poster + teaser, /<(?:form|input)\b/);
 });
