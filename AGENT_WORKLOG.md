@@ -385,3 +385,9 @@ Validation: Astro build and focused route and layout checks passed. Full CI and 
 Agent-assisted edit. Added the second AI-use slice and its Artistic Research entry, with route metadata and checks. The homepage is unchanged. The chart shows relative use only.
 
 Inventory: no open PRs; prior slice and related editorial branches are merged. Validation: 338 focused checks passed; chart, links, and images checked. Independent review and Site CI pending.
+
+### 2026-11-30: Add The First Year of Several Countries
+
+Agent: Gary (OpenAI). Added the English article, its homepage cover, and the Artistic Research entry. Updated the date-based route and its checks.
+
+Validation: Static preview built; 331 focused tests passed. Site CI pending.

@@ -268,6 +268,12 @@ A fisherman at the harbor, a joke after the 2018 referendums, and a baby who has
 
 [Enter Public Surface Case — Makes No Difference to Me](/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/)
 
+#### 30 November 2026 — The First Year of Several Countries
+
+An election-night chronicle of old names, new countries, and borders still being recognized.
+
+[Enter Public Surface Case — The First Year of Several Countries](/artistic-research/public-surface-case/2026-11-30/)
+
 ## Exhibition or Presentation Version
 
 If presented in an art context, the work does not need to be separated from the website or repository.
