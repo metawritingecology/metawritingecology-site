@@ -395,3 +395,9 @@ Validation: Static preview built; 331 focused tests passed. Site CI pending.
 ### 2026-11-30: The First Northern Championships
 
 Added the fictional poster, its homepage and Artistic Research entries, and a static return-date teaser.
+
+### 2026-12-01: Homepage archive and dated reading
+
+Agent-assisted edit. Updated the homepage feature area and archive, added the dated reading and its Artistic Research entry, and added two notices to the competition poster. Updated the route metadata and checks.
+
+Validation: 331 focused tests, a static build, and desktop and mobile browser checks passed. The production adapter could not finish locally; full Site CI is pending.

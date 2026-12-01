@@ -1,0 +1,7 @@
+.statement{margin:0 0 .8rem;padding:.75rem 1rem;border-left:2px solid var(--quote);background:var(--surface)}
+.statement.early{--quote:#ba9356}
+.statement.later{--quote:#8ba5b5}
+.statement:last-child{margin-bottom:0}
+.statement blockquote{margin:0;color:var(--text);font-size:clamp(1.03rem,2.3vw,1.2rem)}
+.statement figcaption{margin-top:.23rem;color:var(--muted);font-size:.8rem}
+@media(max-width:540px){#article{padding-top:34px}.statement{padding-inline:.8rem}.neutrality-case .movement{padding-top:1.65rem}}
