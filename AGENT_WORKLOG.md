@@ -401,3 +401,5 @@ Added the fictional poster, its homepage and Artistic Research entries, and a st
 Agent-assisted edit. Updated the homepage feature area and archive, added the dated reading and its Artistic Research entry, and added two notices to the competition poster. Updated the route metadata and checks.
 
 Validation: 331 focused tests, a static build, and desktop and mobile browser checks passed. The production adapter could not finish locally; full Site CI is pending.
+
+Follow-up: Restored the homepage event headline styling. Responsive browser checks and 332 focused tests passed.

@@ -268,3 +268,8 @@ test('the two event stickers sit within their own events and the homepage update
   assert.match(poster, /The Mochi Cup(?:(?!<\/section>)[\s\S])*?Utensils will be provided upon request/);
   assert.match(poster, /The Stair Descent(?:(?!<\/section>)[\s\S])*?stairway handrails on even-numbered floors will be removed/);
 });
+
+test('the competition feature retains its responsive headline rather than the generic link font', () => {
+  assert.match(source, /\.scene-entry article\.nc-card h3 \{ font: 850 clamp\(1\.45rem, 5\.9vw, 4\.35rem\)\/\.97/);
+  assert.match(source, /\.scene-entry article\.nc-card h3 a \{ font: inherit; \}/);
+});
