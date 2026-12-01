@@ -395,3 +395,9 @@ Validation: Static preview built; 331 focused tests passed. Site CI pending.
 ### 2026-11-30: The First Northern Championships
 
 Added the fictional poster, its homepage and Artistic Research entries, and a static return-date teaser.
+
+### 2026-12-01: Add a Korean follow-up to After the Count
+
+Agent-assisted edit. Added a separately dated note on South Korean coverage and discussion. The original reading, route and election-night cutoff are unchanged.
+
+Validation: Static build, focused tests and desktop and mobile browser checks passed. Full Site CI and review pending.

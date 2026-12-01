@@ -1,0 +1,7 @@
+.neutrality-case .korea-followup{margin:1.65rem 0;padding:1rem clamp(.85rem,3vw,1.35rem);background:#1d1921;border:1px solid #393141;border-inline-start:3px solid #ae94c0;border-radius:.25rem}
+#article .neutrality-case .korea-followup .followup-date{margin:0 0 .3rem;color:#c9b2db;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}
+#article .neutrality-case .korea-followup h2{margin:0 0 .8rem;color:#decbe9;font-size:clamp(1.18rem,2.8vw,1.45rem)}
+#article .neutrality-case .korea-followup p{margin:.6rem 0}
+#article .neutrality-case .korea-followup p:last-child{margin-bottom:0}
+#article .neutrality-case .korea-followup a{color:#c9b2db}
+#article .neutrality-case .korea-followup a:hover,#article .neutrality-case .korea-followup a:focus-visible{color:#f1ddff}
