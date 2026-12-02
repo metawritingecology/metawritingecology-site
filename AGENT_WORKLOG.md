@@ -419,3 +419,10 @@ Validation: Static build and 354 focused tests passed.
 Agent-assisted edit. Added a dated follow-up and its styles to Once It’s Been Said. Original text, sources and route are unchanged.
 
 Validation: 400 px and desktop rendering checked. Full Site CI pending.
+
+
+### 2026-12-02: Organize Artistic Research reading
+
+Agent-assisted layout. Reordered the Artistic Research index, added its public navigation link in llms.txt, and updated the catalog test. Clarified how dated follow-ups are added. Kept boundary statements, URLs and metadata.
+
+Validation: Astro build, desktop and mobile navigation without page scripts, 340 focused tests, and rendered sitemap and metadata checks passed. Full Site CI pending.

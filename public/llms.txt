@@ -68,3 +68,4 @@ Public navigation:
 - https://metawritingecology.org/citation-guide/    how to cite
 - https://metawritingecology.org/ai-reading-guide/  guidance for automated reading
 - https://metawritingecology.org/models/            public model pointers and DOIs
+- https://metawritingecology.org/artistic-research/  artistic research bridge and selected public readings (not the full corpus)
