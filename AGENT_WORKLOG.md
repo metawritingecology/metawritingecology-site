@@ -427,4 +427,5 @@ Agent-assisted edit. Added a dated reading, its homepage illustration and text-o
 Validation: Astro build and focused tests passed. Full Site CI pending.
 
 Follow-up: Matched standard desktop prose to the 4 October original while retaining the mobile layout. Desktop and mobile checked in Chrome.
-\nFollow-up: Restored the original mobile gutters for the 18 October and 15 November readings. Chrome verified the 400 px layout and the unchanged desktop alignment.\n
+
+Follow-up: Restored the original mobile gutters for the 18 October and 15 November readings. Chrome verified the 400 px layout and the unchanged desktop alignment.
