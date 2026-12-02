@@ -111,8 +111,6 @@
     @media print{.site-header,.site-footer{display:none!important}body{font-size:11pt}.movement{break-inside:auto}a{overflow-wrap:anywhere}}
 
 /* This stylesheet is shared with From Formosa to Guandu; keep navigation outside the reading gutter. */
-main#article { max-inline-size: calc(46rem + 48px); padding-inline: 24px; }
-
 @media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   main#article { max-inline-size: var(--max); }
   main#article > .intro { max-inline-size: 80ch; font-size: inherit; }
