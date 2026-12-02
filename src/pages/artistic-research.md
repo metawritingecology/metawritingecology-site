@@ -280,6 +280,12 @@ What happens between saying something and doing it.
 
 [Enter Public Surface Case — Once It’s Been Said](/artistic-research/public-surface-case/2026-12-01/)
 
+#### 2 December 2026 — For the Sake of the Bigger Picture
+
+What waits until after the votes are counted.
+
+[Enter Public Surface Case — For the Sake of the Bigger Picture](/artistic-research/public-surface-case/2026-12-02/)
+
 #### The First Northern Championships
 
 A fictional competition inspired by the aftermath of Taiwan’s local elections.
