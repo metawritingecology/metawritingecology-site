@@ -145,12 +145,12 @@ test("the JSON endpoints are extension-bearing and never enter the sitemap", () 
   }
 });
 
-test("route counts were updated mechanically: 61 indexable, 2 noindex previews", () => {
+test("route counts were updated mechanically: 62 indexable, 2 noindex previews", () => {
   const routes = getRegisteredRoutes();
   const noindex = routes.filter((route) => getRoutePolicy(route).indexing.kind === "noindex");
   assert.deepEqual(noindex.sort(), [EXPANDED_ROUTE, AUTHORITY_ROUTE].sort());
-  assert.equal(routes.length - noindex.length, 61);
-  assert.equal(routes.length, 63);
+  assert.equal(routes.length - noindex.length, 62);
+  assert.equal(routes.length, 64);
 });
 
 test("the source route file and the exclusion list agree", () => {
@@ -166,10 +166,10 @@ test("Recent dated readings are included in named rendered metadata verification
   const verifier = rd("scripts/verify-metadata-build.mjs");
   const namedCases = verifier.match(/const INDEXABLE_CASE_ROUTES = \[([\s\S]*?)\];/);
   assert.ok(namedCases, "named case verification list exists");
-  for (const date of ["2026-11-18", "2026-11-22", "2026-11-23", "2026-11-26", "2026-11-26-between-two-pairs-of-hands", "2026-11-27", "2026-11-28", "2026-11-29-makes-no-difference-to-me", "2026-11-30"]) {
+  for (const date of ["2026-11-18", "2026-11-22", "2026-11-23", "2026-11-26", "2026-11-26-between-two-pairs-of-hands", "2026-11-27", "2026-11-28", "2026-11-29-makes-no-difference-to-me", "2026-11-30", "2026-12-01"]) {
     const route = `/artistic-research/public-surface-case/${date}/`;
     assert.ok(namedCases[1].includes(JSON.stringify(route)), route);
     assert.equal(getRoutePolicy(route).indexing.kind, "indexable", route);
   }
-  assert.match(verifier, /indexableRoutes\.length === 61/);
+  assert.match(verifier, /indexableRoutes\.length === 62/);
 });

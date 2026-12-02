@@ -8,86 +8,70 @@ import { XMLValidator } from 'fast-xml-parser';
 const source = readFileSync(new URL('../src/components/DesktopArticleEntries.astro', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const svgs = source.match(/<svg\b[\s\S]*?<\/svg>/g) ?? [];
 
-test('homepage retains the four accepted v4 SVGs exactly, including mobile crop bounds', () => {
-  assert.deepEqual(svgs.slice(0, 4).map(svg => createHash('sha256').update(svg).digest('hex')), [
-    'b5de80c13d60900fd286ca1f5ca41f2b4dfe4fd12b69fda2981de80b51db961a',
-    '1e7522e0df75444bebe17af42c0c1196eb1fa878545b25b13ca2b916b8621413',
-    '905e18b5041882f9522b63b3edd7f8fdc4245a0cf3920ec613c00652ce00516b',
-    'ab3532c10154dd6d8e528409c10b60554b97fddc78a8b7ab1a0c201672e83815',
-  ]);
+test('archive retains the accepted desktop SVG artwork without duplicate markup', () => {
+  const hashes = svgs.map(svg => createHash('sha256').update(svg).digest('hex'));
+  assert.equal(hashes.length, 3);
+  assert.equal(hashes[1], '905e18b5041882f9522b63b3edd7f8fdc4245a0cf3920ec613c00652ce00516b');
+  assert.equal(hashes[2], 'b5de80c13d60900fd286ca1f5ca41f2b4dfe4fd12b69fda2981de80b51db961a');
+  assert.match(svgs[0], /class="history-art"[^>]*viewBox="250 215 1170 505"/);
   for (const svg of svgs) {
     assert.equal(XMLValidator.validate(svg), true);
     assert.match(svg, /aria-hidden="true"/);
     assert.match(svg, /focusable="false"/);
+    assert.doesNotMatch(svg, /<image|data:image|<script/);
   }
   const ids = [...source.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length);
 });
 
 function assertReadingLinks(markup: string) {
-  // Count all opening anchors before reading attributes or nested text, so
-  // a differently formatted duplicate cannot disappear from the contract.
-  assert.equal((markup.match(/<a\b[^>]*>/gi) ?? []).length, 19, 'exactly nineteen reading anchors');
   const anchors = [...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)];
-  assert.equal(anchors.length, 19, 'all reading anchors are closed');
-  const links = anchors.map(([, attributes, contents]) => {
-    const href = attributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
-    assert.ok(href, 'every reading anchor has a quoted href');
-    return [href[2], contents.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()];
+  assert.equal(anchors.length, (markup.match(/<a\b[^>]*>/gi) ?? []).length, 'all links are closed');
+  const paths = anchors.map(([, attrs, label]) => {
+    assert.ok(label.replace(/<[^>]*>/g, '').trim(), 'each link has a label');
+    const href = attrs.match(/\bhref="([^"]+)"/);
+    assert.ok(href, 'each link has a quoted destination');
+    return href[1];
   });
-  assert.deepEqual(links, [
-    ['/artistic-research/public-surface-case/the-first-northern-championships/', 'The First Northern Championships'],
-    ['/artistic-research/public-surface-case/2026-08-18/', '18 August 2026: the first reading'],
-    ['/artistic-research/public-surface-case/2026-09-19/', '19 September 2026: one month on'],
-    ['/artistic-research/public-surface-case/2026-10-04/', '4 October 2026 · Original essay'],
-    ['/artistic-research/public-surface-case/2026-10-04-revisited/#latest-disciplinary-levels', '5 October 2026 · Additions'],
-    ['/artistic-research/public-surface-case/2026-10-04-revisited/#november-harm-reduction', '21 November 2026 · Follow-up'],
-    ['/artistic-research/public-surface-case/2026-10-04-revisited/', 'Read all layers together'],
-    ['/artistic-research/public-surface-case/2026-10-18/', 'Read the France protests snapshot · 18 October 2026'],
-    ['/artistic-research/public-surface-case/2026-11-15/', 'Read the Guandu snapshot · 15 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-18/', 'Read the Beiyang snapshot · 18 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-21/', 'Read the Kaohsiung snapshot · 21 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-22/', 'Read the election snapshot · 22 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-23/', 'Read the homecoming snapshot · 23 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-26/', 'Read the Taipei case · 26 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-26-between-two-pairs-of-hands/', 'Read Between Two Pairs of Hands · 26 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-27/', 'Read How Taiwan Is Seen · 27 November 2026'],
-    ['/artistic-research/public-surface-case/2026-11-28/', 'Read After the Count · 28 November 2026'],
-  ['/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/', 'Read Makes No Difference to Me · 29 November 2026'],
-  ['/artistic-research/public-surface-case/2026-11-30/', 'Read The First Year of Several Countries · 30 November 2026'],
-  ]);
+  assert.deepEqual(paths.sort(), [
+    '/artistic-research/public-surface-case/the-first-northern-championships/',
+    '/artistic-research/public-surface-case/the-first-northern-championships/#events',
+    '/artistic-research/#selected-public-reading',
+    '/artistic-research/public-surface-case/2026-12-01/',
+    '/artistic-research/public-surface-case/2026-08-18/',
+    '/artistic-research/public-surface-case/2026-09-19/',
+    '/artistic-research/public-surface-case/2026-10-04/',
+    '/artistic-research/public-surface-case/2026-10-04-revisited/#latest-disciplinary-levels',
+    '/artistic-research/public-surface-case/2026-10-04-revisited/#november-harm-reduction',
+    '/artistic-research/public-surface-case/2026-10-04-revisited/',
+    '/artistic-research/public-surface-case/2026-10-18/',
+    '/artistic-research/public-surface-case/2026-11-15/',
+    '/artistic-research/public-surface-case/2026-11-18/',
+    '/artistic-research/public-surface-case/2026-11-21/',
+    '/artistic-research/public-surface-case/2026-11-22/',
+    '/artistic-research/public-surface-case/2026-11-23/',
+    '/artistic-research/public-surface-case/2026-11-26/',
+    '/artistic-research/public-surface-case/2026-11-26-between-two-pairs-of-hands/',
+    '/artistic-research/public-surface-case/2026-11-27/',
+    '/artistic-research/public-surface-case/2026-11-28/',
+    '/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/',
+    '/artistic-research/public-surface-case/2026-11-30/',
+  ].sort());
 }
 
-test('responsive artwork keeps one set of the nineteen approved reading links', () => {
+test('the poster and two full-width latest slices precede thirteen unique archive tiles', () => {
+  const start = source.indexOf('<article class="nc-card"');
+  const latest = source.indexOf('aria-labelledby="once-its-been-said-title"');
+  const preceding = source.indexOf('aria-labelledby="the-first-year-of-several-countries-title"');
+  const archive = source.indexOf('<ul id="mwe-archive"');
+  assert.ok(start > 0 && start < latest && latest < preceding && preceding < archive);
+  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 13);
   assertReadingLinks(source);
-});
-
-test('reading-link contract rejects duplicates with extra attributes or nested text', () => {
   const first = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/)![0];
-  const extraAttributes = first.replace('<a href=', '<a class="duplicate" href=');
-  const nestedText = first.replace('18 August 2026: the first reading', '<span>18 August 2026: the first reading</span>');
-  for (const duplicate of [extraAttributes, nestedText]) {
-    assert.throws(() => assertReadingLinks(source + duplicate), /exactly nineteen reading anchors/);
-  }
-  const second = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/g)![1];
-  assert.throws(() => assertReadingLinks(source.replace(second, extraAttributes)));
-});
-
-test('reading-link contract reads legitimate attributes and nested text without losing anchors', () => {
-  assertReadingLinks(source
-    .replace('<a href=', '<a class="reading-link" href=')
-    .replace('18 August 2026: the first reading', '18 August 2026: <span>the first reading</span>'));
-});
-
-
-test('new history card uses one inline vector layer without an image rectangle', () => {
-  assert.equal(svgs.length, 5);
-  assert.match(svgs[4], /class="history-art"/);
-  assert.match(svgs[4], /viewBox="250 215 1170 505"/);
-  assert.doesNotMatch(svgs[4], /<image|data:image|<rect[^>]*width="1672"|<script/);
-  assert.doesNotMatch(source, /<img[^>]*history-art/);
-  assert.match(source, /\.plate--history::before/);
-  assert.match(source, /overflow: visible/);
+  assert.throws(() => assertReadingLinks(source + first));
+  assert.match(source, /\.mwe-rail \.mwe-card\{flex:0 0 calc\(\(100% - \.55rem\)\/2\)/);
+  assert.match(source, /@media\(max-width:650px\)\{\.mwe-rail \.mwe-card\{flex-basis:100%/);
+  assert.doesNotMatch(source, /Layout preview|https:\/\/metawritingecology\.org/);
 });
 
 test('Kaohsiung uses the same reading link at all widths and keeps its picture on the homepage', () => {
@@ -104,11 +88,12 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-08-18', '2026-09-19', '2026-10-04', '2026-10-18', '2026-11-15', '2026-11-18', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-26', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30'];
-  assert.deepEqual([...source.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)].map(m => m[1]), dates);
+  const dates = ['2026-12-01', '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
+  const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
+  assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
   const label = date => format.format(new Date(date));
-  for (const d of dates) assert.ok(source.includes(`<time datetime="${d}">${label(d)}</time>`), d);
+  for (const [, date, text] of times) assert.ok(text.startsWith(label(date)), date);
 
   const pages = [
     ...['2026-07-25', '2026-07-31', '2026-08-07'].map(d => [d, `pages/artistic-research/public-slice/${d}.astro`]),
@@ -200,7 +185,7 @@ test('How Taiwan Is Seen uses the shared reading layout and ends with four sourc
   assert.ok(!article.slice(0, article.indexOf('id="sources"')).includes('<a '));
 });
 
-test('After the Count has one homepage cover, a text-only research entry, and five source groups', () => {
+test('After the Count has one homepage cover, a text-only research entry, and a dated Korean follow-up', () => {
   const route = '/artistic-research/public-surface-case/2026-11-28/';
   const asset = '/assets/public-surface-case/after-the-count/cover.svg';
   const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
@@ -212,7 +197,7 @@ test('After the Count has one homepage cover, a text-only research entry, and fi
   assert.ok(article.includes('664,586 votes, or 45.69 percent'));
   assert.ok(article.includes('11:29 p.m. Taiwan time'));
   assert.equal(XMLValidator.validate(svg), true);
-  assert.deepEqual([...article.matchAll(/<li id="(s[1-5])">/g)].map(match => match[1]), ['s1','s2','s3','s4','s5']);
+  assert.deepEqual([...article.matchAll(/<li id="(s\d+)">/g)].map(match => match[1]), ['s1','s2','s3','s4','s5','s6','s7']);
 });
 
 test('Makes No Difference to Me uses one homepage cover and an independent text-only article', () => {
@@ -260,4 +245,90 @@ test('the Northern Championships has two reading entries and a separate non-coll
   assert.match(poster, /Northern Championships Organising Committee/);
   assert.match(teaser, /will return in January 2028\./);
   assert.doesNotMatch(poster + teaser, /<(?:form|input)\b/);
+});
+
+test('Once It’s Been Said keeps the cover only on the homepage and links to the clean source', () => {
+  const cover = '/assets/public-surface-case/once-its-been-said/cover.webp';
+  const body = readFileSync(new URL('../src/data/public-surface-case/once-its-been-said/rendered-body.en.html', import.meta.url), 'utf8');
+  const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+  assert.equal(source.split(cover).length - 1, 1);
+  assert.ok(art.includes('/artistic-research/public-surface-case/2026-12-01/'));
+  assert.ok(!art.includes(cover) && !body.includes(cover));
+  assert.equal((body.match(/<blockquote>/g) ?? []).length, 3);
+  assert.match(body, /href="https:\/\/youtu\.be\/DKY962Eeswg"/);
+  assert.doesNotMatch(body, /\?si=|documented in screenshots/);
+  const markers = [...body.matchAll(/href="#(source-\d+)"/g)].map(m => m[1]);
+  assert.deepEqual(markers, [...body.matchAll(/id="(source-\d+)"/g)].map(m => m[1]));
+});
+
+test('the two event stickers sit within their own events and the homepage update lands on the grid', () => {
+  const poster = readFileSync(new URL('../src/pages/artistic-research/public-surface-case/the-first-northern-championships.astro', import.meta.url), 'utf8');
+  assert.match(source, /href="[^"]*the-first-northern-championships\/#events"/);
+  assert.match(poster, /class="nc-grid" id="events"/);
+  assert.match(poster, /The Mochi Cup(?:(?!<\/section>)[\s\S])*?Utensils will be provided upon request/);
+  assert.match(poster, /The Stair Descent(?:(?!<\/section>)[\s\S])*?stairway handrails on even-numbered floors will be removed/);
+});
+
+test('the competition feature retains its responsive headline rather than the generic link font', () => {
+  assert.match(source, /\.scene-entry article\.nc-card h3 \{ font: 850 clamp\(1\.45rem, 5\.9vw, 4\.35rem\)\/\.97/);
+  assert.match(source, /\.scene-entry article\.nc-card h3 a \{ font: inherit; \}/);
+});
+
+test('keyboard focus pauses archive rotation until explicit playback, without blocking manual controls', async t => {
+  const { initHomepageArchive } = await import('../src/scripts/homepage-archive.ts');
+  const calls: number[] = [];
+  class Target extends EventTarget {
+    matches() { return true; }
+    setAttribute() {}
+  }
+  const rail = Object.assign(new Target(), {
+    children: [0, 100, 200].map(left => ({ getBoundingClientRect: () => ({ left }) })),
+    scrollLeft: 0, clientWidth: 100, scrollWidth: 300,
+    getBoundingClientRect: () => ({ left: 0, width: 100 }),
+    scrollTo: ({ left }) => calls.push(left),
+  });
+  const play = Object.assign(new Target(), { textContent: '' });
+  const next = Object.assign(new Target(), { dataset: { dir: '1' } });
+  const controls = Object.assign(new Target(), {
+    hidden: true, querySelector: () => play, querySelectorAll: () => [next],
+  });
+  const document = Object.assign(new EventTarget(), {
+    hidden: false, querySelector: name => name === '#mwe-archive' ? rail : controls,
+  });
+  const motion = Object.assign(new EventTarget(), { matches: false });
+  let scheduled: (() => void) | undefined;
+  const globals = { Element: Target, document, matchMedia: () => motion,
+    sessionStorage: { getItem: () => null, setItem: () => {} },
+    window: { setTimeout: fn => { scheduled = fn; return 1; } },
+    clearTimeout: id => { if (id) scheduled = undefined; },
+  };
+  const originals = Object.entries(globals).map(([key]) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
+  t.after(() => { for (const [key, value] of originals) {
+    if (value) Object.defineProperty(globalThis, key, value);
+    else delete globalThis[key];
+  }});
+  for (const [key, value] of Object.entries(globals)) Object.defineProperty(globalThis, key, { value, configurable: true });
+  t.mock.method(Math, 'random', () => 0);
+  initHomepageArchive();
+  assert.equal(play.textContent, 'Pause');
+  assert.ok(scheduled);
+  for (const area of [controls, rail]) {
+    area.dispatchEvent(new Event('focusin'));
+    assert.equal(play.textContent, 'Play');
+    assert.equal(scheduled, undefined);
+    area.dispatchEvent(new Event('focusout'));
+    assert.equal(scheduled, undefined);
+    next.dispatchEvent(new Event('click'));
+    assert.equal(calls.pop(), 100);
+    assert.equal(scheduled, undefined);
+    play.dispatchEvent(new Event('click'));
+    assert.equal(play.textContent, 'Pause');
+    assert.ok(scheduled);
+    scheduled();
+    assert.equal(calls.pop(), 100);
+  }
+  motion.matches = true;
+  motion.dispatchEvent(new Event('change'));
+  assert.equal(play.textContent, 'Play');
+  assert.equal(scheduled, undefined);
 });

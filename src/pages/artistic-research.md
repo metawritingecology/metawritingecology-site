@@ -274,6 +274,12 @@ An election-night chronicle of old names, new countries, and borders still being
 
 [Enter Public Surface Case — The First Year of Several Countries](/artistic-research/public-surface-case/2026-11-30/)
 
+#### 1 December 2026 — Once It’s Been Said
+
+What happens between saying something and doing it.
+
+[Enter Public Surface Case — Once It’s Been Said](/artistic-research/public-surface-case/2026-12-01/)
+
 #### The First Northern Championships
 
 A fictional competition inspired by the aftermath of Taiwan’s local elections.

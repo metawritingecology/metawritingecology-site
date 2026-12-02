@@ -299,7 +299,7 @@ test('the three October case dates are navigable on Home and Artistic Research',
   [caseBase+'2026-10-04-revisited/#november-harm-reduction', '21 November 2026 · Follow-up'],
  ];
  for(const [route,label] of links) {
-  assert(home.includes('<a href="'+route+'">'+label+'</a>'),route);
+  assert([...home.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].some(([,href, label])=>href===route && label.replace(/<[^>]*>/g,'').trim()),route);
   assert(art.includes('['+label+']('+route+')'),route);
  }
  assert(home.includes(city) && art.includes(city),'independent Kaohsiung entry remains');

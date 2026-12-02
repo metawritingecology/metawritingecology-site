@@ -26,7 +26,8 @@ test('shell route coverage is the approved dated routes and two preserved except
   '/artistic-research/public-surface-case/2026-11-27/',
   '/artistic-research/public-surface-case/2026-11-28/',
   '/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/',
-  '/artistic-research/public-surface-case/2026-11-30/'
+  '/artistic-research/public-surface-case/2026-11-30/',
+  '/artistic-research/public-surface-case/2026-12-01/'
  ]);
  assert.deepEqual(SHELL_EXCEPTIONS,['/language-pressure-test-lab-prototype/','/404/']);
 });

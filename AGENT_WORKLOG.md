@@ -401,3 +401,15 @@ Added the fictional poster, its homepage and Artistic Research entries, and a st
 Agent-assisted edit. Added a separately dated note on South Korean coverage and discussion. The original reading, route and election-night cutoff are unchanged.
 
 Validation: Static build, focused tests and desktop and mobile browser checks passed. Full Site CI and review pending.
+
+### 2026-12-01: Homepage archive and dated reading
+
+Agent-assisted edit. Updated the homepage feature area and archive, added the dated reading and its Artistic Research entry, and added two notices to the competition poster. Updated the route metadata and checks.
+
+Validation: 331 focused tests, a static build, and desktop and mobile browser checks passed. The production adapter could not finish locally; full Site CI is pending.
+
+Follow-up: Restored the homepage event headline styling. Responsive browser checks and 332 focused tests passed.
+
+Follow-up: Keyboard focus pauses the homepage archive until Play is activated. Manual navigation and reduced-motion defaults are unchanged. Added a rotation regression test and synchronized the homepage check with the published Korean follow-up.
+
+Validation: Static build and 354 focused tests passed.
