@@ -42,3 +42,5 @@ body > a.skip:focus {
 /* Keep the article shortcut keyboard-accessible without a permanent visual label. */
 body > a.skip{position:absolute;left:-10000px}
 body > a.skip:focus{left:12px;top:12px;z-index:10;background:var(--surface);color:var(--text);padding:8px;outline:2px solid var(--accent);outline-offset:4px}
+
+.beiyang-article { inline-size: min(100%, 46rem); margin-inline: auto; }

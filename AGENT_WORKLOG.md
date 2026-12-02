@@ -419,3 +419,9 @@ Validation: Static build and 354 focused tests passed.
 Agent-assisted edit. Added a dated follow-up and its styles to Once It’s Been Said. Original text, sources and route are unchanged.
 
 Validation: 400 px and desktop rendering checked. Full Site CI pending.
+
+### 2026-12-02: Add For the Sake of the Bigger Picture
+
+Agent-assisted edit. Added a dated reading, its homepage illustration and text-only Artistic Research entry; moved the previous feature into the archive. Aligned the standard essay reading columns without changing the poster or interactive readings.
+
+Validation: Astro build and focused tests passed. Full Site CI pending.

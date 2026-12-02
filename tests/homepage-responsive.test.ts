@@ -38,6 +38,7 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/the-first-northern-championships/#events',
     '/artistic-research/#selected-public-reading',
     '/artistic-research/public-surface-case/2026-12-01/',
+    '/artistic-research/public-surface-case/2026-12-02/',
     '/artistic-research/public-surface-case/2026-08-18/',
     '/artistic-research/public-surface-case/2026-09-19/',
     '/artistic-research/public-surface-case/2026-10-04/',
@@ -59,13 +60,13 @@ function assertReadingLinks(markup: string) {
   ].sort());
 }
 
-test('the poster and two full-width latest slices precede thirteen unique archive tiles', () => {
+test('the poster and two full-width latest slices precede fourteen unique archive tiles', () => {
   const start = source.indexOf('<article class="nc-card"');
-  const latest = source.indexOf('aria-labelledby="once-its-been-said-title"');
-  const preceding = source.indexOf('aria-labelledby="the-first-year-of-several-countries-title"');
+  const latest = source.indexOf('aria-labelledby="for-the-sake-of-the-bigger-picture-title"');
+  const preceding = source.indexOf('aria-labelledby="once-its-been-said-title"');
   const archive = source.indexOf('<ul id="mwe-archive"');
   assert.ok(start > 0 && start < latest && latest < preceding && preceding < archive);
-  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 13);
+  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 14);
   assertReadingLinks(source);
   const first = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/)![0];
   assert.throws(() => assertReadingLinks(source + first));
@@ -88,7 +89,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-01', '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
+  const dates = ['2026-12-02', '2026-12-01', '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -98,6 +99,7 @@ test('dated readings share the homepage date convention and remain in order', ()
   const pages = [
     ...['2026-07-25', '2026-07-31', '2026-08-07'].map(d => [d, `pages/artistic-research/public-slice/${d}.astro`]),
     ...['2026-08-18', '2026-08-22', '2026-09-19', '2026-10-04', '2026-10-04-revisited'].map(d => [d.slice(0, 10), `pages/artistic-research/public-surface-case/${d}.astro`]),
+    ['2026-12-02', 'data/public-surface-case/for-the-sake-of-the-bigger-picture/rendered-body.en.html'],
     ...['2026-10-18', '2026-11-15', '2026-11-18', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-26'].map(d => [d, `data/public-surface-case/${d}/rendered-body.en.html`]),
   ];
   for (const [d, path] of pages) {
@@ -259,6 +261,16 @@ test('Once It’s Been Said keeps the cover only on the homepage and links to th
   assert.doesNotMatch(body, /\?si=|documented in screenshots/);
   const markers = [...body.matchAll(/href="#(source-\d+)"/g)].map(m => m[1]);
   assert.deepEqual(markers, [...body.matchAll(/id="(source-\d+)"/g)].map(m => m[1]));
+});
+
+test('the new reading uses a homepage-only cover and a text-only research entry', () => {
+  const cover = '/assets/public-surface-case/for-the-sake-of-the-bigger-picture/after-the-polls-close.png';
+  const body = readFileSync(new URL('../src/data/public-surface-case/for-the-sake-of-the-bigger-picture/rendered-body.en.html', import.meta.url), 'utf8');
+  const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+  assert.equal(source.split(cover).length - 1, 1);
+  assert.ok(art.includes('(/artistic-research/public-surface-case/2026-12-02/)'));
+  assert.ok(!art.includes(cover) && !body.includes(cover));
+  assert.deepEqual([...body.matchAll(/href="#(source-\d+)"/g)].map(m => m[1]), [...body.matchAll(/id="(source-\d+)"/g)].map(m => m[1]));
 });
 
 test('the two event stickers sit within their own events and the homepage update lands on the grid', () => {
