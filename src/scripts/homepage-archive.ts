@@ -19,7 +19,6 @@ export function initHomepageArchive() {
     rail.scrollLeft = 0;
   }
   wrap.hidden = false;
-  // Stop while a keyboard reader is on a tile; the controls remain operable.
   function showPlayback() {
     playback.textContent = paused ? 'Play' : 'Pause';
     playback.setAttribute('aria-label', paused ? 'Start automatic rotation' : 'Pause automatic rotation');
@@ -37,7 +36,7 @@ export function initHomepageArchive() {
   }
   function schedule() {
     clearTimeout(timer);
-    if (paused || hovered || !visible || document.hidden || rail.contains(document.activeElement)) return;
+    if (paused || hovered || !visible || document.hidden) return;
     timer = window.setTimeout(() => {move(1); schedule();}, 7500);
   }
   playback.addEventListener('click', () => {paused = !paused; showPlayback(); schedule();});
@@ -48,8 +47,15 @@ export function initHomepageArchive() {
   });
   rail.addEventListener('mouseenter', () => {hovered = true; schedule();});
   rail.addEventListener('mouseleave', () => {hovered = false; schedule();});
-  rail.addEventListener('focusin', schedule);
-  rail.addEventListener('focusout', () => setTimeout(schedule, 0));
+  function pauseOnKeyboardFocus(event: FocusEvent) {
+    // Mouse clicks must not change the playback state before their click handler.
+    if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return;
+    paused = true;
+    showPlayback();
+    schedule();
+  }
+  rail.addEventListener('focusin', pauseOnKeyboardFocus);
+  wrap.addEventListener('focusin', pauseOnKeyboardFocus);
   rail.addEventListener('scroll', schedule, {passive:true});
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => {if (motion.matches) paused = true; showPlayback(); schedule();});

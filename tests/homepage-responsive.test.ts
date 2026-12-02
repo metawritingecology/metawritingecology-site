@@ -185,7 +185,7 @@ test('How Taiwan Is Seen uses the shared reading layout and ends with four sourc
   assert.ok(!article.slice(0, article.indexOf('id="sources"')).includes('<a '));
 });
 
-test('After the Count has one homepage cover, a text-only research entry, and five source groups', () => {
+test('After the Count has one homepage cover, a text-only research entry, and a dated Korean follow-up', () => {
   const route = '/artistic-research/public-surface-case/2026-11-28/';
   const asset = '/assets/public-surface-case/after-the-count/cover.svg';
   const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
@@ -197,7 +197,7 @@ test('After the Count has one homepage cover, a text-only research entry, and fi
   assert.ok(article.includes('664,586 votes, or 45.69 percent'));
   assert.ok(article.includes('11:29 p.m. Taiwan time'));
   assert.equal(XMLValidator.validate(svg), true);
-  assert.deepEqual([...article.matchAll(/<li id="(s[1-5])">/g)].map(match => match[1]), ['s1','s2','s3','s4','s5']);
+  assert.deepEqual([...article.matchAll(/<li id="(s\d+)">/g)].map(match => match[1]), ['s1','s2','s3','s4','s5','s6','s7']);
 });
 
 test('Makes No Difference to Me uses one homepage cover and an independent text-only article', () => {
@@ -272,4 +272,63 @@ test('the two event stickers sit within their own events and the homepage update
 test('the competition feature retains its responsive headline rather than the generic link font', () => {
   assert.match(source, /\.scene-entry article\.nc-card h3 \{ font: 850 clamp\(1\.45rem, 5\.9vw, 4\.35rem\)\/\.97/);
   assert.match(source, /\.scene-entry article\.nc-card h3 a \{ font: inherit; \}/);
+});
+
+test('keyboard focus pauses archive rotation until explicit playback, without blocking manual controls', async t => {
+  const { initHomepageArchive } = await import('../src/scripts/homepage-archive.ts');
+  const calls: number[] = [];
+  class Target extends EventTarget {
+    matches() { return true; }
+    setAttribute() {}
+  }
+  const rail = Object.assign(new Target(), {
+    children: [0, 100, 200].map(left => ({ getBoundingClientRect: () => ({ left }) })),
+    scrollLeft: 0, clientWidth: 100, scrollWidth: 300,
+    getBoundingClientRect: () => ({ left: 0, width: 100 }),
+    scrollTo: ({ left }) => calls.push(left),
+  });
+  const play = Object.assign(new Target(), { textContent: '' });
+  const next = Object.assign(new Target(), { dataset: { dir: '1' } });
+  const controls = Object.assign(new Target(), {
+    hidden: true, querySelector: () => play, querySelectorAll: () => [next],
+  });
+  const document = Object.assign(new EventTarget(), {
+    hidden: false, querySelector: name => name === '#mwe-archive' ? rail : controls,
+  });
+  const motion = Object.assign(new EventTarget(), { matches: false });
+  let scheduled: (() => void) | undefined;
+  const globals = { Element: Target, document, matchMedia: () => motion,
+    sessionStorage: { getItem: () => null, setItem: () => {} },
+    window: { setTimeout: fn => { scheduled = fn; return 1; } },
+    clearTimeout: id => { if (id) scheduled = undefined; },
+  };
+  const originals = Object.entries(globals).map(([key]) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
+  t.after(() => { for (const [key, value] of originals) {
+    if (value) Object.defineProperty(globalThis, key, value);
+    else delete globalThis[key];
+  }});
+  for (const [key, value] of Object.entries(globals)) Object.defineProperty(globalThis, key, { value, configurable: true });
+  t.mock.method(Math, 'random', () => 0);
+  initHomepageArchive();
+  assert.equal(play.textContent, 'Pause');
+  assert.ok(scheduled);
+  for (const area of [controls, rail]) {
+    area.dispatchEvent(new Event('focusin'));
+    assert.equal(play.textContent, 'Play');
+    assert.equal(scheduled, undefined);
+    area.dispatchEvent(new Event('focusout'));
+    assert.equal(scheduled, undefined);
+    next.dispatchEvent(new Event('click'));
+    assert.equal(calls.pop(), 100);
+    assert.equal(scheduled, undefined);
+    play.dispatchEvent(new Event('click'));
+    assert.equal(play.textContent, 'Pause');
+    assert.ok(scheduled);
+    scheduled();
+    assert.equal(calls.pop(), 100);
+  }
+  motion.matches = true;
+  motion.dispatchEvent(new Event('change'));
+  assert.equal(play.textContent, 'Play');
+  assert.equal(scheduled, undefined);
 });
