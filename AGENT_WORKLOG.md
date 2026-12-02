@@ -413,3 +413,9 @@ Follow-up: Restored the homepage event headline styling. Responsive browser chec
 Follow-up: Keyboard focus pauses the homepage archive until Play is activated. Manual navigation and reduced-motion defaults are unchanged. Added a rotation regression test and synchronized the homepage check with the published Korean follow-up.
 
 Validation: Static build and 354 focused tests passed.
+
+### 2026-12-02: Add After the Apology
+
+Agent-assisted edit. Added a dated follow-up and its styles to Once It’s Been Said. Original text, sources and route are unchanged.
+
+Validation: 400 px and desktop rendering checked. Full Site CI pending.
