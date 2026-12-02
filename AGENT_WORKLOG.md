@@ -420,6 +420,16 @@ Agent-assisted edit. Added a dated follow-up and its styles to Once It’s Been 
 
 Validation: 400 px and desktop rendering checked. Full Site CI pending.
 
+### 2026-12-02: Add For the Sake of the Bigger Picture
+
+Agent-assisted edit. Added a dated reading, its homepage illustration and text-only Artistic Research entry; moved the previous feature into the archive. Aligned the standard essay reading columns without changing the poster or interactive readings.
+
+Validation: Astro build and focused tests passed. Full Site CI pending.
+
+Follow-up: Matched standard desktop prose to the 4 October original while retaining the mobile layout. Desktop and mobile checked in Chrome.
+
+Follow-up: Restored the original mobile gutters for the 18 October and 15 November readings. Chrome verified the 400 px layout and the unchanged desktop alignment.
+
 
 ### 2026-12-02: Organize Artistic Research reading
 

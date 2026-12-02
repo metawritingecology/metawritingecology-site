@@ -27,3 +27,11 @@
   .kaohsiung-case .bridge-grid { grid-template-columns: 1fr; max-width: 310px; }
   .kaohsiung-case .slice-spot { width: min(76%, 250px); }
 }
+
+.kaohsiung-case { inline-size: min(100%, 46rem); margin-inline: auto; }
+
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .kaohsiung-case { inline-size: 100%; margin-inline: 0; }
+  .kaohsiung-case .slice-copy { max-inline-size: none; }
+  .kaohsiung-case .slice-bridge-pair { max-inline-size: 46rem; margin-inline: auto; }
+}

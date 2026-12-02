@@ -109,3 +109,12 @@
     .skip{position:absolute;left:-10000px}.skip:focus{left:12px;top:12px;z-index:10;background:var(--surface);padding:8px}
     @media(max-width:760px){.case-head h1{font-size:2.15rem;max-width:18ch}.date-row{gap:18px 24px}.site-nav{font-size:.78rem;gap:8px 14px}.site-header{padding:14px 18px}.movement{padding-top:38px}.movement table{min-width:620px}.reading-row dt{font-size:.7rem}}
     @media print{.site-header,.site-footer{display:none!important}body{font-size:11pt}.movement{break-inside:auto}a{overflow-wrap:anywhere}}
+
+/* This stylesheet is shared with From Formosa to Guandu; keep navigation outside the reading gutter. */
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  main#article { max-inline-size: var(--max); }
+  main#article > .intro { max-inline-size: 80ch; font-size: inherit; }
+  main#article > .intro > :is(p, ul, ol) { max-inline-size: none; font-size: 1rem; }
+  main#article > .intro > .context-note { font-size: .83rem; }
+  main#article > .movement > p { max-inline-size: 80ch; }
+}

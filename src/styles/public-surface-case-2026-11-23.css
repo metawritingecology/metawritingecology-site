@@ -20,3 +20,8 @@
 .count-case .slice-sources { padding-inline-start: 1.55rem; }
 .count-case .slice-sources li { scroll-margin-block-start: 1rem; }
 .count-case .slice-sources li:target { outline: 1px solid var(--line); outline-offset: 4px; }
+
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .count-case { inline-size: 100%; margin-inline: 0; }
+  main#article .count-case p { max-inline-size: 80ch; }
+}
