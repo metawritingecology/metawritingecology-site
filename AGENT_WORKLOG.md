@@ -429,3 +429,9 @@ Validation: Astro build and focused tests passed. Full Site CI pending.
 Follow-up: Matched standard desktop prose to the 4 October original while retaining the mobile layout. Desktop and mobile checked in Chrome.
 
 Follow-up: Restored the original mobile gutters for the 18 October and 15 November readings. Chrome verified the 400 px layout and the unchanged desktop alignment.
+
+### 2026-12-02: Share favicon links across artistic readings
+
+Agent-assisted fix. Reused the existing site icons on the home layout and 23 standalone artistic readings; article content and layout are unchanged.
+
+Validation: Astro build, rendered HTML and PNG asset checks, and focused tests passed.
