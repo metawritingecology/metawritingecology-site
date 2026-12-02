@@ -20,3 +20,12 @@
 .neutrality-case .slice-sources { padding-inline-start: 1.55rem; }
 .neutrality-case .slice-sources li { scroll-margin-block-start: 1rem; }
 .neutrality-case .slice-sources li:target { outline: 1px solid var(--line); outline-offset: 4px; }
+
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .neutrality-case { inline-size: 100%; margin-inline: 0; }
+  main#article .neutrality-case p { max-inline-size: 80ch; }
+  main#article .neutrality-case :is(.statement, .korea-followup, .apology-update) {
+    max-inline-size: 46rem;
+    margin-inline: auto;
+  }
+}

@@ -112,3 +112,11 @@
 
 /* This stylesheet is shared with From Formosa to Guandu; keep navigation outside the reading gutter. */
 main#article { max-inline-size: calc(46rem + 48px); padding-inline: 24px; }
+
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  main#article { max-inline-size: var(--max); }
+  main#article > .intro { max-inline-size: 80ch; font-size: inherit; }
+  main#article > .intro > :is(p, ul, ol) { max-inline-size: none; font-size: 1rem; }
+  main#article > .intro > .context-note { font-size: .83rem; }
+  main#article > .movement > p { max-inline-size: 80ch; }
+}

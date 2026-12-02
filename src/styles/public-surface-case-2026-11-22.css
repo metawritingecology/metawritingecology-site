@@ -15,3 +15,8 @@
 .ballot-case .slice-sources li { margin-bottom: .65rem; overflow-wrap: anywhere; font-size: .9rem; }
 
 .ballot-case { inline-size: min(100%, 46rem); margin-inline: auto; }
+
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .ballot-case { inline-size: 100%; margin-inline: 0; }
+  .ballot-case .slice-copy { max-inline-size: none; }
+}

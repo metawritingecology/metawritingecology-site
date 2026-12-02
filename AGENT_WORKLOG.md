@@ -425,3 +425,5 @@ Validation: 400 px and desktop rendering checked. Full Site CI pending.
 Agent-assisted edit. Added a dated reading, its homepage illustration and text-only Artistic Research entry; moved the previous feature into the archive. Aligned the standard essay reading columns without changing the poster or interactive readings.
 
 Validation: Astro build and focused tests passed. Full Site CI pending.
+
+Follow-up: Matched standard desktop prose to the 4 October original while retaining the mobile layout. Desktop and mobile checked in Chrome.
