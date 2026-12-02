@@ -5,3 +5,12 @@
 .statement blockquote{margin:0;color:var(--text);font-size:clamp(1.03rem,2.3vw,1.2rem)}
 .statement figcaption{margin-top:.23rem;color:var(--muted);font-size:.8rem}
 @media(max-width:540px){#article{padding-top:34px}.statement{padding-inline:.8rem}.neutrality-case .movement{padding-top:1.65rem}}
+
+.neutrality-case .apology-update{margin:2rem 0;padding:1.1rem clamp(1rem,4vw,1.5rem);border-inline-start:3px solid #8e74b5;background:#26212f;color:#e2d8ef;overflow-wrap:break-word}
+.neutrality-case .apology-update h2{margin:.2rem 0 .85rem;color:#e2d8ef;font-size:clamp(1.4rem,3vw,1.85rem)}
+.neutrality-case .apology-update p{margin:0 0 1rem}
+.neutrality-case .apology-update .apology-date{margin:0;color:#c5addf;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.neutrality-case .apology-update .apology-sources{margin:0;padding-top:.75rem;border-top:1px solid #594c6b;font-size:.82rem}
+.neutrality-case .apology-update a{color:#d1b7f0;text-decoration:underline}
+.neutrality-case .apology-update a:hover{color:#eee4fa}
+@media print{.neutrality-case .apology-update{background:#f4eff7;border-color:#77638d}.neutrality-case .apology-update :is(h2,p,a,.apology-date){color:#2d2338}}
