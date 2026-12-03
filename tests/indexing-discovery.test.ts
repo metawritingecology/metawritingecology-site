@@ -2268,7 +2268,7 @@ function knownFragmentsFromSource() {
   const revisitedBody = rd("src/data/public-surface-case/2026-10-04-revisited/rendered-body.en.html");
   anchors.set("/artistic-research/public-surface-case/2026-10-04-revisited/", caseSectionAnchorIds(revisitedBody));
   const research = rd("src/pages/artistic-research.md");
-  const researchHeadingIds = [...research.matchAll(/^## ([A-Za-z ]+)$/gm)]
+  const researchHeadingIds = [...research.matchAll(/^#{2,3} ([A-Za-z ]+)$/gm)]
     .map(([, heading]) => heading.toLowerCase().replace(/ +/g, "-"));
   anchors.set("/artistic-research/", new Set(researchHeadingIds));
   const poster = rd("src/pages/artistic-research/public-surface-case/the-first-northern-championships.astro");

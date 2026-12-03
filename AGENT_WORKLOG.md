@@ -448,3 +448,9 @@ Validation: Astro build, rendered HTML and PNG asset checks, and focused tests p
 Agent-assisted edit. Added a new homepage notice link and a separate letter in Bonus Points. Existing competition provisions and artwork are unchanged.
 
 Validation: Astro build, link and fragment tests, and desktop and mobile rendering passed.
+
+### 2026-12-03: Add mobile case-list navigation
+
+Agent-assisted edit. Added a mobile return link at the end of each Public Surface Case. The link goes directly to the case list in Artistic Research and is hidden on desktop.
+
+Validation: Astro build, rendered mobile and desktop case checks, and focused tests passed.

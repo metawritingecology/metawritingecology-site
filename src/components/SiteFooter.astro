@@ -1,7 +1,14 @@
 ---
 interface Props { articleShell?: boolean; }
 const { articleShell = false } = Astro.props;
+const showCaseReturn = /^\/artistic-research\/public-surface-case\/[^/]+\/?$/.test(Astro.url.pathname);
 ---
+
+    {showCaseReturn && (
+      <nav class="public-surface-case-return" aria-label="Public Surface Case navigation">
+        <a href="/artistic-research/#public-surface-case">Back to Public Surface Cases</a>
+      </nav>
+    )}
 
     <footer class="site-footer" data-article-shell={articleShell ? "" : undefined} aria-label={articleShell ? "Site information" : undefined}>
       <p>
@@ -12,3 +19,12 @@ const { articleShell = false } = Astro.props;
         system. See <a href="/boundary/">Boundary</a>.
       </p>
     </footer>
+
+<style>
+  .public-surface-case-return { display: none; }
+  @media screen and (max-width: 760px) {
+    .public-surface-case-return { display: block; box-sizing: border-box; margin: 0 auto 1rem; padding-inline: clamp(18px, 4vw, 24px); color: #d8d0c2; }
+    .public-surface-case-return a { display: inline-flex; align-items: center; min-block-size: 44px; color: inherit; font: 600 .84rem/1.35 system-ui, sans-serif; text-decoration: underline; text-underline-offset: .19em; }
+    .public-surface-case-return a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  }
+</style>
