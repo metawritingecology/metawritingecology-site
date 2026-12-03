@@ -464,3 +464,7 @@ Validation: Astro build, sitemap verification, 338 focused tests, and desktop/mo
 ### 2026-12-04: Add the Bellwater Issue 01 transcript
 
 Agent-assisted edit. Added a transcript and made it reachable from the enlarged reader. Focused tests and mobile/desktop keyboard checks passed.
+
+### 2026-12-04: Align Why Rent It Out? citations
+
+Agent-assisted edit. Removed the source return arrows, retaining all four numbered citations. Focused link and shared-shell checks passed.
