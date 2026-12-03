@@ -436,3 +436,9 @@ Follow-up: Restored the original mobile gutters for the 18 October and 15 Novemb
 Agent-assisted layout. Reordered the Artistic Research index, added its public navigation link in llms.txt, and updated the catalog test. Clarified how dated follow-ups are added. Kept boundary statements, URLs and metadata.
 
 Validation: Astro build, desktop and mobile navigation without page scripts, 340 focused tests, and rendered sitemap and metadata checks passed. Full Site CI pending.
+
+### 2026-12-02: Share favicon links across artistic readings
+
+Agent-assisted fix. Reused the existing site icons on the home layout and 23 standalone artistic readings; article content and layout are unchanged.
+
+Validation: Astro build, rendered HTML and PNG asset checks, and focused tests passed.

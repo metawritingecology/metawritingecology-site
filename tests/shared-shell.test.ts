@@ -48,7 +48,9 @@ function removeApprovedIntegration(source, path) {
   assert.equal(source.split(approved).length, 2, 'exactly one approved date presentation');
   source=source.replace(approved,original);
  }
- let s=source.replace('import SiteHeader from "../../../components/SiteHeader.astro";\n','')
+ let s=source.replace('import FaviconLinks from "../../../components/FaviconLinks.astro";\n','')
+  .replace(/^([ \t]*)<head>\n\1  <FaviconLinks \/>\n/m,'$1<head>\n')
+  .replace('import SiteHeader from "../../../components/SiteHeader.astro";\n','')
   .replace('import SiteFooter from "../../../components/SiteFooter.astro";\n','')
   .replace('\n    <SiteHeader articleShell />','').replace('    <SiteFooter articleShell />\n','')
   .replace('<footer role="note">','<footer>');
@@ -82,6 +84,31 @@ test('dated case broad element styles are scoped without changing original artic
  const s=read('src/styles/public-surface-case-2026-10-04.css');
  const original=s.replace(/(\.case-2026-10-04 )main (?=(?:a|p|h[1-6]|button|input|select|textarea|ul|ol|li|summary|form|nav|header|footer)(?:[\s:{\[,]))/g,'$1');
  assert.equal(sha(original),baseline.case_stylesheet);
+});
+
+
+test('shared favicon links cover the standard layout and all standalone dated readings',()=>{
+ const component=read('src/components/FaviconLinks.astro').trim().split('\n');
+ assert.deepEqual(component,[
+  '<link rel="icon" type="image/png" href="/favicon.png" />',
+  '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />',
+  '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />',
+  '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />'
+ ]);
+ for(const line of component){
+  const [,url]=line.match(/href="([^"]+)"/);
+  const bytes=readFileSync(new URL('../public'+url,import.meta.url));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',url);
+  const size=line.match(/sizes="(\d+)x\1"/)?.[1];
+  if(size) assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[Number(size),Number(size)],url);
+ }
+ const paths=['src/layouts/BaseLayout.astro',...DATED_SHELL_ROUTES.map(route=>'src/pages'+route.slice(0,-1)+'.astro')];
+ for(const p of paths) {
+  const source=read(p), head=source.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+  assert.equal((source.match(/<FaviconLinks \/>/g)||[]).length,1,p);
+  assert.match(head,/<FaviconLinks \/>/,p);
+  assert.doesNotMatch(head,/<link\b[^>]*\brel="(?:icon|apple-touch-icon)"/,p);
+ }
 });
 
 const valid='<header class="site-header"><nav class="site-nav"><button data-search-modal-trigger></button></nav><div data-public-search><section class="public-search__dialog"><input data-search-input></section></div></header><footer class="site-footer"></footer>';
