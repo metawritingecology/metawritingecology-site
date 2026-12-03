@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/bellwater.css";
+
+const issue = "/assets/bellwater/issue-01.png";
+---
+<BaseLayout title="The Lantern at Bellwater · Issue 01" description="Issue 01 of The Lantern at Bellwater, a harbor comic serial." mainClass="bellwater-page bellwater-reading">
+  <a class="bellwater-back" href="/comics/bellwater/">← All issues</a>
+  <p class="bellwater-eyebrow">Comic serial · Issue 01</p>
+  <h1>The Lantern at Bellwater</h1>
+  <figure>
+    <a id="bellwater-enlarge" class="bellwater-zoom-trigger" href={issue} aria-label="Enlarge Issue 01">
+      <img id="bellwater-plate" src={issue} width="1800" height="2400" alt="Issue 01. At Bellwater Harbor, two dockworkers wait for clearance before launching." />
+    </a>
+    <figcaption>Select the page to enlarge it.</figcaption>
+  </figure>
+  <a class="bellwater-back" href="/comics/bellwater/">← All issues</a>
+  <dialog class="bellwater-zoom" id="bellwater-zoom" aria-labelledby="bellwater-zoom-title">
+    <header>
+      <p id="bellwater-zoom-title">Issue 01 enlarged. Scroll to read the page.</p>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </header>
+    <div class="bellwater-zoom-scroll" tabindex="0" role="region" aria-label="Enlarged comic page">
+      <img alt="Issue 01, enlarged." width="1800" height="2400" />
+    </div>
+  </dialog>
+</BaseLayout>
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>("#bellwater-enlarge");
+  const original = document.querySelector<HTMLImageElement>("#bellwater-plate");
+  const dialog = document.querySelector<HTMLDialogElement>("#bellwater-zoom");
+  const scroller = dialog?.querySelector<HTMLDivElement>(".bellwater-zoom-scroll");
+  const image = scroller?.querySelector("img");
+  if (trigger && original && dialog && scroller && image && typeof dialog.showModal === "function") {
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = original.currentSrc || original.src;
+      dialog.showModal();
+      scroller.scrollTo(0, 0);
+    });
+    dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+  }
+</script>

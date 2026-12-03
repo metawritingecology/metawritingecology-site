@@ -1690,7 +1690,8 @@ test("canonical parity: eligible pages use BaseLayout or the exact standalone me
   "/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/",
   "/artistic-research/public-surface-case/2026-11-30/",
   "/artistic-research/public-surface-case/2026-12-01/",
-  "/artistic-research/public-surface-case/2026-12-02/"
+  "/artistic-research/public-surface-case/2026-12-02/",
+  "/artistic-research/public-surface-case/2026-12-04/"
   ]);
   const known = knownRouteSet();
   for (const route of known) {
@@ -1913,10 +1914,10 @@ test("classifyRobots: duplicate name/content WITHIN one meta tag fails closed (n
   );
 });
 
-test("buildExpectedRouteSet: real repo yields 63 routes, includes /about/, excludes prototype/interactive/404", () => {
+test("buildExpectedRouteSet: real repo yields 66 routes, includes /about/, excludes prototype/interactive/404", () => {
   const { expected, findings } = buildExpectedRouteSet({ pagesDir: DEFAULT_PAGES_DIR });
   assert.deepEqual(findings, [], `unexpected robots findings: ${findings.map((f) => f.message).join("; ")}`);
-  assert.equal(expected.size, 63);
+  assert.equal(expected.size, 66);
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-08-18/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-09-19/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-10-04/"));
@@ -2257,6 +2258,7 @@ function caseSectionAnchorIds(source, includeAsides = false) {
 // validateInternalLinks unchecked, so the test below asserts coverage.
 function knownFragmentsFromSource() {
   const anchors = new Map([["/diagnostic-entry-layer/", diagnosticEntryAnchorIds()]]);
+  anchors.set("/", caseSectionAnchorIds(rd("src/components/BellwaterHomepageEntry.astro")));
   // The 18 October reading cites these two existing sections. Derive their
   // literal section IDs from the target pages rather than exempting the links.
   for (const date of ["2026-08-18", "2026-09-19"]) {

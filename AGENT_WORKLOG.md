@@ -454,3 +454,9 @@ Validation: Astro build, link and fragment tests, and desktop and mobile renderi
 Agent-assisted edit. Added a mobile return link at the end of each Public Surface Case. The link goes directly to the case list in Artistic Research and is hidden on desktop.
 
 Validation: Astro build, rendered mobile and desktop case checks, and focused tests passed.
+
+### 2026-12-04: Add Why Rent It Out? and The Lantern at Bellwater
+
+Agent-assisted edit. Added the article and its homepage and Artistic Research entries, plus the Bellwater homepage feature, issue index, and Issue 01 reader.
+
+Validation: Astro build, sitemap verification, 338 focused tests, and desktop/mobile browser checks passed.
