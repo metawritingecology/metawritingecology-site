@@ -1,0 +1,45 @@
+.bellwater-entry{box-sizing:border-box;width:100%;margin:1.7rem 0 1.5rem;padding:0}
+.bellwater-spread{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(.65rem,1.45vw,1.25rem);align-items:stretch;min-width:0}
+.bellwater-banner{display:block;align-self:center;border-radius:2px;line-height:0}
+.bellwater-banner img{display:block;width:100%;height:auto;border-radius:2px;background:#eae1c8}
+.bellwater-plate{box-sizing:border-box;display:flex;min-width:0;flex-direction:column;justify-content:center;gap:.6rem;border:1px solid #67706a;border-radius:2px;background:#263030;color:#ece7d7!important;padding:.65rem .72rem;text-decoration:none!important}
+.bellwater-plate:hover{border-color:#bea886}
+.bellwater-plate-label{font:700 .72rem/1.25 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e8d8b8}
+.bellwater-crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1656/443;background:#f1edd9}
+.bellwater-crop img{position:absolute;display:block;width:108.696%;max-width:none;height:auto;left:-4.22%;top:-37.70%}
+.bellwater-shortcuts{display:flex;flex-wrap:wrap;gap:.125rem 1.25rem;align-items:center;margin:.18rem 0 0;font:.82rem/1.4 system-ui,sans-serif}
+.bellwater-shortcuts a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.2em}
+.bellwater-entry a:focus-visible{outline:2px solid #eac980;outline-offset:4px}
+@media(max-width:650px){.bellwater-spread{grid-template-columns:minmax(0,1fr)}.bellwater-plate{display:none}}
+@media(max-width:480px){.bellwater-entry{margin:1.35rem 0 1.1rem}}
+
+.bellwater-page { width:min(100%,60rem); padding-inline:clamp(1rem,5vw,2.5rem); }
+.bellwater-page h1 { max-width:22ch; margin:.17rem 0 .65rem; color:var(--text); font:700 clamp(2.25rem,6.5vw,4.1rem)/1.02 Georgia,serif; letter-spacing:normal; }
+.bellwater-page .bellwater-eyebrow { font:650 .75rem/1.4 system-ui,sans-serif; letter-spacing:.11em; text-transform:uppercase; color:#c5c4a6; margin:.85rem 0; }
+.bellwater-back,.bellwater-cta { display:inline-flex; align-items:center; min-height:44px; width:fit-content; text-underline-offset:.2em; }
+.bellwater-back { font-size:.86rem; }
+.bellwater-page .bellwater-cta { padding:.4rem .9rem; background:#eae1c8; color:#233333; border-radius:3px; font-weight:650; }
+.bellwater-page .bellwater-index-card { border:0; border-top:1px solid #536668; padding:1rem 0; max-width:36rem; }
+.bellwater-index-card h2 { margin:0 0 .32rem; font:700 1.56rem/1.2 Georgia,serif; }
+.bellwater-reading { max-width:48rem; }
+.bellwater-reading h1 { font-size:clamp(2.15rem,6vw,3.5rem); }
+.bellwater-reading figure { margin:0 0 1rem; max-width:42rem; }
+.bellwater-zoom-trigger { border:0; border-radius:2px; padding:0; background:#ede6cf; display:block; width:100%; cursor:zoom-in; }
+.bellwater-zoom-trigger img { display:block; width:100%; height:auto; }
+.bellwater-reading figcaption { font-size:.8rem; color:#c5c4a6; padding-top:.5rem; }
+.bellwater-page a:focus-visible,.bellwater-page button:focus-visible,.bellwater-transcript summary:focus-visible,.bellwater-zoom-scroll:focus-visible { outline:2px solid #e8c784; outline-offset:4px; }
+.bellwater-transcript { max-width:42rem; margin:0 0 1rem; border-block:1px solid #536668; }
+.bellwater-transcript summary { box-sizing:border-box; min-height:44px; padding:.6rem 0; cursor:pointer; color:var(--accent); }
+.bellwater-transcript-body { padding:0 0 .7rem; }
+.bellwater-transcript-body h2,.bellwater-transcript-body h3 { margin:1rem 0 .3rem; }
+.bellwater-transcript-body p { margin:0 0 .65rem; }
+.bellwater-zoom { box-sizing:border-box; position:fixed; inset:0; max-width:none; max-height:none; width:100%; height:100%; margin:0; padding:0; border:0; background:#171b1c; color:#e8e0ce; }
+.bellwater-zoom header { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.45rem .65rem; background:#242c2d; }
+.bellwater-zoom header p { margin:0; font-size:.8rem; }
+.bellwater-zoom header form { display:flex; flex-wrap:wrap; gap:.35rem; }
+.bellwater-zoom button { min-height:44px; color:#171b1c; background:#eae1c8; border:0; border-radius:3px; padding:.3rem .7rem; font-size:.92rem; }
+.bellwater-zoom[open] { display:flex; flex-direction:column; }
+.bellwater-zoom-scroll { overflow:auto; flex:1; min-height:0; overscroll-behavior:contain; outline-offset:-4px; }
+.bellwater-zoom-scroll img { display:block; width:max(100%,760px); height:auto; max-width:1050px; margin-inline:auto; }
+
+@media (max-width:430px) { .bellwater-page { padding-top:1.4rem; } }

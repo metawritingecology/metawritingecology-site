@@ -1,17 +1,21 @@
 ---
 import "../styles/northern-championships.css";
+import BellwaterHomepageEntry from "./BellwaterHomepageEntry.astro";
 ---
 <section class="mwe-scenes scene-entry" aria-labelledby="mwe-scenes-title">
 <header class="mwe-shelf-head"><div><p class="mwe-kicker">Recent work</p><h2 id="mwe-scenes-title">Start with a scene</h2></div><a href="/artistic-research/#selected-public-reading">View all slices</a>
 </header>
 <article class="nc-card" aria-label="The First Northern Championships"><div><a href="/artistic-research/public-surface-case/the-first-northern-championships/#events" class="mwe-event-update">Event Update · Two new competition provisions</a><a href="/artistic-research/public-surface-case/the-first-northern-championships/#organisers-notice" class="nc-home-letter">Also received: The 79 Party claims to have originated the event and has requested a note to that effect.</a><h3><a href="/artistic-research/public-surface-case/the-first-northern-championships/"><span class="nc-kicker">The First</span> Northern<br /> Championships</a></h3><p class="nc-copy">A fictional competition inspired by the aftermath of Taiwan’s local elections.</p></div><img class="nc-icon" src="/assets/northern-championships/stairs-and-ballot.svg" width="210" height="124" alt="" />
 </article>
+<article class="guandu-plate homecoming-plate" aria-labelledby="why-rent-it-out-title"><a class="rent-cover-link" aria-label="Read Why Rent It Out?" href="/artistic-research/public-surface-case/2026-12-04/"><img class="guandu-image" width="1536" height="1024" loading="lazy" decoding="async" alt="A winding road leads to a house with one lit window beneath a dark mountain sky." src="/assets/public-surface-case/why-rent-it-out/why-rent-it-out-night.png" /></a><div class="guandu-copy"><p class="date"><time datetime="2026-12-04">4 December 2026</time></p><h3 id="why-rent-it-out-title"><a class="rent-title-link" href="/artistic-research/public-surface-case/2026-12-04/">Why Rent It Out?</a></h3><p>A cheaper room still takes time.</p></div>
+</article>
 <article class="guandu-plate homecoming-plate" aria-labelledby="for-the-sake-of-the-bigger-picture-title"><img class="guandu-image" width="1536" height="1024" loading="lazy" decoding="async" alt="A sealed ballot box next to a microphone with its indicator lit." src="/assets/public-surface-case/for-the-sake-of-the-bigger-picture/after-the-polls-close.png" /><div class="guandu-copy"><p class="date"><time datetime="2026-12-02">2 December 2026</time></p><h3 id="for-the-sake-of-the-bigger-picture-title">For the Sake of the Bigger Picture</h3><p>What waits until after the votes are counted.</p><a href="/artistic-research/public-surface-case/2026-12-02/">Read For the Sake of the Bigger Picture · 2 December 2026</a></div>
 </article>
-<article class="guandu-plate homecoming-plate" aria-labelledby="once-its-been-said-title"><img class="guandu-image" width="1536" height="1024" loading="lazy" decoding="async" alt="A paper seal across a half-open door, with a light switch on the wall beside it." src="/assets/public-surface-case/once-its-been-said/cover.webp" /><div class="guandu-copy"><p class="date"><time datetime="2026-12-01">1 December 2026</time></p><h3 id="once-its-been-said-title">Once It’s Been Said</h3><p>What happens between saying something and doing it.</p><a href="/artistic-research/public-surface-case/2026-12-01/">Read Once It’s Been Said · 1 December 2026</a></div>
-</article>
+<BellwaterHomepageEntry />
 <div class="mwe-rail-head"><h3 id="mwe-archive-title">From the archive</h3><div class="mwe-controls" hidden><button type="button" data-playback aria-label="Pause automatic rotation">Pause</button><button type="button" data-dir="-1" aria-controls="mwe-archive">Previous</button><button type="button" data-dir="1" aria-controls="mwe-archive">Next</button></div></div>
 <ul id="mwe-archive" class="mwe-rail" aria-labelledby="mwe-archive-title" tabindex="0">
+<li class="mwe-card"><a class="mwe-card-link" href="/artistic-research/public-surface-case/2026-12-01/"><span class="mwe-art" aria-hidden="true"><img loading="lazy" alt="" src="/assets/public-surface-case/once-its-been-said/cover.webp" width="160" height="100" /></span><span class="mwe-copy"><time class="mwe-date" datetime="2026-12-01">1 December 2026</time><span class="mwe-name">Once It’s Been Said</span></span></a>
+</li>
 <li class="mwe-card"><a class="mwe-card-link" href="/artistic-research/public-surface-case/2026-11-30/"><span class="mwe-art" aria-hidden="true"><img loading="lazy" alt="" src="/assets/public-surface-case/the-first-year-of-several-countries/cover.webp" width="160" height="100" /></span><span class="mwe-copy"><time class="mwe-date" datetime="2026-11-30">30 November 2026</time><span class="mwe-name">The First Year of Several Countries</span></span></a>
 </li>
 <li class="mwe-card"><a class="mwe-card-link" href="/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/"><span class="mwe-art" aria-hidden="true"><img loading="lazy" alt="" src="/assets/public-surface-case/makes-no-difference-to-me/cover.png" width="160" height="100" /></span><span class="mwe-copy"><time class="mwe-date" datetime="2026-11-29">29 November 2026</time><span class="mwe-name">Makes No Difference to Me</span></span></a>
@@ -208,6 +212,10 @@ import "../styles/northern-championships.css";
 .mwe-shelf-head{margin-bottom:1rem}
 .scene-entry>.guandu-plate{margin:0 0 1.25rem}
 .scene-entry>.homecoming-plate img{aspect-ratio:3/2;object-fit:contain;align-self:center}
+.guandu-plate .rent-cover-link{order:2;display:block;min-width:0;align-self:center}
+.guandu-plate .rent-cover-link img{display:block;width:100%;height:auto;min-height:0}
+.scene-entry article .rent-title-link{color:inherit;font:inherit;text-underline-offset:.15em}
+.guandu-plate .rent-cover-link:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
 .nc-card .mwe-event-update{display:inline-block;margin:0 0 1rem;padding:.22rem .55rem;border:1px solid #e4b564;color:#f3d8a8;background:#10252c;font:650 .76rem/1.4 ui-monospace,monospace;letter-spacing:.055em;text-decoration:none;text-transform:uppercase}
 .nc-card .mwe-event-update:hover,.nc-card .mwe-event-update:focus-visible{color:#163039;background:#e4b564;outline:2px solid #e4b564;outline-offset:3px}
 .nc-card .nc-home-letter{display:block;box-sizing:border-box;width:fit-content;max-width:100%;margin:.38rem 0 .7rem;padding:.32rem .54rem;border-left:2px solid #688898;color:inherit;font-size:.81rem;line-height:1.4;text-underline-offset:.18em;text-decoration:underline;overflow-wrap:anywhere}

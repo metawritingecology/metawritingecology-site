@@ -73,6 +73,12 @@ It only states how the same system may be read when approached through artistic 
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. The original dated specimen is preserved as written. Later readings may appear on a separate follow-up page or as a dated addition on the original page, distinct from its text and sources.
 
+#### 4 December 2026 — Why Rent It Out?
+
+A cheaper room still takes time.
+
+[Enter Public Surface Case — Why Rent It Out?](/artistic-research/public-surface-case/2026-12-04/)
+
 #### 2 December 2026 — For the Sake of the Bigger Picture
 
 What waits until after the votes are counted.
