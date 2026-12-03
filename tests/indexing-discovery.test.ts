@@ -2240,11 +2240,12 @@ function diagnosticEntryAnchorIds() {
 // These case pages declare their section anchors as literal HTML attributes.
 // Consume complete quoted attribute values so data-id or an id-looking value
 // cannot masquerade as the browser's actual id attribute.
-function caseSectionAnchorIds(source) {
+function caseSectionAnchorIds(source, includeAsides = false) {
   const ids = new Set();
   const html = source.replace(/<!--[\s\S]*?-->/g, "");
-  for (const tag of html.matchAll(/<section\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g)) {
-    for (const attr of tag[0].slice(8, -1).matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+  const landmark = includeAsides ? /<(?:section|aside)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g : /<section\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g;
+  for (const tag of html.matchAll(landmark)) {
+    for (const attr of tag[0].replace(/^<[a-z]+\b/, "").slice(0, -1).matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
       if (attr[1].toLowerCase() === "id") ids.add(attr[2] ?? attr[3]);
     }
   }
@@ -2271,7 +2272,7 @@ function knownFragmentsFromSource() {
     .map(([, heading]) => heading.toLowerCase().replace(/ +/g, "-"));
   anchors.set("/artistic-research/", new Set(researchHeadingIds));
   const poster = rd("src/pages/artistic-research/public-surface-case/the-first-northern-championships.astro");
-  anchors.set("/artistic-research/public-surface-case/the-first-northern-championships/", caseSectionAnchorIds(poster));
+  anchors.set("/artistic-research/public-surface-case/the-first-northern-championships/", caseSectionAnchorIds(poster, true));
   return anchors;
 }
 

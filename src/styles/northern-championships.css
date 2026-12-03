@@ -57,3 +57,8 @@
 .nc-grid section:nth-child(3) .nc-addendum{transform:rotate(1deg);margin-left:.3rem;margin-right:auto}
 .nc-addendum strong{display:block;margin-bottom:.22rem;letter-spacing:.12em;text-transform:uppercase;color:#753825;font:750 .68rem/1.25 ui-monospace,monospace;}
 @media(width<=590px){.nc-grid .nc-addendum{margin-top:1rem;max-width:94%;font-size:.87rem}.nc-grid section:nth-child(3) .nc-addendum{margin-left:auto;margin-right:.25rem}}
+
+.nc-grid .nc-organisers-notice{box-sizing:border-box;max-width:96%;width:max-content;margin:1.05rem 0 0;padding:.62rem .8rem .7rem;border:1px solid #7e949e;border-top:3px solid #537184;background:#d8e4e7;color:#203239;box-shadow:2px 3px 0 #20323928;font-size:.87rem;line-height:1.4;scroll-margin-top:1rem;overflow-wrap:anywhere}
+.nc-organisers-notice strong{display:block;margin-bottom:.22rem;letter-spacing:.12em;text-transform:uppercase;color:#365461;font:750 .68rem/1.25 ui-monospace,monospace}
+@media(width>590px){.nc-grid .nc-organisers-notice{transform:rotate(.7deg)}}
+@media(width<=590px){.nc-grid .nc-organisers-notice{max-width:100%}}

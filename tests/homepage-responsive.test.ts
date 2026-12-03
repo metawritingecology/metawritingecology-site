@@ -36,6 +36,7 @@ function assertReadingLinks(markup: string) {
   assert.deepEqual(paths.sort(), [
     '/artistic-research/public-surface-case/the-first-northern-championships/',
     '/artistic-research/public-surface-case/the-first-northern-championships/#events',
+    '/artistic-research/public-surface-case/the-first-northern-championships/#organisers-notice',
     '/artistic-research/#selected-public-reading',
     '/artistic-research/public-surface-case/2026-12-01/',
     '/artistic-research/public-surface-case/2026-12-02/',
@@ -279,6 +280,21 @@ test('the two event stickers sit within their own events and the homepage update
   assert.match(poster, /class="nc-grid" id="events"/);
   assert.match(poster, /The Mochi Cup(?:(?!<\/section>)[\s\S])*?Utensils will be provided upon request/);
   assert.match(poster, /The Stair Descent(?:(?!<\/section>)[\s\S])*?stairway handrails on even-numbered floors will be removed/);
+});
+
+test('the organiser notice is a separate entry linked from the existing competition card', () => {
+  const event = "/artistic-research/public-surface-case/the-first-northern-championships/";
+  const poster = readFileSync(new URL('../src/pages'+event.slice(0,-1)+'.astro', import.meta.url), 'utf8');
+  const update = source.indexOf(event+'#events');
+  const notice = source.indexOf(event+'#organisers-notice');
+  assert(update >= 0 && notice > update);
+  assert.equal(source.split(event+'#organisers-notice').length, 2);
+  assert(source.includes("Also received: The 79 Party claims to have originated the event and has requested a note to that effect."));
+  const bonus = poster.split('Bonus Points</h2>')[1]?.split('</section>')[0] ?? '';
+  assert.match(bonus, /entrant has not yet started.<\/p>\s*<aside[^>]*id="organisers-notice"/);
+  assert(bonus.includes("Organiser’s Notice"));
+  assert(bonus.includes("The 79 Party has written to the organising committee to assert that it originated this event and to request that its claim be noted in the event announcement. The claim has been entered into the record. The competition rules remain unchanged."));
+  assert.equal(poster.split('id="organisers-notice"').length, 2);
 });
 
 test('the competition feature retains its responsive headline rather than the generic link font', () => {
