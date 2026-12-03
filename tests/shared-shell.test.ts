@@ -1,7 +1,7 @@
 // @ts-nocheck — Node contract tests; no new dependencies.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { DATED_SHELL_ROUTES, SHELL_EXCEPTIONS, shellCounts, assertShellCounts } from '../scripts/lib/shared-shell-contract.mjs';
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
@@ -172,4 +172,17 @@ test('The recent dated cases use the top navigation and shared footer without re
   assert.match(page,/<main id="article"/);
   assert.doesNotMatch(page,/Back to the beginning|Return to Artistic Research/);
  }
+});
+
+test('every public surface case uses the shared case-list return link at the end', () => {
+ const dir='src/pages/artistic-research/public-surface-case/';
+ const names=readdirSync(new URL('../'+dir,import.meta.url)).filter(name=>name.endsWith('.astro'));
+ assert(names.includes('the-first-northern-championships.astro'));
+ assert(names.includes('2026-08-18.astro'));
+ for(const name of names) assert.match(read(dir+name), /<(?:SiteFooter articleShell|BaseLayout)\b/, name);
+ assert.match(read('src/layouts/BaseLayout.astro'), /<SiteFooter \/>/);
+ const footer=read('src/components/SiteFooter.astro');
+ assert.match(footer, /showCaseReturn &&\s*\(\s*<nav\b[\s\S]*?href="\/artistic-research\/#public-surface-case">Back to Public Surface Cases<\/a>[\s\S]*?<footer/);
+ assert.match(footer, /display: none;[\s\S]*?@media screen and \(max-width: 760px\)[\s\S]*?display: block/);
+ assert.match(read('src/pages/artistic-research.md'), /^### Public Surface Case$/m);
 });
