@@ -442,3 +442,9 @@ Validation: Astro build, desktop and mobile navigation without page scripts, 340
 Agent-assisted fix. Reused the existing site icons on the home layout and 23 standalone artistic readings; article content and layout are unchanged.
 
 Validation: Astro build, rendered HTML and PNG asset checks, and focused tests passed.
+
+### 2026-12-03: Add a Northern Championships organiser notice
+
+Agent-assisted edit. Added a new homepage notice link and a separate letter in Bonus Points. Existing competition provisions and artwork are unchanged.
+
+Validation: Astro build, link and fragment tests, and desktop and mobile rendering passed.
