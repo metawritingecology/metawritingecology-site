@@ -429,3 +429,10 @@ Validation: Astro build and focused tests passed. Full Site CI pending.
 Follow-up: Matched standard desktop prose to the 4 October original while retaining the mobile layout. Desktop and mobile checked in Chrome.
 
 Follow-up: Restored the original mobile gutters for the 18 October and 15 November readings. Chrome verified the 400 px layout and the unchanged desktop alignment.
+
+
+### 2026-12-02: Organize Artistic Research reading
+
+Agent-assisted layout. Reordered the Artistic Research index, added its public navigation link in llms.txt, and updated the catalog test. Clarified how dated follow-ups are added. Kept boundary statements, URLs and metadata.
+
+Validation: Astro build, desktop and mobile navigation without page scripts, 340 focused tests, and rendered sitemap and metadata checks passed. Full Site CI pending.

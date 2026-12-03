@@ -267,14 +267,38 @@ test('publication-status cleanup is limited to the two explicitly removed states
  assert(composed.includes('The interactive version should retain these source distinctions and the case&#39;s date and cutoff.'));
 });
 
-test('Artistic Research separates three slices and the two distinct case groups', () => {
- const page=read('src/pages/artistic-research.md');
- for(const date of ['25 July 2026','31 July 2026','7 August 2026']) assert.equal(page.split('### Public Slice — '+date+'\n').length-1,1);
- const first=page.split('#### 18 August 2026 and 19 September 2026\n')[1]?.split('#### 4 October 2026 — original and revisited\n')[0];
- const second=page.split('#### 4 October 2026 — original and revisited\n')[1]?.split('\n## ')[0];
- assert(first&&second);
- for(const route of ['2026-08-18','2026-09-19']) {assert(first.includes('/public-surface-case/'+route+'/')); assert(!second.includes('/public-surface-case/'+route+'/'));}
- for(const route of ['2026-10-04','2026-10-04-revisited']) {assert(second.includes('/public-surface-case/'+route+'/')); assert(!first.includes('/public-surface-case/'+route+'/'));}
+test('Artistic Research keeps visible orientation and separates cases, slices and the competition', () => {
+ const page=read('src/pages/artistic-research.md').replace(/\r\n/g,'\n');
+ const catalogStart=page.indexOf('\n## Selected Public Reading\n');
+ assert(catalogStart>0);
+ for(const heading of ['Bridge Position','Minimal Formulation','Viewer, Reader, Machine','Boundary']) {
+  const at=page.indexOf('\n## '+heading+'\n'); assert(at>0&&at<catalogStart,heading);
+ }
+ const catalog=page.slice(catalogStart).split('\n## Research and Art Are Not Separated Here\n')[0];
+ const [cases,slices]=catalog.split('\n### Public Slice\n');
+ const [measurements,repositoryAndEvent]=slices.split('\n#### Repository States\n');
+ const [repository,event]=repositoryAndEvent.split('\n### The First Northern Championships\n');
+ assert(measurements.includes('\n#### Measurement\n'));
+ for(const [group,dates] of [[measurements,['2026-11-28','2026-07-31']],[repository,['2026-08-07','2026-07-25']]] as const) {
+  let previous=-1;
+  for(const date of dates) {
+   const href='/artistic-research/public-slice/'+date+'/';
+   assert.equal(catalog.split(href).length-1,1,date);
+   const at=group.indexOf(href); assert(at>previous,date); previous=at;
+  }
+ }
+ const subcase=(prefix:string)=>cases.split('\n#### '+prefix).at(1)?.split(/\n#{2,4} /)[0]??'';
+ const august=subcase('18 August 2026 and 19 September 2026');
+ const october=subcase('4 October 2026');
+ assert(cases.indexOf('#### 1 December 2026')<cases.indexOf('#### 4 October 2026'));
+ assert(cases.indexOf('#### 4 October 2026')<cases.indexOf('#### 18 August 2026'));
+ for(const route of ['2026-08-18','2026-09-19']) {assert(august.includes('/public-surface-case/'+route+'/'));assert(!october.includes('/public-surface-case/'+route+'/'));}
+ for(const route of ['2026-10-04','2026-10-04-revisited']) {assert(october.includes('/public-surface-case/'+route+'/'));assert(!august.includes('/public-surface-case/'+route+'/'));}
+ assert.match(august,/\n- \[Follow-up[^\n]+2026-09-19\//);
+ assert.match(october,/\n- \[5 October[^\n]+#latest-disciplinary-levels/);
+ assert.match(october,/\n- \[21 November[^\n]+#november-harm-reduction/);
+ assert(event.includes('/public-surface-case/the-first-northern-championships/'));
+ assert(!cases.includes('/public-surface-case/the-first-northern-championships/'));
 });
 
 test('earlier additions retain dark text and source URLs when hovered in print', () => {
