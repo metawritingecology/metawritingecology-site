@@ -460,3 +460,7 @@ Validation: Astro build, rendered mobile and desktop case checks, and focused te
 Agent-assisted edit. Added the article and its homepage and Artistic Research entries, plus the Bellwater homepage feature, issue index, and Issue 01 reader.
 
 Validation: Astro build, sitemap verification, 338 focused tests, and desktop/mobile browser checks passed.
+
+### 2026-12-04: Add the Bellwater Issue 01 transcript
+
+Agent-assisted edit. Added a transcript and made it reachable from the enlarged reader. Focused tests and mobile/desktop keyboard checks passed.

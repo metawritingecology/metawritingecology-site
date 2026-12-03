@@ -10,18 +10,43 @@ const issue = "/assets/bellwater/issue-01.png";
   <h1>The Lantern at Bellwater</h1>
   <figure>
     <a id="bellwater-enlarge" class="bellwater-zoom-trigger" href={issue} aria-label="Enlarge Issue 01">
-      <img id="bellwater-plate" src={issue} width="1800" height="2400" alt="Issue 01. At Bellwater Harbor, two dockworkers wait for clearance before launching." />
+      <img id="bellwater-plate" src={issue} width="1800" height="2400" alt="Issue 01. At Bellwater Harbor, two dockworkers wait for clearance before launching. A transcript follows." />
     </a>
     <figcaption>Select the page to enlarge it.</figcaption>
   </figure>
+  <details class="bellwater-transcript" id="bellwater-transcript">
+    <summary>Transcript</summary>
+    <div class="bellwater-transcript-body">
+      <h2>The Lantern at Bellwater</h2>
+      <p>A Harbor Story • Issue 1</p>
+      <h3>Opening panel</h3>
+      <p>Two workers stand at the waterfront. A rust-colored boat and a hanging hook are visible behind them.</p>
+      <p><strong>Caption:</strong> At Bellwater Harbor, work waits on the tide.</p>
+      <h3>1 • The Wait</h3>
+      <p>Hale and Jo stand beside a coiled rope and a posted notice.</p>
+      <p><strong>Hale:</strong> Timber’s ready.<br /><strong>Jo:</strong> Then why wait?</p>
+      <h3>2 • The Passage</h3>
+      <p>Jo stands by the water with the landing lamp to the right.</p>
+      <p><strong>Jo:</strong> The landing lamp. Is the lane still closed?<br /><strong>Hale:</strong> We’ll check.</p>
+      <h3>3 • The Signal</h3>
+      <p><strong>Jo:</strong> I’ll signal the launch.<br /><strong>Hale:</strong> I’ll read the notice.</p>
+      <p>Hale and Jo stand on the quay. Curved lines surround the landing lamp. A sign reads “LANDING CLEAR.”</p>
+      <p><strong>Hale:</strong> Notice says clear. We’ll wait for the office to confirm.</p>
+      <p><strong>Final caption:</strong> CLEARANCE PENDING</p>
+      <p><strong>Printed footer:</strong> Regular Issue • 1964<br />Bellwater Press • Stories of the Working Waterfront</p>
+    </div>
+  </details>
   <a class="bellwater-back" href="/comics/bellwater/">← All issues</a>
   <dialog class="bellwater-zoom" id="bellwater-zoom" aria-labelledby="bellwater-zoom-title">
     <header>
       <p id="bellwater-zoom-title">Issue 01 enlarged. Scroll to read the page.</p>
-      <form method="dialog"><button autofocus>Close</button></form>
+      <form method="dialog">
+        <button value="transcript">Open transcript</button>
+        <button value="close" autofocus>Close</button>
+      </form>
     </header>
     <div class="bellwater-zoom-scroll" tabindex="0" role="region" aria-label="Enlarged comic page">
-      <img alt="Issue 01, enlarged." width="1800" height="2400" />
+      <img alt="Issue 01, enlarged. A transcript is available from the Open transcript button." width="1800" height="2400" />
     </div>
   </dialog>
 </BaseLayout>
@@ -31,15 +56,25 @@ const issue = "/assets/bellwater/issue-01.png";
   const dialog = document.querySelector<HTMLDialogElement>("#bellwater-zoom");
   const scroller = dialog?.querySelector<HTMLDivElement>(".bellwater-zoom-scroll");
   const image = scroller?.querySelector("img");
-  if (trigger && original && dialog && scroller && image && typeof dialog.showModal === "function") {
+  const transcript = document.querySelector<HTMLDetailsElement>("#bellwater-transcript");
+  const summary = transcript?.querySelector("summary");
+  if (trigger && original && dialog && scroller && image && transcript && summary && typeof dialog.showModal === "function") {
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.addEventListener("click", (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       image.src = original.currentSrc || original.src;
+      dialog.returnValue = "";
       dialog.showModal();
       scroller.scrollTo(0, 0);
     });
-    dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+    dialog.addEventListener("close", () => {
+      if (dialog.returnValue === "transcript") {
+        transcript.open = true;
+        summary.focus();
+      } else {
+        trigger.focus({ preventScroll: true });
+      }
+    });
   }
 </script>

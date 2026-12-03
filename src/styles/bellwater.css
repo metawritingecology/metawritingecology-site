@@ -27,10 +27,16 @@
 .bellwater-zoom-trigger { border:0; border-radius:2px; padding:0; background:#ede6cf; display:block; width:100%; cursor:zoom-in; }
 .bellwater-zoom-trigger img { display:block; width:100%; height:auto; }
 .bellwater-reading figcaption { font-size:.8rem; color:#c5c4a6; padding-top:.5rem; }
-.bellwater-page a:focus-visible,.bellwater-page button:focus-visible,.bellwater-zoom-scroll:focus-visible { outline:2px solid #e8c784; outline-offset:4px; }
+.bellwater-page a:focus-visible,.bellwater-page button:focus-visible,.bellwater-transcript summary:focus-visible,.bellwater-zoom-scroll:focus-visible { outline:2px solid #e8c784; outline-offset:4px; }
+.bellwater-transcript { max-width:42rem; margin:0 0 1rem; border-block:1px solid #536668; }
+.bellwater-transcript summary { box-sizing:border-box; min-height:44px; padding:.6rem 0; cursor:pointer; color:var(--accent); }
+.bellwater-transcript-body { padding:0 0 .7rem; }
+.bellwater-transcript-body h2,.bellwater-transcript-body h3 { margin:1rem 0 .3rem; }
+.bellwater-transcript-body p { margin:0 0 .65rem; }
 .bellwater-zoom { box-sizing:border-box; position:fixed; inset:0; max-width:none; max-height:none; width:100%; height:100%; margin:0; padding:0; border:0; background:#171b1c; color:#e8e0ce; }
 .bellwater-zoom header { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.45rem .65rem; background:#242c2d; }
 .bellwater-zoom header p { margin:0; font-size:.8rem; }
+.bellwater-zoom header form { display:flex; flex-wrap:wrap; gap:.35rem; }
 .bellwater-zoom button { min-height:44px; color:#171b1c; background:#eae1c8; border:0; border-radius:3px; padding:.3rem .7rem; font-size:.92rem; }
 .bellwater-zoom[open] { display:flex; flex-direction:column; }
 .bellwater-zoom-scroll { overflow:auto; flex:1; min-height:0; overscroll-behavior:contain; outline-offset:-4px; }

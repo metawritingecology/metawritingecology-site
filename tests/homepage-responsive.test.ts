@@ -384,3 +384,27 @@ test('Bellwater sits before the archive and opens only the first published issue
   assert.deepEqual([...assets].sort(), ['/assets/bellwater/homepage-banner.png', '/assets/bellwater/issue-01.png']);
   assert.doesNotMatch(component + index + reader, /data:image/);
 });
+
+test('the Issue 01 transcript follows the printed reading order and is reachable from zoom', () => {
+  const reader = readFileSync(new URL('../src/pages/comics/bellwater/01.astro', import.meta.url), 'utf8');
+  const transcript = reader.match(/<details[^>]+id="bellwater-transcript"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(transcript);
+  const printed = [
+    'A Harbor Story • Issue 1', 'At Bellwater Harbor, work waits on the tide.',
+    '1 • The Wait', 'Timber’s ready.', 'Then why wait?',
+    '2 • The Passage', 'The landing lamp. Is the lane still closed?', 'We’ll check.',
+    '3 • The Signal', 'I’ll signal the launch.', 'I’ll read the notice.', 'LANDING CLEAR',
+    'Notice says clear. We’ll wait for the office to confirm.', 'CLEARANCE PENDING',
+    'Regular Issue • 1964', 'Bellwater Press • Stories of the Working Waterfront',
+  ];
+  let cursor = 0;
+  for (const line of printed) {
+    const next = transcript.indexOf(line, cursor);
+    assert.ok(next >= cursor, line);
+    cursor = next + line.length;
+  }
+  assert.match(reader, /<details class="bellwater-transcript" id="bellwater-transcript">\s*<summary>Transcript<\/summary>/);
+  assert.match(reader, /<form method="dialog">\s*<button value="transcript">Open transcript<\/button>/);
+  assert.match(reader, /dialog\.returnValue = "";\s*dialog\.showModal\(\)/);
+  assert.match(reader, /if \(dialog\.returnValue === "transcript"\) \{\s*transcript\.open = true;\s*summary\.focus\(\)/);
+});
