@@ -73,6 +73,12 @@ It only states how the same system may be read when approached through artistic 
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. The original dated specimen is preserved as written. Later readings may appear on a separate follow-up page or as a dated addition on the original page, distinct from its text and sources.
 
+#### 4 December 2026 — Thirty Dollars Short
+
+Who pays for what doesn’t appear on the bill?
+
+[Enter Public Surface Case — Thirty Dollars Short](/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/)
+
 #### 4 December 2026 — Who Stays?
 
 What a survey about defending Taiwan cannot tell us.

@@ -1,0 +1,42 @@
+---
+import FaviconLinks from "../../../components/FaviconLinks.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import SchemaJsonLd from "../../../components/SchemaJsonLd.astro";
+import { resolvePublicMetadata, buildJsonLd, APPROVED_PRODUCTION_ORIGIN } from "../../../lib/publicMetadata";
+import "../../../styles/global.css";
+import "../../../styles/public-surface-case-2026-11-26.css";
+import bodyHTML from "../../../data/public-surface-case/thirty-dollars-short/rendered-body.en.html?raw";
+const siteOrigin = (Astro.site ?? new URL(APPROVED_PRODUCTION_ORIGIN)).origin;
+const publicMetadata = resolvePublicMetadata({
+  route: Astro.url.pathname,
+  title: "Thirty Dollars Short",
+  description: "Who pays for what doesn’t appear on the bill?",
+  siteOrigin
+});
+const jsonLd = buildJsonLd(publicMetadata, siteOrigin);
+---
+<!doctype html>
+<html lang={publicMetadata.language}>
+<head>
+  <FaviconLinks />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>{publicMetadata.title}</title>
+  <meta name="description" content={publicMetadata.description} />
+  <link rel="canonical" href={publicMetadata.canonicalUrl} />
+  {jsonLd && <SchemaJsonLd data={jsonLd} />}
+</head>
+<body id="top">
+  <a class="skip" href="#article">Skip to article</a>
+  <SiteHeader articleShell />
+  <main id="article" tabindex="-1" set:html={bodyHTML} />
+  <SiteFooter articleShell />
+</body>
+</html>
+
+<style is:global>
+  .neutrality-case .envelope-opening { margin: 0 0 1.75rem; padding: .2rem 0 .2rem clamp(.8rem, 3vw, 1.35rem); border-inline-start: 2px solid #938166; }
+  .neutrality-case .envelope-opening p:last-child { margin-bottom: 0; }
+</style>

@@ -472,3 +472,7 @@ Agent-assisted edit. Removed the source return arrows, retaining all four number
 ### 2026-12-04: Add Who Stays?
 
 Agent-assisted edit. Added the article, its homepage and Artistic Research entries, and the new archive position for the former feature. Focused tests and desktop/mobile layout and link checks passed.
+
+### 2026-12-04: Add Thirty Dollars Short
+
+Agent-assisted edit. Added the dated case, its homepage line illustration and Artistic Research entry; moved Why Rent It Out? to the archive. Preserved both homepage feature widths, the pinned event, the Bellwater entry, and the shared mobile return. All 339 focused tests and the Astro type check passed. The local Cloudflare build stopped at network-interface discovery; repository CI remains the full-build check.
