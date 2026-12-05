@@ -476,3 +476,9 @@ Agent-assisted edit. Added the article, its homepage and Artistic Research entri
 ### 2026-12-04: Add Thirty Dollars Short
 
 Agent-assisted edit. Added the dated case, its homepage line illustration and Artistic Research entry; moved Why Rent It Out? to the archive. Preserved both homepage feature widths, the pinned event, the Bellwater entry, and the shared mobile return. All 339 focused tests and the Astro type check passed. The local Cloudflare build stopped at network-interface discovery; repository CI remains the full-build check.
+
+### 2026-12-05: Add A New Position
+
+Agent-assisted edit. Added the dated Public Surface Case, its homepage line illustration and text-only Artistic Research entry. Kept two featured readings and moved Who Stays? to the homepage archive. The article uses the existing reading template and numbered sources, with a 12:30 Taiwan-time source cutoff.
+
+Validation: 329 focused tests and an Astro static preview build passed. The local Cloudflare build did not complete; the full build remains for repository CI.

@@ -85,6 +85,7 @@ const INDEXABLE_CASE_ROUTES = [
   "/artistic-research/public-surface-case/2026-12-04/",
   "/artistic-research/public-surface-case/2026-12-04-who-stays/",
   "/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/",
+  "/artistic-research/public-surface-case/2026-12-05-a-new-position/",
   "/artistic-research/public-surface-case/the-first-northern-championships/",
   "/northern-championships-registration/"
 ];
@@ -485,7 +486,7 @@ export async function verifyMetadataBuild({ port, testHooks } = {}) {
   const { expected, findings: robotsFindings } = buildExpectedRouteSet({ pagesDir: PAGES_DIR });
   for (const f of robotsFindings) check(false, "ROBOTS_CONTRACT", "page robots contract unambiguous", f.message);
   const indexableRoutes = [...expected].sort();
-  check(indexableRoutes.length === 68, "INDEXABLE_COUNT", "exactly 68 indexable routes", `${indexableRoutes.length}`);
+  check(indexableRoutes.length === 69, "INDEXABLE_COUNT", "exactly 69 indexable routes", `${indexableRoutes.length}`);
   for (const route of INDEXABLE_CASE_ROUTES) {
     check(expected.has(route), "CASE_INDEXABLE_MEMBER", "authorized case is in the independently derived indexable set", route);
   }
