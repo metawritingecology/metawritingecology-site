@@ -31,7 +31,8 @@ test('shell route coverage is the approved dated routes and two preserved except
   '/artistic-research/public-surface-case/2026-12-02/',
   '/artistic-research/public-surface-case/2026-12-04/',
   '/artistic-research/public-surface-case/2026-12-04-who-stays/',
-  '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/'
+  '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/',
+  '/artistic-research/public-surface-case/2026-12-05-a-new-position/'
  ]);
  assert.deepEqual(SHELL_EXCEPTIONS,['/language-pressure-test-lab-prototype/','/404/']);
 });
@@ -123,6 +124,15 @@ test('rendered shell counter recognizes real markup, boolean attrs and quoted an
 test('the second usage slice has the dated site shell without a separate article footer',()=>{
  const route='/artistic-research/public-slice/2026-11-28/';
  const html=valid.replace('<header ','<header data-article-shell ').replace('<footer ','<footer data-article-shell ');
+ assertShellCounts(shellCounts(html),{present:true,dated:true},route);
+ assert.throws(()=>assertShellCounts(shellCounts(html+'<footer role="note">Unexpected article footer</footer>'),{present:true,dated:true},route),/original article footer count/);
+});
+test('A New Position uses the shared shell without a separate article footer',()=>{
+ const route='/artistic-research/public-surface-case/2026-12-05-a-new-position/';
+ const page=read('src/pages'+route.slice(0,-1)+'.astro');
+ for (const component of ['SiteHeader','SiteFooter']) assert.equal(page.split('<'+component+' articleShell />').length,2);
+ const body=read('src/data/public-surface-case/a-new-position/rendered-body.en.html');
+ const html=valid.replace('<header ','<header data-article-shell ').replace('<footer ','<footer data-article-shell ')+body;
  assertShellCounts(shellCounts(html),{present:true,dated:true},route);
  assert.throws(()=>assertShellCounts(shellCounts(html+'<footer role="note">Unexpected article footer</footer>'),{present:true,dated:true},route),/original article footer count/);
 });

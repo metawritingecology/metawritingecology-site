@@ -25,7 +25,8 @@ export const DATED_SHELL_ROUTES = [
   '/artistic-research/public-surface-case/2026-12-02/',
   '/artistic-research/public-surface-case/2026-12-04/',
   '/artistic-research/public-surface-case/2026-12-04-who-stays/',
-  '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/'
+  '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/',
+  '/artistic-research/public-surface-case/2026-12-05-a-new-position/'
 ];
 export const SHELL_EXCEPTIONS = ['/language-pressure-test-lab-prototype/', '/404/'];
 
@@ -83,7 +84,8 @@ export function assertShellCounts(counts, { present, dated }, route) {
       route === '/artistic-research/public-surface-case/2026-12-02/' ||
       route === '/artistic-research/public-surface-case/2026-12-04/' ||
       route === '/artistic-research/public-surface-case/2026-12-04-who-stays/' ||
-      route === '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/';
+      route === '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/' ||
+      route === '/artistic-research/public-surface-case/2026-12-05-a-new-position/';
     const scopedFooter = route.includes('/2026-07-25/') || route.includes('/2026-07-31/');
     if (counts.articleFooters !== (withoutArticleFooter ? 0 : 1)) throw new Error(`${route}: original article footer count ${counts.articleFooters}`);
     if (counts.articleNotes !== (!withoutArticleFooter && !scopedFooter ? 1 : 0)) throw new Error(`${route}: article footer landmark count ${counts.articleNotes}`);
