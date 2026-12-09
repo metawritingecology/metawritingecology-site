@@ -484,3 +484,9 @@ Agent-assisted edit. Added the dated Public Surface Case, its homepage line illu
 Validation: 329 focused tests and an Astro static preview build passed. The local Cloudflare build did not complete; the full build remains for repository CI.
 
 Follow-up: Synchronized the adjacency metadata tests with the 69 indexable routes and registered the new article in the shared-shell contract. No article text, artwork, or layout changed. All 341 focused tests and rendered shared-shell checks for 27 dated pages passed.
+
+### 2026-12-09: Preserve the dependency baseline for PR #210
+
+Agent-assisted dependency maintenance. In PR #210, keep the approved Cloudflare adapter (14.4.10) and Wrangler (4.171.0) pins. Refresh the lockfile and the exact-baseline declarations in the rendering boundary test without changing the frozen check pipeline or prohibited-package rules. Preserve unrelated importer resolutions, including the Astro checker and language-server peer context. The adapter requires its Vite 8.4 line; Astro's existing Vite resolution is unchanged.
+
+Validation: Compared the locked dependency graph and direct pins with the previous baseline, verified the new lock identity and unchanged worklog prefix, and checked for prohibited packages. The frozen install, site build and full test suite remain subject to Linux Site CI. No independent review of the final revision was completed at the time of this entry.
