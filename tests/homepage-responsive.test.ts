@@ -41,7 +41,6 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-12-01/',
     '/artistic-research/public-surface-case/2026-12-02/',
     '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/',
-    '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/',
     '/artistic-research/public-surface-case/2026-12-04-who-stays/',
     '/artistic-research/public-surface-case/2026-12-05-a-new-position/',
     '/artistic-research/public-surface-case/2026-12-05-a-new-position/',
@@ -64,15 +63,19 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-11-28/',
     '/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/',
     '/artistic-research/public-surface-case/2026-11-30/',
+    '/artistic-research/public-surface-case/2026-11-30/',
   ].sort());
 }
 
 test('the poster and two full-width latest slices precede eighteen unique archive tiles', () => {
   const start = source.indexOf('<article class="nc-card"');
-  const latest = source.indexOf('aria-labelledby="a-new-position-title"');
-  const preceding = source.indexOf('aria-labelledby="thirty-dollars-short-title"');
+  const latest = source.indexOf('aria-labelledby="several-countries-title"');
+  const preceding = source.indexOf('aria-labelledby="a-new-position-title"');
   const archive = source.indexOf('<ul id="mwe-archive"');
   assert.ok(start > 0 && start < latest && latest < preceding && preceding < archive);
+  const archiveMarkup = source.slice(archive, source.indexOf('</ul>', archive));
+  assert.match(archiveMarkup, /^<ul[^>]+>\s*<li class="mwe-card"><a class="mwe-card-link" href="\/artistic-research\/public-surface-case\/2026-12-04-thirty-dollars-short\//);
+  assert.doesNotMatch(archiveMarkup, /public-surface-case\/2026-11-30\//);
   assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 18);
   assertReadingLinks(source);
   const first = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/)![0];
@@ -96,7 +99,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-01', '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
+  const dates = ['2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-01', '2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -239,6 +242,11 @@ test('The First Year of Several Countries uses the existing entry pattern and re
   const refs = [...article.matchAll(/href="#source-(\d+)"/g)].map(match => match[1]);
   assert.equal(new Set(refs).size, 9);
   for (const id of refs) assert.ok(article.includes('id="source-' + id + '"'));
+  const update = article.indexOf('id="tamsui-register-update"');
+  const sources = article.indexOf('id="sources"');
+  assert.ok(article.indexOf('29 November, 00:10.') < update && update < sources);
+  assert.match(article.slice(update, sources), /<p lang="es"><i>Figuraba como Comisaría Central del Fuerte de Santo Domingo\.<\/i><\/p>/);
+  assert.match(article.slice(sources), /The precinct entry is satirical\./);
   assert.equal(readFileSync(new URL('../public' + asset, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
 });
 
@@ -376,7 +384,8 @@ test('Bellwater sits before the archive and opens only the first published issue
   const index = readFileSync(new URL('../src/pages/comics/bellwater/index.astro', import.meta.url), 'utf8');
   const reader = readFileSync(new URL('../src/pages/comics/bellwater/01.astro', import.meta.url), 'utf8');
   const styles = readFileSync(new URL('../src/styles/bellwater.css', import.meta.url), 'utf8');
-  assert.ok(source.indexOf('aria-labelledby="thirty-dollars-short-title"') < source.indexOf('<BellwaterHomepageEntry />'));
+  const latest = source.indexOf('aria-labelledby="a-new-position-title"');
+  assert.ok(latest >= 0 && latest < source.indexOf('<BellwaterHomepageEntry />'));
   assert.ok(source.indexOf('<BellwaterHomepageEntry />') < source.indexOf('id="mwe-archive-title"'));
   assert.match(component, /class="bellwater-banner" href="\/comics\/bellwater\/"/);
   assert.match(component, /class="bellwater-plate" href="\/comics\/bellwater\/01\/"/);
