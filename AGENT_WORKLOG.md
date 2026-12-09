@@ -484,3 +484,11 @@ Agent-assisted edit. Added the dated Public Surface Case, its homepage line illu
 Validation: 329 focused tests and an Astro static preview build passed. The local Cloudflare build did not complete; the full build remains for repository CI.
 
 Follow-up: Synchronized the adjacency metadata tests with the 69 indexable routes and registered the new article in the shared-shell contract. No article text, artwork, or layout changed. All 341 focused tests and rendered shared-shell checks for 27 dated pages passed.
+
+### 2026-12-09: Add the Tamsui register update
+
+Agent-assisted edit. Added a dated English/Spanish addendum before Sources in The First Year of Several Countries. The article's original prose, publication date, and source entries are unchanged; the new source note distinguishes the satirical precinct from the historical fort. In the homepage reading shelf, promoted the updated essay above A New Position and moved Thirty Dollars Short to the archive. The event and registration entries, Bellwater, and the Artistic Research index are unchanged.
+
+Files changed: the dated article route and body, DesktopArticleEntries.astro, tests/homepage-responsive.test.ts, and this worklog.
+
+Validation: checked original prose and source entries byte-for-byte, unchanged poster markup and archive behavior code, and clean diff whitespace. Site CI is required before merge.
