@@ -1,0 +1,63 @@
+---
+interface Props {
+  placement: "home" | "fiction";
+}
+const { placement } = Astro.props;
+---
+
+{placement === "home" ? (
+  <article class="g6-home-card" aria-labelledby="in-transit-home-title">
+<a class="g6-card-link" href="/fiction/in-transit/">
+  <div class="g6-card-copy">
+    <p class="g6-kicker">Short Fiction <span aria-hidden="true">·</span> G6 Relay</p>
+    <h3 id="in-transit-home-title">In Transit</h3>
+    <p class="g6-card-deck">A broadcast from Takao and two freight records, filed in 6202.</p>
+    <span class="g6-card-cta">Read the story <span aria-hidden="true">→</span></span>
+  </div><svg class="g6-route" viewBox="0 0 274 108" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="37" cy="73" r="8.5" fill="none" stroke="currentColor" stroke-opacity=".65"></circle>
+ <path d="M49 70 C91 56 142 37 196 42" fill="none" stroke="currentColor" stroke-width="1.15"></path>
+ <circle cx="196" cy="42" r="2.3" fill="currentColor"></circle>
+ <circle cx="240" cy="50" r="21" fill="none" stroke="currentColor" stroke-opacity=".52"></circle>
+</svg></a></article>
+) : (
+  <section class="g6-fiction-entry" aria-labelledby="short-fiction-title">
+<h2 id="short-fiction-title">Short Fiction</h2>
+<p class="g6-kicker">G6 Relay <span aria-hidden="true">·</span> 6202</p>
+<h3><a href="/fiction/in-transit/">In Transit</a></h3>
+<p>A broadcast from Takao and two freight records, filed in 6202.</p>
+</section>
+)}
+
+<style>
+.g6-home-card, .g6-fiction-entry {
+  --g6-accent: #a8c2c4;
+  --g6-line: #465557;
+  --g6-ink: #e8e1d4;
+  --g6-muted: #bcb5a9;
+  --g6-panel: #171b1a;
+  --g6-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.g6-kicker { color:var(--g6-accent); font-family:var(--g6-mono); font-size:.72rem; font-weight:600; line-height:1.5; letter-spacing:.095em; text-transform:uppercase; margin:0; }
+.g6-home-card { margin: 0 0 .55rem; }
+.g6-card-link { display:grid; grid-template-columns:minmax(0,1fr) minmax(98px,33%); align-items:center; gap:1rem; text-decoration:none; background:var(--g6-panel); border:1px solid var(--g6-line); border-radius:3px; padding:1.05rem 1.24rem; color:var(--g6-ink); }
+.g6-card-link:hover { border-color:#81989a; background:#1b2120; color:var(--g6-ink); }
+.g6-card-link:focus-visible, .g6-fiction-entry a:focus-visible { outline:2px solid var(--g6-accent); outline-offset:4px; }
+.g6-card-copy h3 { color:#efe5d4; font-weight:600; font-size:clamp(1.25rem,2.4vw,1.56rem); letter-spacing:-.02em; margin:.2rem 0; }
+.g6-card-deck { color:var(--g6-muted); margin:.12rem 0 .42rem; font-size:.86rem; line-height:1.45; }
+.g6-card-cta { color:var(--g6-accent); display:inline-block; font-size:.79rem; }
+.g6-card-cta span { padding-left:.3em; }
+.g6-card-link:hover .g6-card-cta { text-decoration: underline; }
+.g6-route { width:100%; max-height:8.5rem; color:#9fbdc0; display:block; }
+.g6-fiction-entry { margin:1.75rem 0 1.65rem; padding:1rem 1.1rem .95rem; background:var(--g6-panel); border:1px solid var(--g6-line); border-radius:3px; }
+.g6-fiction-entry h2 { margin:0 0 .68rem; font-size:1rem; }
+.g6-fiction-entry h3 { margin:.28rem 0 0; font-size:1.23rem; }
+.g6-fiction-entry h3 a { color:#eadfc9; text-decoration-color:#94aeaf; }
+.g6-fiction-entry p:last-child { margin:.3rem 0 0; color:var(--g6-muted); font-size:.94rem; }
+@media (max-width: 480px) {
+  .g6-card-link { grid-template-columns:minmax(0,1fr) minmax(67px,22%); gap:.3rem; padding:.78rem .82rem; }
+  .g6-card-copy h3 { margin:.18rem 0; }
+  .g6-card-deck { font-size:.82rem; }
+  .g6-kicker { font-size:.65rem; letter-spacing:.07em; }
+  .g6-route { max-height:65px; }
+}
+</style>

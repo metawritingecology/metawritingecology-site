@@ -510,3 +510,11 @@ Validation: Compared the locked dependency graph and direct pins with the previo
 ### 2026-12-10: Reconcile the PR #210 worklog with main
 
 Agent-assisted integration. Preserved the current main worklog as an exact prefix and appended the existing PR #210 entry unchanged. Only the worklog required conflict resolution. The PR's package manifest, lockfile, and rendering baseline test are unchanged from its passing candidate. The refreshed branch retains the setup-node update and editorial changes already merged to main; Site CI must pass again on the new head.
+
+### 2026-12-10: Add In Transit
+
+Agent-assisted edit. Added the short story in Fiction, with entries on the Fiction index and the homepage reading shelf. Used the existing Fiction reading width and left the featured articles, archive, and comics order unchanged.
+
+Files changed: the story and entry component, homepage and Fiction entry points, route metadata and its checks, and this worklog.
+
+Validation: 365 focused tests and a static build passed. Verified the two rendered entry links, story text, shared reading width, canonical URL, and sitemap. Full Site CI remains pending.
