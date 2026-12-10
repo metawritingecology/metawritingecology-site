@@ -456,3 +456,19 @@ test('Where to Look keeps its illustration on the homepage and its sources at th
   assert.equal((notes.match(/href="https:/g) ?? []).length, 6);
   assert.doesNotMatch(notes, /utm_source|screenshot/i);
 });
+
+test('In Transit stays between the two featured readings and Bellwater, with a separate Fiction entry', () => {
+  const entry = '<InTransitEntry placement="home" />';
+  const after = source.indexOf('aria-labelledby="several-countries-title"');
+  assert.ok(after >= 0 && after < source.indexOf(entry));
+  assert.ok(source.includes(entry + '\n<BellwaterHomepageEntry />'));
+  const fiction = readFileSync(new URL('../src/pages/fiction.mdx', import.meta.url), 'utf8');
+  assert.match(fiction, /<InTransitEntry placement="fiction" \/>[\s\n-]+## The Central Naming Tower/);
+  const component = readFileSync(new URL('../src/components/InTransitEntry.astro', import.meta.url), 'utf8');
+  assert.equal((component.match(/href="\/fiction\/in-transit\/"/g) ?? []).length, 2);
+  const story = readFileSync(new URL('../src/pages/fiction/in-transit.astro', import.meta.url), 'utf8');
+  assert.match(story, /<BaseLayout\b/);
+  assert.match(story, /\(min-width: 1024px\) and \(hover: hover\) and \(pointer: fine\)[\s\S]+\.g6-story \{ max-width: 80ch; \}/);
+  assert.equal((story.match(/<blockquote class="g6-record">/g) ?? []).length, 3);
+  assert.doesNotMatch(component + story, /preview|\bdraft\b|noindex|\bSources\b/i);
+});
