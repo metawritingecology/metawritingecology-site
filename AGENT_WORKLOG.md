@@ -500,3 +500,13 @@ Agent-assisted edit. Added the approved dated Public Surface Case in the existin
 Files changed: the new dated route, body and cover; the Tamsui article body; homepage and Artistic Research entries; route metadata, shell and indexing checks; and this worklog.
 
 Validation: 342 focused tests and a static preview build passed. Verified both entry links, the rendered article shell and sources, the retained Tamsui citation, and lossless cover pixels. The local Cloudflare build could not complete because its runtime could not inspect network interfaces; full Site CI remains required.
+
+### 2026-12-09: Preserve the dependency baseline for PR #210
+
+Agent-assisted dependency maintenance. In PR #210, keep the approved Cloudflare adapter (14.4.10) and Wrangler (4.171.0) pins. Refresh the lockfile and the exact-baseline declarations in the rendering boundary test without changing the frozen check pipeline or prohibited-package rules. Preserve unrelated importer resolutions, including the Astro checker and language-server peer context. The adapter requires its Vite 8.4 line; Astro's existing Vite resolution is unchanged.
+
+Validation: Compared the locked dependency graph and direct pins with the previous baseline, verified the new lock identity and unchanged worklog prefix, and checked for prohibited packages. The frozen install, site build and full test suite remain subject to Linux Site CI. No independent review of the final revision was completed at the time of this entry.
+
+### 2026-12-10: Reconcile the PR #210 worklog with main
+
+Agent-assisted integration. Preserved the current main worklog as an exact prefix and appended the existing PR #210 entry unchanged. Only the worklog required conflict resolution. The PR's package manifest, lockfile, and rendering baseline test are unchanged from its passing candidate. The refreshed branch retains the setup-node update and editorial changes already merged to main; Site CI must pass again on the new head.

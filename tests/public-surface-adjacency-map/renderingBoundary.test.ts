@@ -260,9 +260,10 @@ const LOCKFILE_BYTES = readFileSync(p("pnpm-lock.yaml"));
 // Preserve exact identity and all prohibited-package and source-boundary guards.
 // PR #156: adapter 14.4.0 requires Astro ^7.4.0; retain merged Astro 7.4.2.
 // Wrangler 4.151.1 and its frozen transitive graph; no unrelated upgrades.
+// PR #210: preserve unchanged importer resolutions in the deploy-tooling update.
 const LOCKFILE_IDENTITY = {
-  byteLength: 149921,
-  sha256: "d2424fb6c0a50926b95d56787d23945eee2d31d46ccc95b37cf9cec5c6722ff4",
+  byteLength: 159325,
+  sha256: "9d35bec952adfffa16e4e6369f1e44c30e3c1dc460150793c47a23ff18f4f373",
 };
 
 /**
@@ -741,8 +742,11 @@ test("guard 8 — no motion or timer architecture", () => {
 // 2026-11-23, owner-authorized Dependabot #183 baseline: Astro 7.4.12 ->
 // 7.4.13 and Sitemap 3.7.5 -> 3.7.6. Preserve the #182 deploy pins and #178
 // checker context. Rebind only the Astro peer for Cloudflare and MDX.
+// 2026-12-09, authorized Dependabot #210 baseline: Cloudflare adapter
+// 14.4.9 -> 14.4.10 and Wrangler 4.165.0 -> 4.171.0. Keep unrelated
+// importer resolutions, including the checker/language-server peer context.
 const BASELINE_DEPENDENCIES = {
-  "@astrojs/cloudflare": "14.4.9",
+  "@astrojs/cloudflare": "14.4.10",
   "@astrojs/mdx": "8.1.6",
   "@astrojs/sitemap": "3.7.6",
   astro: "7.4.13",
@@ -754,7 +758,7 @@ const BASELINE_DEV_DEPENDENCIES = {
   "@astrojs/check": "0.9.12",
   "@types/d3-selection": "3.0.12",
   "fast-xml-parser": "5.12.1",
-  wrangler: "4.165.0",
+  wrangler: "4.171.0",
 };
 
 const PROHIBITED_RUNTIME_PACKAGES = [
