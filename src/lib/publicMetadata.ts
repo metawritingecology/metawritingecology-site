@@ -236,6 +236,7 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/artistic-research/public-surface-case/2026-12-04-who-stays/": casePage(),
   "/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/": casePage(),
   "/artistic-research/public-surface-case/2026-12-05-a-new-position/": casePage(),
+  "/artistic-research/public-surface-case/2026-12-10-where-to-look/": casePage(),
   "/artistic-research/public-surface-case/the-first-northern-championships/": casePage(),
   "/northern-championships-registration/": casePage(),
   "/atlas/": en(),

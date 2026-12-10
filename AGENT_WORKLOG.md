@@ -492,3 +492,11 @@ Agent-assisted edit. Added a dated English/Spanish addendum before Sources in Th
 Files changed: the dated article route and body, DesktopArticleEntries.astro, tests/homepage-responsive.test.ts, and this worklog.
 
 Validation: checked original prose and source entries byte-for-byte, unchanged poster markup and archive behavior code, and clean diff whitespace. Site CI is required before merge.
+
+### 2026-12-10: Add Where to Look
+
+Agent-assisted edit. Added the approved dated Public Surface Case in the existing reading layout, with its sources at the end, a text entry in Artistic Research, and the gray-plum cover in the homepage reading shelf. Kept The First Year of Several Countries in the second featured position and moved A New Position to the front of the existing archive. In the Tamsui source note, retained the museum citation and replaced the visible aside with an in-universe editorial comment in the source markup. The Tamsui narrative and date, event entries, and Bellwater are unchanged.
+
+Files changed: the new dated route, body and cover; the Tamsui article body; homepage and Artistic Research entries; route metadata, shell and indexing checks; and this worklog.
+
+Validation: 342 focused tests and a static preview build passed. Verified both entry links, the rendered article shell and sources, the retained Tamsui citation, and lossless cover pixels. The local Cloudflare build could not complete because its runtime could not inspect network interfaces; full Site CI remains required.
