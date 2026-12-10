@@ -262,8 +262,8 @@ const LOCKFILE_BYTES = readFileSync(p("pnpm-lock.yaml"));
 // Wrangler 4.151.1 and its frozen transitive graph; no unrelated upgrades.
 // PR #210: preserve unchanged importer resolutions in the deploy-tooling update.
 const LOCKFILE_IDENTITY = {
-  byteLength: 159325,
-  sha256: "9d35bec952adfffa16e4e6369f1e44c30e3c1dc460150793c47a23ff18f4f373",
+  byteLength: 176930,
+  sha256: "bdb49894fa2b72d8ed9b7401753356b03dda787be33c190f1f7a6d787bfc7b65",
 };
 
 /**
@@ -748,8 +748,8 @@ test("guard 8 — no motion or timer architecture", () => {
 const BASELINE_DEPENDENCIES = {
   "@astrojs/cloudflare": "14.4.10",
   "@astrojs/mdx": "8.1.6",
-  "@astrojs/sitemap": "3.7.6",
-  astro: "7.4.13",
+  "@astrojs/sitemap": "3.7.7",
+  astro: "7.4.14",
   "d3-selection": "3.0.1",
   typescript: "6.0.3",
 };
