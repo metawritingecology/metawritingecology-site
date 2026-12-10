@@ -510,3 +510,9 @@ Validation: Compared the locked dependency graph and direct pins with the previo
 ### 2026-12-10: Reconcile the PR #210 worklog with main
 
 Agent-assisted integration. Preserved the current main worklog as an exact prefix and appended the existing PR #210 entry unchanged. Only the worklog required conflict resolution. The PR's package manifest, lockfile, and rendering baseline test are unchanged from its passing candidate. The refreshed branch retains the setup-node update and editorial changes already merged to main; Site CI must pass again on the new head.
+
+### 2026-12-10: Align the Astro and sitemap baseline for PR #209
+
+Agent-assisted dependency maintenance. Validated the PR's Astro 7.4.14 and sitemap 3.7.7 pins against the merged Cloudflare adapter and Wrangler baseline. Updated their reachable lockfile graph and guard 9's exact package and lockfile assertions. Kept unchanged importer resolutions, including the checker and language-server context, Node types, and Wrangler. No website content, check pipeline, or prohibited-package rules changed.
+
+Validation: frozen lockfile install, 305 focused tests, and a static preview build passed. The static sitemap retains the same 70 URLs. Full Cloudflare build and Site CI remain to be verified on this revision.
