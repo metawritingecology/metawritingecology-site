@@ -12,8 +12,8 @@
   "dependencies": {
     "@astrojs/cloudflare": "14.4.10",
     "@astrojs/mdx": "8.1.6",
-    "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14",
     "d3-selection": "3.0.1",
     "typescript": "6.0.3"
   },
