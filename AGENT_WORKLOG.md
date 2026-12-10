@@ -510,3 +510,9 @@ Validation: Compared the locked dependency graph and direct pins with the previo
 ### 2026-12-10: Reconcile the PR #210 worklog with main
 
 Agent-assisted integration. Preserved the current main worklog as an exact prefix and appended the existing PR #210 entry unchanged. Only the worklog required conflict resolution. The PR's package manifest, lockfile, and rendering baseline test are unchanged from its passing candidate. The refreshed branch retains the setup-node update and editorial changes already merged to main; Site CI must pass again on the new head.
+
+### 2026-12-10: Align the D3 types baseline for PR #194
+
+Agent-assisted dependency maintenance. Updated only the approved D3 selection type package to the version in this PR (3.0.14). Kept the main lockfile's unrelated resolutions and updated both the authority-viewport pin and guard 9's exact dev-dependency and lockfile assertions. No runtime dependency or guard behavior changed.
+
+Validation: frozen lockfile install succeeded and all 80 focused viewport, rendering-boundary and pipeline-structure tests passed. Full Site CI remains required on this revision.

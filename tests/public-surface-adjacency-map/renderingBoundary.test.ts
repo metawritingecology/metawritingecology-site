@@ -263,7 +263,7 @@ const LOCKFILE_BYTES = readFileSync(p("pnpm-lock.yaml"));
 // PR #210: preserve unchanged importer resolutions in the deploy-tooling update.
 const LOCKFILE_IDENTITY = {
   byteLength: 159325,
-  sha256: "9d35bec952adfffa16e4e6369f1e44c30e3c1dc460150793c47a23ff18f4f373",
+  sha256: "feb06d28f4ed3f9310cc21c07402ed2edcb0cd029e93ab5ba9e1a7dedbe3a260",
 };
 
 /**
@@ -756,7 +756,7 @@ const BASELINE_DEPENDENCIES = {
 
 const BASELINE_DEV_DEPENDENCIES = {
   "@astrojs/check": "0.9.12",
-  "@types/d3-selection": "3.0.12",
+  "@types/d3-selection": "3.0.14",
   "fast-xml-parser": "5.12.1",
   wrangler: "4.171.0",
 };
