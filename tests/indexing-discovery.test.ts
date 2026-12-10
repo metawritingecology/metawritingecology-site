@@ -1694,7 +1694,8 @@ test("canonical parity: eligible pages use BaseLayout or the exact standalone me
   "/artistic-research/public-surface-case/2026-12-04/",
   "/artistic-research/public-surface-case/2026-12-04-who-stays/",
   "/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/",
-  "/artistic-research/public-surface-case/2026-12-05-a-new-position/"
+  "/artistic-research/public-surface-case/2026-12-05-a-new-position/",
+  "/artistic-research/public-surface-case/2026-12-10-where-to-look/"
   ]);
   const known = knownRouteSet();
   for (const route of known) {
@@ -1917,10 +1918,10 @@ test("classifyRobots: duplicate name/content WITHIN one meta tag fails closed (n
   );
 });
 
-test("buildExpectedRouteSet: real repo yields 69 routes, includes /about/, excludes prototype/interactive/404", () => {
+test("buildExpectedRouteSet: real repo yields 70 routes, includes /about/, excludes prototype/interactive/404", () => {
   const { expected, findings } = buildExpectedRouteSet({ pagesDir: DEFAULT_PAGES_DIR });
   assert.deepEqual(findings, [], `unexpected robots findings: ${findings.map((f) => f.message).join("; ")}`);
-  assert.equal(expected.size, 69);
+  assert.equal(expected.size, 70);
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-08-18/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-09-19/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-10-04/"));
