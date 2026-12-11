@@ -1,0 +1,31 @@
+---
+import InTransitEntry from "./InTransitEntry.astro";
+import OneAddressEntry from "./OneAddressEntry.astro";
+
+interface Props {
+  placement: "home" | "fiction";
+}
+const { placement } = Astro.props;
+const titleId = placement === "home" ? "home-short-fiction-title" : "short-fiction-title";
+---
+
+<section class:list={["short-fiction-entries", placement]} aria-labelledby={titleId}>
+  <h2 id={titleId}>Short Fiction</h2>
+  <InTransitEntry placement={placement} />
+  <OneAddressEntry placement={placement} />
+</section>
+
+<style>
+.short-fiction-entries.home { margin: 0 0 .75rem; }
+.short-fiction-entries.fiction { margin: 1.75rem 0 1.65rem; }
+.short-fiction-entries.home > h2 {
+  margin: 0 0 .5rem;
+  color: #c9bca7;
+  font-size: .7rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.short-fiction-entries.fiction > h2 { margin: 0 0 .68rem; font-size: 1rem; }
+</style>

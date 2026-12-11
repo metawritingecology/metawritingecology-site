@@ -458,12 +458,12 @@ test('Where to Look keeps its illustration on the homepage and its sources at th
 });
 
 test('In Transit stays between the two featured readings and Bellwater, with a separate Fiction entry', () => {
-  const entry = '<InTransitEntry placement="home" />';
+  const entry = '<ShortFictionEntries placement="home" />';
   const after = source.indexOf('aria-labelledby="several-countries-title"');
   assert.ok(after >= 0 && after < source.indexOf(entry));
   assert.ok(source.includes(entry + '\n<BellwaterHomepageEntry />'));
   const fiction = readFileSync(new URL('../src/pages/fiction.mdx', import.meta.url), 'utf8');
-  assert.match(fiction, /<InTransitEntry placement="fiction" \/>[\s\n-]+## The Central Naming Tower/);
+  assert.match(fiction, /<ShortFictionEntries placement="fiction" \/>[\s\n-]+## The Central Naming Tower/);
   const component = readFileSync(new URL('../src/components/InTransitEntry.astro', import.meta.url), 'utf8');
   assert.equal((component.match(/href="\/fiction\/in-transit\/"/g) ?? []).length, 2);
   const story = readFileSync(new URL('../src/pages/fiction/in-transit.astro', import.meta.url), 'utf8');
@@ -471,4 +471,25 @@ test('In Transit stays between the two featured readings and Bellwater, with a s
   assert.match(story, /\(min-width: 1024px\) and \(hover: hover\) and \(pointer: fine\)[\s\S]+\.g6-story \{ max-width: 80ch; \}/);
   assert.equal((story.match(/<blockquote class="g6-record">/g) ?? []).length, 3);
   assert.doesNotMatch(component + story, /preview|\bdraft\b|noindex|\bSources\b/i);
+});
+
+test('Short Fiction shares one heading with G6 above One Address, Four Doors', () => {
+  const component = readFileSync(new URL('../src/components/ShortFictionEntries.astro', import.meta.url), 'utf8');
+  assert.equal((component.match(/<h2\b/g) ?? []).length, 1);
+  assert.match(component, /<InTransitEntry placement=\{placement\} \/>\s+<OneAddressEntry placement=\{placement\} \/>/);
+  const card = readFileSync(new URL('../src/components/OneAddressEntry.astro', import.meta.url), 'utf8');
+  assert.match(card, /<a class="one-address-card" href=\{oneAddress.href\}>/);
+  assert.match(card, /class="one-address-excerpt"/);
+  assert.match(card, /@media \(max-width: 540px\)[\s\S]+grid-column: 1 \/ -1/);
+  const svg = readFileSync(new URL('../public/assets/fiction/one-address-four-doors.svg', import.meta.url), 'utf8');
+  assert.equal(XMLValidator.validate(svg), true);
+  assert.equal((svg.match(/<use href="#porcelain-27" /g) ?? []).length, 4);
+  const story = readFileSync(new URL('../src/pages/fiction/one-address-four-doors.astro', import.meta.url), 'utf8');
+  assert.match(story, /<BaseLayout\b[\s\S]+oneAddress.paragraphs.map/);
+  assert.match(story, /\.one-address-story \{ max-width: 80ch; \}/);
+  const text = readFileSync(new URL('../src/data/oneAddressFourDoors.ts', import.meta.url), 'utf8');
+  assert.match(text, /On Sunday there was one abandoned building across from the welfare office\./);
+  assert.match(text, /He had faith, of course, even if it was no longer between his eyebrows\./);
+  assert.match(text, /The money hadn’t come through yet\./);
+  assert.doesNotMatch(card + story, /preview|\bdraft\b|\bSources\b/i);
 });

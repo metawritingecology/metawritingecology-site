@@ -20,12 +20,11 @@ const { placement } = Astro.props;
  <circle cx="240" cy="50" r="21" fill="none" stroke="currentColor" stroke-opacity=".52"></circle>
 </svg></a></article>
 ) : (
-  <section class="g6-fiction-entry" aria-labelledby="short-fiction-title">
-<h2 id="short-fiction-title">Short Fiction</h2>
+  <article class="g6-fiction-entry" aria-labelledby="in-transit-fiction-title">
 <p class="g6-kicker">G6 Relay <span aria-hidden="true">·</span> 6202</p>
-<h3><a href="/fiction/in-transit/">In Transit</a></h3>
+<h3 id="in-transit-fiction-title"><a href="/fiction/in-transit/">In Transit</a></h3>
 <p>A broadcast from Takao and two freight records, filed in 6202.</p>
-</section>
+</article>
 )}
 
 <style>
@@ -48,8 +47,7 @@ const { placement } = Astro.props;
 .g6-card-cta span { padding-left:.3em; }
 .g6-card-link:hover .g6-card-cta { text-decoration: underline; }
 .g6-route { width:100%; max-height:8.5rem; color:#9fbdc0; display:block; }
-.g6-fiction-entry { margin:1.75rem 0 1.65rem; padding:1rem 1.1rem .95rem; background:var(--g6-panel); border:1px solid var(--g6-line); border-radius:3px; }
-.g6-fiction-entry h2 { margin:0 0 .68rem; font-size:1rem; }
+.g6-fiction-entry { margin:0; padding:1rem 1.1rem .95rem; background:var(--g6-panel); border:1px solid var(--g6-line); border-radius:3px; }
 .g6-fiction-entry h3 { margin:.28rem 0 0; font-size:1.23rem; }
 .g6-fiction-entry h3 a { color:#eadfc9; text-decoration-color:#94aeaf; }
 .g6-fiction-entry p:last-child { margin:.3rem 0 0; color:var(--g6-muted); font-size:.94rem; }

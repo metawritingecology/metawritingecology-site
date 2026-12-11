@@ -252,6 +252,7 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/fiction/": en(),
   "/fiction/delivery-not-established/": en(),
   "/fiction/in-transit/": en(),
+  "/fiction/one-address-four-doors/": en(),
   "/fiction/reading-paths/": en(),
   "/fiction/the-available-edition/": en(),
   "/fiction/the-central-naming-tower/": en(),
