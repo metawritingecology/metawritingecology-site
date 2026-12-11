@@ -250,6 +250,7 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/comics/bellwater/": en(),
   "/comics/bellwater/01/": en(),
   "/fiction/": en(),
+  "/fiction/a-correction/": en(),
   "/fiction/delivery-not-established/": en(),
   "/fiction/in-transit/": en(),
   "/fiction/one-address-four-doors/": en(),

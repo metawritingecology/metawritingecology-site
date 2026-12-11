@@ -1918,10 +1918,10 @@ test("classifyRobots: duplicate name/content WITHIN one meta tag fails closed (n
   );
 });
 
-test("buildExpectedRouteSet: real repo yields 72 routes, includes /about/, excludes prototype/interactive/404", () => {
+test("buildExpectedRouteSet: real repo yields 73 routes, includes /about/, excludes prototype/interactive/404", () => {
   const { expected, findings } = buildExpectedRouteSet({ pagesDir: DEFAULT_PAGES_DIR });
   assert.deepEqual(findings, [], `unexpected robots findings: ${findings.map((f) => f.message).join("; ")}`);
-  assert.equal(expected.size, 72);
+  assert.equal(expected.size, 73);
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-08-18/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-09-19/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-10-04/"));
@@ -1930,6 +1930,7 @@ test("buildExpectedRouteSet: real repo yields 72 routes, includes /about/, exclu
   assert.ok(expected.has("/about/"));
   assert.ok(expected.has("/fiction/in-transit/"));
   assert.ok(expected.has("/fiction/one-address-four-doors/"));
+  assert.ok(expected.has("/fiction/a-correction/"));
   assert.ok(expected.has("/"));
   assert.ok(!expected.has("/language-pressure-test-lab-prototype/"));
   assert.ok(!expected.has("/public-surface-map/interactive/"));

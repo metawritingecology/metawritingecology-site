@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "A Correction";
+const description = "The city was considering closing the square after dark.";
+---
+
+<BaseLayout title={`${title} | Fiction`} description={description} mainClass="a-correction-main">
+  <article class="a-correction-story" aria-labelledby="a-correction-title">
+    <nav class="back" aria-label="Fiction"><a href="/fiction/">← Fiction</a></nav>
+    <header class="story-heading">
+      <p>Short Fiction</p>
+      <h1 id="a-correction-title">{title}</h1>
+    </header>
+    <div class="prose">
+      <p>The city was considering closing the square after dark. The public hearing began at two in the afternoon. Each resident was given three minutes to say what they used the square for.</p>
+      <p>When the first residents reached City Hall, a strip of sunlight still crossed the top step. The custodian held the door and waved them up. They waited for the light to move off the stone. By the time they came up, the minutes had been taped to the glass. No objections had been received.</p>
+      <p>They sat on the steps and took turns anyway. A woman said she finished work at nine and the square was the only place on her walk home where she could sit down. Someone asked how they were supposed to submit a comment. The custodian pointed to a box in the lobby. It was emptied at four.</p>
+      <p>They wrote their comments on the back of a copy of the minutes. There were eleven signatures by the time a photographer came over. He asked them to move closer to the doors so the light from the lobby would reach them.</p>
+      <p>One of the men unwrapped a stone mask and put it on. The photographer took two pictures. In the second, the man had one hand out to keep the door from closing. That was the picture the paper used. The signatures were outside the frame.</p>
+      <p>A week later, the city held a second hearing. It was also at two. This time, someone had left a fresh stack of comment forms on the windowsill. The woman who finished work at nine took one and asked the others to wait while she found a pen.</p>
+      <p>The reporter was still in the lobby, packing up. The man with the mask went over to him with a folded newspaper.</p>
+      <p>“Could you correct the caption?”</p>
+      <p>The reporter spread the paper on the windowsill.</p>
+      <p><em>A man dressed as The Mask outside City Hall.</em></p>
+      <p>“That’s you, though?”</p>
+      <p>“Yes.”</p>
+      <p>“Which part do you want changed?”</p>
+      <p>The man tapped the words <em>dressed as</em>.</p>
+      <p>“I put it on so you’d know who I was.”</p>
+      <p>He turned to the arts page. In the photograph, a singer in red looked down from a balcony at a floor full of dancers in white.</p>
+      <p>“The lady already let you see for yourself, didn’t she? Why don’t we count?”</p>
+      <p>The reporter turned the page back. “Where did you get the mask?”</p>
+      <p>“My grandmother brought it with her from Mexico.”</p>
+      <p>“Ya, ya, ya. You even gave your character a family backstory.”</p>
+    </div>
+    <nav class="story-return" aria-label="Return links"><a href="/fiction/">Back to Fiction</a><a href="/">Home</a></nav>
+  </article>
+</BaseLayout>
+
+<style>
+:global(main.a-correction-main) { padding-top: 2.8rem; }
+.a-correction-story { --correction-accent: #dfba80; --correction-line: #494034; }
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .a-correction-story { max-width: 80ch; }
+}
+.a-correction-story a { color: var(--correction-accent); }
+.a-correction-story a:focus-visible { outline: 2px solid var(--correction-accent); outline-offset: 4px; }
+.back { font-size: .84rem; margin-bottom: 1.65rem; }
+.story-heading { margin-bottom: 1.65rem; padding-bottom: .9rem; border-bottom: 1px solid var(--correction-line); }
+.story-heading p { margin: 0; color: var(--correction-accent); font-size: .7rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.story-heading h1 { margin: .22rem 0 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.14; letter-spacing: -.035em; }
+.prose { font-size: clamp(1rem, 1.6vw, 1.08rem); line-height: 1.76; }
+.prose > p { margin: 0 0 1.18rem; }
+.prose > p:last-child { margin: 1.85rem 0 0; }
+.story-return { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--correction-line); font-size: .84rem; }
+@media (max-width: 480px) {
+  :global(main.a-correction-main) { padding-top: 1.65rem; }
+  .back { margin-bottom: 1.2rem; }
+  .story-heading { margin-bottom: 1.3rem; }
+}
+</style>

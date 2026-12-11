@@ -1,0 +1,92 @@
+---
+interface Props {
+  placement: "home" | "fiction";
+}
+const { placement } = Astro.props;
+const titleId = placement === "home" ? "a-correction-home-title" : "a-correction-fiction-title";
+const href = "/fiction/a-correction/";
+const excerpt = "The city was considering closing the square after dark.";
+---
+
+{placement === "home" ? (
+  <article class="correction-entry" aria-labelledby={titleId}>
+    <a class="correction-card" href={href}>
+      <h3 id={titleId}>A Correction</h3>
+      <p class="correction-excerpt">{excerpt}</p>
+      <span class="correction-link">Read the story <span aria-hidden="true">→</span></span>
+      <img src="/assets/fiction/a-correction.svg" alt="" width="768" height="512" loading="lazy" decoding="async" />
+    </a>
+  </article>
+) : (
+  <article class="correction-fiction-entry" aria-labelledby={titleId}>
+    <h3 id={titleId}><a href={href}>A Correction</a></h3>
+    <p>{excerpt}</p>
+  </article>
+)}
+
+<style>
+.correction-card, .correction-fiction-entry {
+  --correction-accent: #dfba80;
+  --correction-ink: #eee6d8;
+  --correction-muted: #cec9bd;
+  --correction-line: #3c4748;
+}
+.correction-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  row-gap: .35rem;
+  align-items: center;
+  padding: 1.05rem 1.24rem;
+  border: 1px solid var(--correction-line);
+  border-inline-start-color: #9b7b51;
+  border-radius: 3px;
+  background: #181e20;
+  text-decoration: none;
+  color: var(--correction-ink);
+}
+.correction-card:hover { background: #202629; border-color: #9b7b51; color: var(--correction-ink); }
+.correction-card:focus-visible, .correction-fiction-entry a:focus-visible {
+  outline: 2px solid var(--correction-accent);
+  outline-offset: 4px;
+}
+.correction-card h3 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--correction-ink);
+  font-size: clamp(1.23rem, 2.4vw, 1.56rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.correction-excerpt {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--correction-muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.48;
+}
+.correction-link { grid-column: 1; grid-row: 3; color: var(--correction-accent); font-size: .79rem; }
+.correction-card:hover .correction-link { text-decoration: underline; }
+.correction-card img {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: block;
+  width: clamp(90px, 15vw, 150px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+}
+.correction-fiction-entry { padding: .8rem 1.1rem .28rem; border-bottom: 1px solid var(--correction-line); }
+.correction-fiction-entry h3 { margin: 0; font-size: 1.23rem; }
+.correction-fiction-entry h3 a { color: var(--correction-ink); text-decoration-color: var(--correction-accent); }
+.correction-fiction-entry p { margin: .3rem 0 .55rem; color: var(--correction-muted); font-size: .94rem; }
+@media (max-width: 540px) {
+  .correction-card { column-gap: .55rem; padding: .78rem .82rem; }
+  .correction-card img { grid-row: 1; width: clamp(72px, 24vw, 96px); }
+  .correction-excerpt { grid-column: 1 / -1; font-size: .95rem; }
+}
+</style>

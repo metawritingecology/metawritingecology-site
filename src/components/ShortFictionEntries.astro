@@ -1,6 +1,7 @@
 ---
 import InTransitEntry from "./InTransitEntry.astro";
 import OneAddressEntry from "./OneAddressEntry.astro";
+import ACorrectionEntry from "./ACorrectionEntry.astro";
 
 interface Props {
   placement: "home" | "fiction";
@@ -13,6 +14,7 @@ const titleId = placement === "home" ? "home-short-fiction-title" : "short-ficti
   <h2 id={titleId}>Short Fiction</h2>
   <InTransitEntry placement={placement} />
   <OneAddressEntry placement={placement} />
+  <ACorrectionEntry placement={placement} />
 </section>
 
 <style>
