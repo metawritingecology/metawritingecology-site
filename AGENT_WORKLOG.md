@@ -526,3 +526,11 @@ Agent-assisted edit. Added the approved short fiction with the existing Fiction 
 Files changed: the story text and route, Short Fiction entry components and address-plate illustration, the two entry points, route metadata and its checks, and this worklog.
 
 Validation: 322 focused tests, Astro and TypeScript checks, and the static review build passed. Verified both rendered entries, all 13 paragraphs, the navigation back to Fiction, and the canonical and sitemap URLs. The local environment could not initialize the production Cloudflare adapter; Site CI and deployment validation remain pending.
+
+### 2026-12-12: Add A Correction
+
+Agent-assisted edit. Added the approved short fiction and flat stair illustration. Appended A Correction after In Transit and One Address, Four Doors in the shared Short Fiction entries without changing their order or artwork.
+
+Files changed: the story route, homepage illustration and Short Fiction components, route metadata and its checks, and this worklog.
+
+Validation: matched the desktop 80ch cap and mobile layout rules to One Address, Four Doors. Checked all 20 approved paragraphs, illustration integrity, route and entry order, and source compilation. Full Site CI remains pending.
