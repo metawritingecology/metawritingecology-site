@@ -1,0 +1,92 @@
+---
+import { oneAddress } from "../data/oneAddressFourDoors";
+
+interface Props {
+  placement: "home" | "fiction";
+}
+const { placement } = Astro.props;
+---
+
+{placement === "home" ? (
+  <article class="one-address-entry" aria-labelledby="one-address-home-title">
+    <a class="one-address-card" href={oneAddress.href}>
+      <h3 id="one-address-home-title">{oneAddress.title}</h3>
+      <p class="one-address-excerpt">{oneAddress.excerpt}</p>
+      <span class="one-address-link">Read the story <span aria-hidden="true">→</span></span>
+      <img src="/assets/fiction/one-address-four-doors.svg"
+        alt="Four matching enamel address plates, number 27, chipped in the same corner."
+        width="184" height="42" decoding="async" />
+    </a>
+  </article>
+) : (
+  <article class="one-address-fiction-entry" aria-labelledby="one-address-fiction-title">
+    <h3 id="one-address-fiction-title"><a href={oneAddress.href}>{oneAddress.title}</a></h3>
+    <p>{oneAddress.excerpt}</p>
+  </article>
+)}
+
+<style>
+.one-address-card, .one-address-fiction-entry {
+  --address-accent: #c3ccad;
+  --address-ink: #eee6d8;
+  --address-muted: #d7cdbb;
+  --address-line: #464435;
+}
+.one-address-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.75rem;
+  row-gap: .35rem;
+  align-items: center;
+  padding: 1.05rem 1.24rem;
+  border: 1px solid var(--address-line);
+  border-inline-start-color: #7e8969;
+  border-radius: 3px;
+  background: #1a1a14;
+  text-decoration: none;
+  color: var(--address-ink);
+}
+.one-address-card:hover { background: #202018; border-color: #7e8969; color: var(--address-ink); }
+.one-address-card:focus-visible, .one-address-fiction-entry a:focus-visible {
+  outline: 2px solid var(--address-accent);
+  outline-offset: 4px;
+}
+.one-address-card h3 {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--address-ink);
+  font-size: clamp(1.23rem, 2.4vw, 1.56rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.one-address-excerpt {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--address-muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.48;
+}
+.one-address-link { grid-column: 1; grid-row: 3; color: var(--address-accent); font-size: .79rem; }
+.one-address-card:hover .one-address-link { text-decoration: underline; }
+.one-address-card img {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: block;
+  width: clamp(102px, 16vw, 174px);
+  max-width: 100%;
+  height: auto;
+}
+.one-address-fiction-entry { padding: .8rem 1.1rem .28rem; border-bottom: 1px solid var(--address-line); }
+.one-address-fiction-entry h3 { margin: 0; font-size: 1.23rem; }
+.one-address-fiction-entry h3 a { color: var(--address-ink); text-decoration-color: #9faa87; }
+.one-address-fiction-entry p { margin: .3rem 0 .55rem; color: var(--address-muted); font-size: .94rem; }
+@media (max-width: 540px) {
+  .one-address-card { column-gap: .55rem; padding: .78rem .82rem; }
+  .one-address-card img { grid-row: 1; width: clamp(72px, 25vw, 100px); }
+  .one-address-excerpt { grid-column: 1 / -1; font-size: .95rem; }
+}
+</style>

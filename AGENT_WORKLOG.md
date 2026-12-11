@@ -518,3 +518,11 @@ Agent-assisted edit. Added the short story in Fiction, with entries on the Ficti
 Files changed: the story and entry component, homepage and Fiction entry points, route metadata and its checks, and this worklog.
 
 Validation: 365 focused tests and a static build passed. Verified the two rendered entry links, story text, shared reading width, canonical URL, and sitemap. Full Site CI remains pending.
+
+### 2026-12-11: Add One Address, Four Doors
+
+Agent-assisted edit. Added the approved short fiction with the existing Fiction reading width. The homepage and Fiction index share a Short Fiction section, with In Transit first and the new story second. The homepage adds four matching address plates; the existing G6 artwork, featured readings, and Bellwater order remain unchanged.
+
+Files changed: the story text and route, Short Fiction entry components and address-plate illustration, the two entry points, route metadata and its checks, and this worklog.
+
+Validation: 322 focused tests, Astro and TypeScript checks, and the static review build passed. Verified both rendered entries, all 13 paragraphs, the navigation back to Fiction, and the canonical and sitemap URLs. The local environment could not initialize the production Cloudflare adapter; Site CI and deployment validation remain pending.

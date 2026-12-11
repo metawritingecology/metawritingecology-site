@@ -145,14 +145,16 @@ test("the JSON endpoints are extension-bearing and never enter the sitemap", () 
   }
 });
 
-test("route counts were updated mechanically: 71 indexable, 2 noindex previews", () => {
+test("route counts were updated mechanically: 72 indexable, 2 noindex previews", () => {
   const routes = getRegisteredRoutes();
   const noindex = routes.filter((route) => getRoutePolicy(route).indexing.kind === "noindex");
   assert.deepEqual(noindex.sort(), [EXPANDED_ROUTE, AUTHORITY_ROUTE].sort());
-  assert.equal(routes.length - noindex.length, 71);
-  assert.equal(routes.length, 73);
+  assert.equal(routes.length - noindex.length, 72);
+  assert.equal(routes.length, 74);
   assert.equal(getRoutePolicy("/fiction/in-transit/").indexing.kind, "indexable");
   assert.equal(isSitemapEligible("/fiction/in-transit/"), true);
+  assert.equal(getRoutePolicy("/fiction/one-address-four-doors/").indexing.kind, "indexable");
+  assert.equal(isSitemapEligible("/fiction/one-address-four-doors/"), true);
 });
 
 test("the source route file and the exclusion list agree", () => {
@@ -173,5 +175,5 @@ test("Recent dated readings are included in named rendered metadata verification
     assert.ok(namedCases[1].includes(JSON.stringify(route)), route);
     assert.equal(getRoutePolicy(route).indexing.kind, "indexable", route);
   }
-  assert.match(verifier, /indexableRoutes\.length === 71/);
+  assert.match(verifier, /indexableRoutes\.length === 72/);
 });

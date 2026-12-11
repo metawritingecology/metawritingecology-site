@@ -1,0 +1,20 @@
+export const oneAddress = {
+  title: "One Address, Four Doors",
+  href: "/fiction/one-address-four-doors/",
+  excerpt: "On Sunday there was one abandoned building. By Monday morning there were four.",
+  paragraphs: [
+    "On Sunday there was one abandoned building across from the welfare office. By Monday morning there were four. All four had the same demolition notice on the door and the same chip in the upper corner of the enamel address plate. The inspector wrote down the address once.",
+    "That Friday, a boy leaving the children’s home around the corner went to collect his passbook. The clerk counted the books in her tray, checked his name off the list, and handed him his.",
+    "“Is it all there?” he asked.",
+    "“Yes,” she said.",
+    "At the bank he asked the same question. The teller turned the passbook around so he could see the last line.",
+    "When the boy came back from the bank, the welfare office had closed. A man blew a single note on a brass horn and led the people still in line across the street. Inside one of the buildings, he counted out the bowls. When he saw the boy at the door, he went back for one more.",
+    "He had faith, of course, even if it was no longer between his eyebrows.",
+    "The boy sat beside a woman whose washing hung between two of the buildings. She had a passbook like his. She said she’d gone to the bank for enough money to get through the month and come back with just the book. When they told each other who had been looking after their accounts, neither recognized the other’s name.",
+    "The next morning, a notice about loans across the strait went up beside one of the demolition orders. It said there was nothing to pay back. The boy read it while he waited for the door to open.",
+    "On the other side, he sat at a table with two people from the ferry. The man across from them turned a phone toward them and laid out three short antennas. He waited for each of them to plug one in.",
+    "Then he asked them to look into the camera and say, one at a time, “I’m borrowing this money of my own free will. I put the antenna in of my own free will.”",
+    "He played the recording back to make sure their hands were in the frame.",
+    "The money hadn’t come through yet.",
+  ],
+} as const;
