@@ -493,3 +493,16 @@ test('Short Fiction shares one heading with G6 above One Address, Four Doors', (
   assert.match(text, /The money hadn’t come through yet\./);
   assert.doesNotMatch(card + story, /preview|\bdraft\b|\bSources\b/i);
 });
+
+test('A Correction follows the two existing stories and uses the same reading width', () => {
+  const shortFiction = readFileSync(new URL('../src/components/ShortFictionEntries.astro', import.meta.url), 'utf8');
+  assert.match(shortFiction, /<InTransitEntry placement=\{placement\} \/>\s+<OneAddressEntry placement=\{placement\} \/>\s+<ACorrectionEntry placement=\{placement\} \/>/);
+  const oldStory = readFileSync(new URL('../src/pages/fiction/one-address-four-doors.astro', import.meta.url), 'utf8');
+  const newStory = readFileSync(new URL('../src/pages/fiction/a-correction.astro', import.meta.url), 'utf8');
+  const styles = (file: string) => file.split('<style>')[1].replaceAll('one-address', 'a-correction')
+    .replaceAll('--address-', '--correction-').replace(/#[0-9a-f]{6}/gi, '<color>');
+  assert.equal(styles(newStory), styles(oldStory));
+  assert.match(newStory, /<em>A man dressed as The Mask outside City Hall\.<\/em>/);
+  assert.match(newStory, /“Ya, ya, ya\. You even gave your character a family backstory\.”/);
+  assert.doesNotMatch(newStory, /preview|\bdraft\b|\bSources\b/i);
+});
