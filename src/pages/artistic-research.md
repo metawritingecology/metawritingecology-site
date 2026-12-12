@@ -73,6 +73,12 @@ It only states how the same system may be read when approached through artistic 
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. The original dated specimen is preserved as written. Later readings may appear on a separate follow-up page or as a dated addition on the original page, distinct from its text and sources.
 
+#### 12 December 2026 — Purpose of Payment
+
+A bank counter, a dinner, and a line of paid messages.
+
+[Enter Public Surface Case — Purpose of Payment](/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/)
+
 #### 10 December 2026 — Where to Look
 
 A Christmas lunch, a half-open door, and what made it into the call.

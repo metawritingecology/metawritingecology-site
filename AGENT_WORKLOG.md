@@ -534,3 +534,11 @@ Agent-assisted edit. Added the approved short fiction and flat stair illustratio
 Files changed: the story route, homepage illustration and Short Fiction components, route metadata and its checks, and this worklog.
 
 Validation: matched the desktop 80ch cap and mobile layout rules to One Address, Four Doors. Checked all 20 approved paragraphs, illustration integrity, route and entry order, and source compilation. Full Site CI remains pending.
+
+### 2026-12-12: Add Purpose of Payment
+
+Agent-assisted editorial update. Added the dated Public Surface Case with its sources at the end, a text entry in Artistic Research, and the approved cover on the homepage. Kept Where to Look as the second featured case and moved The First Year of Several Countries to the front of the archive. The pinned event, Fiction, and Bellwater are unchanged.
+
+Files changed: the article route, body, and cover; the homepage and Artistic Research entries; route, indexing, and shell checks; and this worklog.
+
+Validation: 352 focused tests, Astro and TypeScript checks, and a static build passed. Verified the rendered entries, clean article copy, shared article shell, canonical URL, sitemap, and lossless cover conversion. Full Site CI remains required; the local Cloudflare adapter could not inspect network interfaces.

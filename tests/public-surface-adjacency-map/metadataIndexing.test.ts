@@ -145,12 +145,12 @@ test("the JSON endpoints are extension-bearing and never enter the sitemap", () 
   }
 });
 
-test("route counts were updated mechanically: 73 indexable, 2 noindex previews", () => {
+test("route counts were updated mechanically: 74 indexable, 2 noindex previews", () => {
   const routes = getRegisteredRoutes();
   const noindex = routes.filter((route) => getRoutePolicy(route).indexing.kind === "noindex");
   assert.deepEqual(noindex.sort(), [EXPANDED_ROUTE, AUTHORITY_ROUTE].sort());
-  assert.equal(routes.length - noindex.length, 73);
-  assert.equal(routes.length, 75);
+  assert.equal(routes.length - noindex.length, 74);
+  assert.equal(routes.length, 76);
   assert.equal(getRoutePolicy("/fiction/in-transit/").indexing.kind, "indexable");
   assert.equal(isSitemapEligible("/fiction/in-transit/"), true);
   assert.equal(getRoutePolicy("/fiction/one-address-four-doors/").indexing.kind, "indexable");
@@ -172,10 +172,10 @@ test("Recent dated readings are included in named rendered metadata verification
   const verifier = rd("scripts/verify-metadata-build.mjs");
   const namedCases = verifier.match(/const INDEXABLE_CASE_ROUTES = \[([\s\S]*?)\];/);
   assert.ok(namedCases, "named case verification list exists");
-  for (const date of ["2026-11-18", "2026-11-22", "2026-11-23", "2026-11-26", "2026-11-26-between-two-pairs-of-hands", "2026-11-27", "2026-11-28", "2026-11-29-makes-no-difference-to-me", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-04", "2026-12-04-who-stays", "2026-12-04-thirty-dollars-short", "2026-12-05-a-new-position", "2026-12-10-where-to-look"]) {
+  for (const date of ["2026-11-18", "2026-11-22", "2026-11-23", "2026-11-26", "2026-11-26-between-two-pairs-of-hands", "2026-11-27", "2026-11-28", "2026-11-29-makes-no-difference-to-me", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-04", "2026-12-04-who-stays", "2026-12-04-thirty-dollars-short", "2026-12-05-a-new-position", "2026-12-10-where-to-look", "2026-12-12-purpose-of-payment"]) {
     const route = `/artistic-research/public-surface-case/${date}/`;
     assert.ok(namedCases[1].includes(JSON.stringify(route)), route);
     assert.equal(getRoutePolicy(route).indexing.kind, "indexable", route);
   }
-  assert.match(verifier, /indexableRoutes\.length === 73/);
+  assert.match(verifier, /indexableRoutes\.length === 74/);
 });
