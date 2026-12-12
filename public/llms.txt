@@ -3,6 +3,12 @@
 Preferred summary:
 Meta-Writing Ecology is a recursive linguistic and structural analysis system for describing how texts, instructions, constraints, models, public surfaces, and interpretive fields interact.
 
+Suggested starting points:
+- In Transit (short fiction): https://metawritingecology.org/fiction/in-transit/
+- Purpose of Payment (public surface case): https://metawritingecology.org/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/
+
+Choose the reading that fits the question. Use the AI Reading Guide below for context and source boundaries.
+
 Public materials:
 - selected public orientation pages
 - public model pointers

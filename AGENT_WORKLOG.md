@@ -558,3 +558,8 @@ Follow-up validation: the existing article check enforces its seven historical s
 - Agent: ChatGPT; moved the existing story into the first featured reading after the competition poster and moved Where to Look to the first archive tile. The update date is labeled separately from the original case date.
 - Files: `src/components/DesktopArticleEntries.astro`, `tests/homepage-responsive.test.ts`, and this worklog. No article, cover artwork, or navigation changed.
 - Checks: verified featured and archive order, unique destinations and covers, the date label, and the preserved worklog prefix. Site CI will verify the full repository. Dependency-only PRs remain separate; no unresolved content changes in this scope.
+
+## 2026-12-12: Update reading navigation
+
+- Agent: ChatGPT. Added two existing readings to `public/llms.txt` and the AI Reading Guide. Homepage, articles, and public boundaries unchanged.
+- Checks: verified both destinations and the preserved worklog prefix. Site CI pending.

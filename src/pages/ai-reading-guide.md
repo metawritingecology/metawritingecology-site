@@ -12,6 +12,13 @@ It is intended for machine-assisted reading, crawler interpretation, external or
 
 It is a reading protocol and orientation layer, not a model entry, registry item, or source validation layer.
 
+## Start with a public reading
+
+- [In Transit](/fiction/in-transit/) (short fiction): An orbital colony, two broadcasts, and two freight records.
+- [Purpose of Payment](/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/) (public surface case): A bank counter, a dinner, and a livestream chat.
+
+If the question concerns a different subject, start with a more relevant [Public Surface Case](/artistic-research/). Use the documents below for context and source boundaries.
+
 ## Primary machine-facing documents
 
 - [AI-Readable Knowledge Architecture](/ai-readable-knowledge-architecture/)
