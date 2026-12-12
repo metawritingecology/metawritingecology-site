@@ -542,3 +542,13 @@ Agent-assisted editorial update. Added the dated Public Surface Case with its so
 Files changed: the article route, body, and cover; the homepage and Artistic Research entries; route, indexing, and shell checks; and this worklog.
 
 Validation: 352 focused tests, Astro and TypeScript checks, and a static build passed. Verified the rendered entries, clean article copy, shared article shell, canonical URL, sitemap, and lossless cover conversion. Full Site CI remains required; the local Cloudflare adapter could not inspect network interfaces.
+
+### 2026-12-12: Add a recount follow-up to After the Count
+
+Agent-assisted editorial update. Added a separately dated, muted teal follow-up with an 18:00 Taiwan time source cutoff. It distinguishes completed recount work from unpublished official tallies and preserves the election-night text, the Korean follow-up, and the existing source numbering.
+
+Files changed: the case body, dated route stylesheet import, recount stylesheet, and this worklog.
+
+Validation: checked the original body and worklog prefix for exact preservation, the new source links and references, and the note's text contrast against its background. The note uses the existing responsive article geometry. Full Site CI remains pending.
+
+Follow-up validation: the existing article check enforces its seven historical source identifiers. The recount now has a separately labeled source list, and the unchanged historical sequence and new links were checked. Site CI is running again.
