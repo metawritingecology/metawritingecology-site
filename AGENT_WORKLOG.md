@@ -550,3 +550,5 @@ Agent-assisted editorial update. Added a separately dated, muted teal follow-up 
 Files changed: the case body, dated route stylesheet import, recount stylesheet, and this worklog.
 
 Validation: checked the original body and worklog prefix for exact preservation, the new source links and references, and the note's text contrast against its background. The note uses the existing responsive article geometry. Full Site CI remains pending.
+
+Follow-up validation: the existing article check enforces its seven historical source identifiers. The recount now has a separately labeled source list, and the unchanged historical sequence and new links were checked. Site CI is running again.

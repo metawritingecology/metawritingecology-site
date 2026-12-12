@@ -29,3 +29,6 @@
     margin-inline: auto;
   }
 }
+
+.neutrality-case .recount-sources { list-style: none; padding-inline-start: 0; }
+.neutrality-case .recount-sources li > span { color: #b7d9cd; font-weight: 650; }
