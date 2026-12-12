@@ -552,3 +552,9 @@ Files changed: the case body, dated route stylesheet import, recount stylesheet,
 Validation: checked the original body and worklog prefix for exact preservation, the new source links and references, and the note's text contrast against its background. The note uses the existing responsive article geometry. Full Site CI remains pending.
 
 Follow-up validation: the existing article check enforces its seven historical source identifiers. The recount now has a separately labeled source list, and the unchanged historical sequence and new links were checked. Site CI is running again.
+
+## 2026-12-12: Feature the After the Count recount update
+
+- Agent: ChatGPT; moved the existing story into the first featured reading after the competition poster and moved Where to Look to the first archive tile. The update date is labeled separately from the original case date.
+- Files: `src/components/DesktopArticleEntries.astro`, `tests/homepage-responsive.test.ts`, and this worklog. No article, cover artwork, or navigation changed.
+- Checks: verified featured and archive order, unique destinations and covers, the date label, and the preserved worklog prefix. Site CI will verify the full repository. Dependency-only PRs remain separate; no unresolved content changes in this scope.
