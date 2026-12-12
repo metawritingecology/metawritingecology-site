@@ -937,8 +937,30 @@ function inventoryOccurrences() {
 }
 
 const GENERATED_DISCOVERY_ASSETS = new Set(["/robots.txt", "/llms.txt", "/sitemap-index.xml", "/sitemap-0.xml"]);
-const assetExists = (routePath) =>
-  GENERATED_DISCOVERY_ASSETS.has(routePath) || has(`public${routePath}`);
+const IN_TRANSIT_FILM_ROUTE = "/fiction/in-transit/film.mp4";
+const IN_TRANSIT_FILM_HANDLER = "src/pages/fiction/in-transit/film.mp4.ts";
+const IN_TRANSIT_FILM_MEDIA = "public/media/fiction/in-transit/in-transit-11-ai.mp4";
+
+const assetExists = (routePath, fileExists = has) =>
+  GENERATED_DISCOVERY_ASSETS.has(routePath) ||
+  fileExists(`public${routePath}`) ||
+  // The Worker serves this exact URL from a different, checked-in MP4.
+  (routePath === IN_TRANSIT_FILM_ROUTE &&
+    fileExists(IN_TRANSIT_FILM_HANDLER) &&
+    fileExists(IN_TRANSIT_FILM_MEDIA));
+
+test("functional inventory: In Transit film endpoint requires its handler and backing file", () => {
+  const files = new Set([IN_TRANSIT_FILM_HANDLER, IN_TRANSIT_FILM_MEDIA]);
+  const check = (routePath) => assetExists(routePath, (file) => files.has(file));
+
+  assert.equal(check(IN_TRANSIT_FILM_ROUTE), true);
+  assert.equal(check("/fiction/in-transit/missing.mp4"), false);
+  files.delete(IN_TRANSIT_FILM_HANDLER);
+  assert.equal(check(IN_TRANSIT_FILM_ROUTE), false);
+  files.add(IN_TRANSIT_FILM_HANDLER);
+  files.delete(IN_TRANSIT_FILM_MEDIA);
+  assert.equal(check(IN_TRANSIT_FILM_ROUTE), false);
+});
 
 test("functional inventory: internal routes/assets, forbidden origins, and GitHub context validated end-to-end", () => {
   const known = knownRouteSet();
