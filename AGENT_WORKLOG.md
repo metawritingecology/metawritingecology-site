@@ -563,3 +563,8 @@ Follow-up validation: the existing article check enforces its seven historical s
 
 - Agent: ChatGPT. Added two existing readings to `public/llms.txt` and the AI Reading Guide. Homepage, articles, and public boundaries unchanged.
 - Checks: verified both destinations and the preserved worklog prefix. Site CI pending.
+
+## 2026-12-13: Screen In Transit after the story
+
+- Added the G6 Relay screening card below the unchanged story, with voice and music credits.
+- Checks: local build and film byte-range responses verified. Full Site CI pending.
