@@ -1,0 +1,79 @@
+<section class="g6-film" id="g6-film" aria-labelledby="g6-film-title">
+  <div class="g6-tv-main">
+    <div class="g6-tv-copy">
+      <p class="g6-tv-call"><span class="g6-tv-indicator" aria-hidden="true"></span> G6 Relay <span class="g6-tv-divider" aria-hidden="true">/</span> Now Showing</p>
+      <h2 id="g6-film-title">In Transit</h2>
+      <button type="button" class="g6-tv-watch" id="g6-watch" aria-expanded="false" aria-controls="g6-player">
+        <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M1 0.9 9 6 1 11.1z"/></svg><span>Watch the short film</span>
+      </button>
+    </div>
+    <div class="g6-tv-stage">
+      <img class="g6-tv-still" src="/media/fiction/in-transit/g6-poster.jpg" width="720" height="405" alt="">
+      <div class="g6-tv-player" id="g6-player" hidden>
+    <video id="g6-video" controls playsinline preload="none" aria-labelledby="g6-video-title" data-film-src="/fiction/in-transit/film.mp4"></video>
+    <p class="g6-tv-error" hidden role="status">This browser could not play the film. <a href="/fiction/in-transit/film.mp4">Open the video file</a>.</p>
+  </div></div>
+  </div>
+  <div class="g6-tv-billing"><p class="g6-tv-thanks">With thanks</p>
+    <p><span class="g6-tv-billing-label">Picture &amp; voice</span><span><span id="g6-video-title">In Transit · <a href="https://11.ai/">11.ai</a></span><br>AI-assisted visuals and synthetic broadcast voices.</span></p>
+    <p><span class="g6-tv-billing-label">Music by</span><span><a href="https://www.scottbuckley.com.au/">Scott Buckley</a><span aria-hidden="true"> · </span><a href="https://www.scottbuckley.com.au/library/signal-to-noise/">Signal to Noise</a> and <a href="https://www.scottbuckley.com.au/library/adrift-among-infinite-stars/">Adrift Among Infinite Stars</a> <span aria-hidden="true">·</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> <span aria-hidden="true">·</span> Excerpts trimmed, faded and mixed.</span></p>
+  </div>
+
+</section>
+
+<script is:inline defer src="/media/fiction/in-transit/player.js"></script>
+<style>
+.g6-tv-player[hidden], .g6-tv-error[hidden] { display: none; }
+.g6-film { margin:2.25rem 0 0; scroll-margin-top:10rem; background:#151918; border:1px solid #465755; color:var(--g6-ink); border-radius:3px; overflow:clip; }
+.g6-tv-main { display:grid; grid-template-columns:1.1fr 1fr; position:relative; }
+.g6-tv-copy { z-index:1; position:relative; padding:1rem 0.5rem 1rem 1.14rem; min-width:0; }
+.g6-tv-still { width:100%; height:100%; aspect-ratio:16/9; display:block; object-fit:cover; object-position:54% center; filter:saturate(.78) brightness(.82); }
+.g6-tv-main::after { content:""; position:absolute; inset:0 0 0 52%; pointer-events:none; background:linear-gradient(90deg,#151918 0%,transparent 36%); }
+.g6-tv-call { display:flex; flex-wrap:wrap; align-items:center; gap:.42rem; font:600 .68rem/1.5 var(--g6-mono); color:#a9c4c2; margin:0; letter-spacing:.105em; text-transform:uppercase; }
+.g6-tv-indicator { width:6px; height:6px; background:#d9b478; border-radius:50%; display:inline-block; }
+.g6-tv-divider { color:#788785; }
+.g6-film h2 { color:#f0e4d0; font-size:clamp(1.42rem,4vw,1.94rem); margin:.34rem 0 .36rem; letter-spacing:.085em; text-transform:uppercase; }
+.g6-tv-watch { width:fit-content; min-height:44px; display:inline-flex; align-items:center; gap:.5rem; border:1px solid #827452; background:#26241b; color:#f0d9a8; border-radius:2px; padding:.46rem .7rem; cursor:pointer; font:600 .8rem/1.3 system-ui,sans-serif; }
+.g6-tv-watch:hover { border-color:#c8ae73; background:#302b1e; }
+.g6-tv-watch:focus-visible, .g6-tv-billing a:focus-visible { outline:2px solid #d7bb81; outline-offset:3px; }
+.g6-tv-billing { padding:.65rem 1.14rem .78rem; border-top:1px solid #3b4d49; background:#171b1a; }
+.g6-tv-billing p { display:grid; grid-template-columns:7.45rem minmax(0,1fr); gap:.45rem; font-size:.75rem; line-height:1.55; color:#c9c4b6; margin:0; }
+.g6-tv-billing p + p { margin-top:.35rem; }
+.g6-tv-billing-label { color:#a9c4c2; font:600 .67rem/1.6 var(--g6-mono); letter-spacing:.065em; text-transform:uppercase; }
+.g6-tv-billing a { color:#dfe3d1; }
+.g6-tv-billing a:hover { color:#f0d9a8; }
+.g6-tv-player { padding:.82rem; border-top:1px solid #3b4d49; }
+.g6-tv-player video { width:100%; aspect-ratio:16/9; display:block; background:#101312; }
+.g6-tv-error { margin:.6rem 0 0; font-size:.8rem; }
+@media (max-width:520px) {
+ .g6-film { margin-top:1.7rem; scroll-margin-top:8rem; }
+ .g6-tv-main { grid-template-columns:minmax(0,1fr); }
+ .g6-tv-still { grid-row:1; height:auto; aspect-ratio:2.8; object-position:center 52%; }
+ .g6-tv-main::after { inset:0 0 auto; aspect-ratio:2.8; background:linear-gradient(0deg,#151918 1%,transparent 44%); }
+ .g6-tv-copy { padding:.55rem .78rem .76rem; }
+ .g6-tv-billing { padding:.63rem .78rem .75rem; }
+ .g6-tv-billing p { grid-template-columns:minmax(0,1fr); gap:.12rem; }
+ .g6-tv-billing p + p { margin-top:.46rem; }
+ .g6-tv-player { padding:.45rem; }
+}
+.g6-tv-billing .g6-tv-thanks{display:block; margin:0 0 .49rem; padding:0 0 .43rem; border-bottom:1px solid #2e3a36; text-transform:uppercase; color:#d9b478; letter-spacing:.17em; font:600 .64rem/1.55 var(--g6-mono); letter-spacing:.17em}.g6-tv-billing .g6-tv-thanks + p{margin-top:0}
+.g6-tv-stage { position:relative; width:100%; min-width:0; aspect-ratio:16 / 9; background:#101312; overflow:hidden; align-self:stretch; }
+.g6-tv-stage > .g6-tv-still { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
+.g6-tv-stage:not([data-playing])::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,#151918 0%,transparent 36%); }
+.g6-tv-stage[data-playing] > .g6-tv-still { visibility:hidden; }
+.g6-tv-main::after { content:none; }
+.g6-tv-stage > .g6-tv-player { position:absolute; inset:0; padding:0; border:0; }
+.g6-tv-stage > .g6-tv-player video { display:block; width:100%; height:100%; object-fit:contain; }
+.g6-tv-stage .g6-tv-error:not([hidden]) { position:absolute; inset:auto .5rem .4rem; margin:0; background:#151918; padding:.25rem .4rem; }
+.g6-tv-watch { min-inline-size:11rem; }
+@media(max-width:520px){
+ .g6-tv-stage { grid-row:1; }
+ .g6-tv-stage:not([data-playing])::after { background:linear-gradient(0deg,#151918 1%,transparent 38%); }
+}
+.g6-film{margin-top:4.85rem;scroll-margin-top:13rem;background:#211a14;border-color:#8f6947;border-top:2px solid #be9364}
+.g6-tv-call,.g6-tv-billing-label{color:#d4b08a}.g6-tv-divider{color:#a78968}
+.g6-tv-stage:not([data-playing])::after{background:linear-gradient(90deg,#211a14,transparent 38%)}
+.g6-tv-billing{background:#1c1713;border-color:#684d36}.g6-tv-billing .g6-tv-thanks{border-color:#493626}
+.g6-tv-billing p{color:#d6c5b1}.g6-tv-billing a{color:#e6ca9f}
+@media(max-width:520px){.g6-film{margin-top:3.4rem;scroll-margin-top:11rem}.g6-tv-stage:not([data-playing])::after{background:linear-gradient(0deg,#211a14 1%,transparent 38%)}}
+</style>
