@@ -592,3 +592,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. In `public/_headers`, set the UTF-8 charset for `/llms.txt` only; its text is unchanged.
 - Checks: confirmed valid UTF-8 source, the exact header rule, and the preserved worklog prefix. Workers preview pending; no site-wide header change.
+
+### 2026-12-13 - Add A Missing Angle
+
+- Agent: ChatGPT. Added a standalone text and film page with an entry at the end of Artistic Research. Homepage and existing readings are unchanged.
+- Files: Artistic Research page and entry, route metadata, and indexing checks.
+- Checks: 327 focused tests and static previews for both routes passed. Full site CI and signed-out playback are pending.

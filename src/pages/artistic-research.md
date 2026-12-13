@@ -376,3 +376,7 @@ misreading and correction examples
 The presentation should not claim to expose the full internal corpus.
 
 It should present a controlled public surface through which the system's behavior becomes observable.
+
+## Other Work
+
+[A Missing Angle](/artistic-research/a-missing-angle/)

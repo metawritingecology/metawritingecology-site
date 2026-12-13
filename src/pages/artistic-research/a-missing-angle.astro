@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const videoId = "xKD9lVvLQ-s";
+const filmTitle = "How to Fold a Paper Lotus";
+---
+
+<BaseLayout
+  title="A Missing Angle | Artistic Research"
+  description="A short text and a film on folding a paper lotus."
+  mainClass="missing-angle-main"
+>
+  <article aria-labelledby="missing-angle-title">
+    <a class="research-link" href="/artistic-research/">← Artistic Research</a>
+    <h1 id="missing-angle-title">A Missing Angle</h1>
+
+    <div class="work-text">
+      <p>A day like this comes sooner or later.</p>
+      <p>Sometimes family and friends gather around a table. Someone shows how to line up the sheets, where to make each fold, and how to stack the folded pieces. Old stories come up as the paper passes from hand to hand. There may be only a few days together.</p>
+      <p>Other times, there’s only a screen and a search for what to do. The video plays again, but there’s still an angle missing, still a shot that would have made the fold clear.</p>
+      <p>I hope things get better. Take care.</p>
+    </div>
+
+    <section class="paper-lotus-film" aria-labelledby="paper-lotus-film-title">
+      <h2 id="paper-lotus-film-title">{filmTitle} <span lang="zh-Hant">(紙蓮花)</span></h2>
+      <iframe
+        class="paper-lotus-player"
+        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        title={filmTitle}
+        width="720"
+        height="405"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="fullscreen; encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+      <p class="film-link"><a href={`https://youtu.be/${videoId}`}>Watch on YouTube</a></p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  :global(main.missing-angle-main) {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .research-link,
+  .film-link {
+    font-size: 0.85rem;
+  }
+
+  h1 {
+    margin: 0.85rem 0 1.7rem;
+  }
+
+  .work-text {
+    max-width: 67ch;
+    line-height: 1.78;
+  }
+
+  .work-text p:last-child {
+    margin-top: 1.6rem;
+    margin-bottom: 0;
+  }
+
+  .paper-lotus-film {
+    margin-top: clamp(2.75rem, 7vw, 4.5rem);
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .paper-lotus-film h2 {
+    margin: 0 0 0.9rem;
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .paper-lotus-player {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: var(--surface);
+  }
+
+  .film-link {
+    margin: 0.7rem 0 0;
+  }
+</style>
