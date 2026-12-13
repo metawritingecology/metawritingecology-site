@@ -19,6 +19,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { setReportOnlyCsp } from "../src/lib/reportOnlyCsp.ts";
 
 const root = new URL("../", import.meta.url);
 const path = (rel) => fileURLToPath(new URL(rel, root));
@@ -340,13 +341,44 @@ test("middleware: REPORT_ONLY_CSP holds the exact approved broader policy", () =
   assert.equal(parseMiddlewareReportOnly(middleware), EXPECTED_REPORT_ONLY_CSP);
 });
 
-test("middleware: Report-Only CSP is set under the Content-Security-Policy-Report-Only header", () => {
-  // Ties the header NAME to the REPORT_ONLY_CSP variable; fails if the broader
-  // policy is emitted under the wrong header name (e.g. enforced CSP).
+test("middleware: routes the approved Report-Only CSP through the scoped response setter", () => {
   assert.match(
     middleware,
-    /response\.headers\.set\(\s*"Content-Security-Policy-Report-Only"\s*,\s*REPORT_ONLY_CSP\s*\)/
+    /setReportOnlyCsp\(\s*response\s*,\s*context\.url\.pathname\s*,\s*REPORT_ONLY_CSP\s*\)/
   );
+});
+
+test("Report-Only CSP allows the exact YouTube embed origin on the paper lotus HTML route", () => {
+  for (const pathname of ["/artistic-research/a-missing-angle/", "/artistic-research/a-missing-angle"]) {
+    const response = new Response("page", { headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": EXPECTED_ENFORCED["Content-Security-Policy"]
+    } });
+    setReportOnlyCsp(response, pathname, EXPECTED_REPORT_ONLY_CSP);
+    assert.equal(
+      response.headers.get("Content-Security-Policy-Report-Only"),
+      `${EXPECTED_REPORT_ONLY_CSP} frame-src 'self' https://www.youtube-nocookie.com;`
+    );
+    assert.equal(response.headers.get("Content-Security-Policy"), "frame-ancestors 'self';");
+  }
+});
+
+test("Report-Only CSP stays unchanged for other responses", () => {
+  for (const [pathname, status, contentType] of [
+    ["/", 200, "text/html"],
+    ["/artistic-research/", 200, "text/html"],
+    ["/artistic-research/a-missing-angle-more/", 200, "text/html"],
+    ["/artistic-research/a-missing-angle/child/", 200, "text/html"],
+    ["/artistic-research/a-missing-angle//", 200, "text/html"],
+    ["/artistic-research/a-missing-angle/", 404, "text/html"],
+    ["/artistic-research/a-missing-angle/", 302, "text/html"],
+    ["/artistic-research/a-missing-angle/", 200, "application/json"]
+  ]) {
+    const response = new Response(null, { status, headers: { "Content-Type": contentType } });
+    setReportOnlyCsp(response, pathname, EXPECTED_REPORT_ONLY_CSP);
+    assert.equal(response.headers.get("Content-Security-Policy-Report-Only"), EXPECTED_REPORT_ONLY_CSP, pathname);
+    assert.equal(response.headers.get("Content-Security-Policy"), null, pathname);
+  }
 });
 
 test("middleware: enforced loop sets each parsed key/value from Object.entries(ENFORCED_HEADERS)", () => {
