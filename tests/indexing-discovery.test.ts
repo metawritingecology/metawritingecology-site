@@ -1719,7 +1719,8 @@ test("canonical parity: eligible pages use BaseLayout or the exact standalone me
   "/artistic-research/public-surface-case/2026-12-05-a-new-position/",
   "/artistic-research/public-surface-case/2026-12-10-where-to-look/",
   "/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/",
-  "/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/"
+  "/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/",
+  "/artistic-research/public-surface-case/2026-12-14-the-sign/"
   ]);
   const known = knownRouteSet();
   for (const route of known) {
@@ -1958,6 +1959,7 @@ test("buildExpectedRouteSet: real repo yields 76 routes, includes /about/, exclu
   assert.ok(expected.has("/fiction/a-correction/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/"));
+  assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-14-the-sign/"));
   assert.ok(expected.has("/"));
   assert.ok(!expected.has("/language-pressure-test-lab-prototype/"));
   assert.ok(!expected.has("/public-surface-map/interactive/"));

@@ -79,6 +79,7 @@ const CASE_ROUTES = [
   "/artistic-research/public-surface-case/2026-12-10-where-to-look/",
   "/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/",
   "/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/",
+  "/artistic-research/public-surface-case/2026-12-14-the-sign/",
   "/artistic-research/public-surface-case/the-first-northern-championships/",
   "/northern-championships-registration/"
 ];
