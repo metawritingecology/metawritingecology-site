@@ -598,3 +598,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Added a standalone text and film page with an entry at the end of Artistic Research. Homepage and existing readings are unchanged.
 - Files: Artistic Research page and entry, route metadata, and indexing checks.
 - Checks: 327 focused tests and static previews for both routes passed. Full site CI and signed-out playback are pending.
+
+### 2026-12-14 - Scope the paper lotus film's frame policy
+
+- Agent: ChatGPT. Allowed the YouTube privacy-enhanced frame only in the paper lotus page's Report-Only CSP. Enforced headers and the static default are unchanged.
+- Files: `src/middleware.ts`, `src/lib/reportOnlyCsp.ts`, `tests/security-resilience.test.ts`, and this worklog. 473 targeted tests passed; Site CI and deployed playback are pending.
+- Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/224#discussion_r4905069587), sequential, model lineage unknown, on `128fa38f6c79eeb02f3988554cdb690f07d48685`. This follow-up addresses the one frame-policy finding.

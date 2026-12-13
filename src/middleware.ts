@@ -21,6 +21,7 @@
 
 import { defineMiddleware } from "astro:middleware";
 import { resolveHtmlCharset } from "./lib/htmlCharset";
+import { setReportOnlyCsp } from "./lib/reportOnlyCsp";
 
 // Enforced Package 2A response headers.
 const ENFORCED_HEADERS: Record<string, string> = {
@@ -34,7 +35,7 @@ const ENFORCED_HEADERS: Record<string, string> = {
 const REPORT_ONLY_CSP =
   "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://66a032cb-79af-46cb-82f1-2576f76bae9d.search.ai.cloudflare.com; form-action 'self'; upgrade-insecure-requests;";
 
-export const onRequest = defineMiddleware(async (_context, next) => {
+export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
 
   // Set each Package 2A header exactly once, replacing any prior value so the
@@ -43,7 +44,7 @@ export const onRequest = defineMiddleware(async (_context, next) => {
     response.headers.set(name, value);
   }
 
-  response.headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
+  setReportOnlyCsp(response, context.url.pathname, REPORT_ONLY_CSP);
 
   // Declare the encoding Astro already used. Only a charset-less text/html
   // response is rewritten; anything else is returned exactly as received.
