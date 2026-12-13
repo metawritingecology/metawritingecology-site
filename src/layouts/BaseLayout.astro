@@ -61,6 +61,7 @@ const jsonLd = buildJsonLd(metadata, siteOrigin);
     {metadata.robots && <meta name="robots" content={metadata.robots} />}
 
     {metadata.canonicalUrl && <link rel="canonical" href={metadata.canonicalUrl} />}
+    <link rel="describedby" href="/llms.txt" />
 
     <FaviconLinks />
 

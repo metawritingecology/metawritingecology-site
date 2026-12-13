@@ -39,6 +39,7 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/the-first-northern-championships/#organisers-notice',
     '/artistic-research/#selected-public-reading',
     '/artistic-research/public-surface-case/2026-12-01/',
+    '/artistic-research/public-surface-case/2026-12-01/#after-the-apology',
     '/artistic-research/public-surface-case/2026-12-02/',
     '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/',
     '/artistic-research/public-surface-case/2026-12-04-who-stays/',
@@ -65,9 +66,11 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-11-26-between-two-pairs-of-hands/',
     '/artistic-research/public-surface-case/2026-11-27/',
     '/artistic-research/public-surface-case/2026-11-28/',
-    '/artistic-research/public-surface-case/2026-11-28/',
+    '/artistic-research/public-surface-case/2026-11-28/#recount-followup-heading',
+    '/artistic-research/public-surface-case/2026-11-28/#recount-followup-heading',
     '/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/',
     '/artistic-research/public-surface-case/2026-11-30/',
+    '/artistic-research/public-surface-case/2026-11-30/#tamsui-register-update',
   ].sort());
 }
 
@@ -106,7 +109,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-01', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
+  const dates = ['2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -222,7 +225,8 @@ test('After the Count has one homepage cover, a text-only research entry, and a 
   assert.equal(source.split(asset).length - 1, 1);
   const featured = source.match(/<article[^>]+aria-labelledby="after-the-count-title">[\s\S]*?<\/article>/)?.[0];
   assert.ok(featured?.includes(`src="${asset}"`));
-  assert.match(featured ?? '', /<time datetime="2026-12-12">12 December 2026<\/time> · Recount update/);
+  assert.match(featured ?? '', /<time datetime="2026-12-12">12 December 2026<\/time> · Recount update · <a class="mwe-update-link" href="\/artistic-research\/public-surface-case\/2026-11-28\/" aria-label="Original article: After the Count">Original article<\/a>/);
+  assert.equal((featured?.match(/href="\/artistic-research\/public-surface-case\/2026-11-28\/#recount-followup-heading"/g) ?? []).length, 2);
   assert.ok(art.includes(route) && !art.includes(asset));
   assert.ok(!article.includes('<img') && !article.includes('<svg'));
   assert.ok(article.includes('664,586 votes, or 45.69 percent'));
@@ -257,6 +261,8 @@ test('The First Year of Several Countries uses the existing entry pattern and re
   const refs = [...article.matchAll(/href="#source-(\d+)"/g)].map(match => match[1]);
   assert.equal(new Set(refs).size, 9);
   for (const id of refs) assert.ok(article.includes('id="source-' + id + '"'));
+  assert.ok(source.includes('class="mwe-card-link" href="' + route + '#tamsui-register-update"'));
+  assert.ok(source.includes('href="' + route + '" aria-label="Original article: The First Year of Several Countries">Original article</a>'));
   const update = article.indexOf('id="tamsui-register-update"');
   const sources = article.indexOf('id="sources"');
   assert.ok(article.indexOf('29 November, 00:10.') < update && update < sources);
@@ -290,6 +296,8 @@ test('Once It’s Been Said keeps the cover only on the homepage and links to th
   const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
   assert.equal(source.split(cover).length - 1, 1);
   assert.ok(art.includes('/artistic-research/public-surface-case/2026-12-01/'));
+  assert.ok(source.includes('class="mwe-card-link" href="/artistic-research/public-surface-case/2026-12-01/#after-the-apology"'));
+  assert.ok(source.includes('href="/artistic-research/public-surface-case/2026-12-01/" aria-label="Original article: Once It’s Been Said">Original article</a>'));
   assert.ok(!art.includes(cover) && !body.includes(cover));
   assert.equal((body.match(/<blockquote>/g) ?? []).length, 3);
   assert.match(body, /href="https:\/\/youtu\.be\/DKY962Eeswg"/);
@@ -316,13 +324,15 @@ test('the two event stickers sit within their own events and the homepage update
   assert.match(poster, /The Stair Descent(?:(?!<\/section>)[\s\S])*?stairway handrails on even-numbered floors will be removed/);
 });
 
-test('the organiser notice is a separate entry linked from the existing competition card', () => {
+test('the competition card opens the latest organiser notice and retains the earlier event and original links', () => {
   const event = "/artistic-research/public-surface-case/the-first-northern-championships/";
   const poster = readFileSync(new URL('../src/pages'+event.slice(0,-1)+'.astro', import.meta.url), 'utf8');
   const update = source.indexOf(event+'#events');
   const notice = source.indexOf(event+'#organisers-notice');
   assert(update >= 0 && notice > update);
   assert.equal(source.split(event+'#organisers-notice').length, 2);
+  assert.ok(source.includes('<h3><a href="' + event + '#organisers-notice">'));
+  assert.ok(source.includes('href="' + event + '" class="nc-original-link">Original article</a>'));
   assert(source.includes("Also received: The 79 Party claims to have originated the event and has requested a note to that effect."));
   const bonus = poster.split('Bonus Points</h2>')[1]?.split('</section>')[0] ?? '';
   assert.match(bonus, /entrant has not yet started.<\/p>\s*<aside[^>]*id="organisers-notice"/);

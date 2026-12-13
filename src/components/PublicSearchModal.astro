@@ -321,6 +321,30 @@ const endpoint = "https://66a032cb-79af-46cb-82f1-2576f76bae9d.search.ai.cloudfl
       return [chunks[index], ...chunks.slice(0, index), ...chunks.slice(index + 1)];
     };
 
+    // The provider returns passages; this list presents each destination once.
+    const uniqueDestinations = (chunks) => {
+      const seen = new Set();
+      return chunks.filter((chunk) => {
+        const value = chunk?.item?.key;
+        if (!value) return false;
+
+        let key;
+        try {
+          const url = new URL(value);
+          if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+          const indexless = url.pathname.replace(/\/index\.html$/, "/");
+          const path = indexless.replace(/\/+$/, "") || "/";
+          key = url.origin + path;
+        } catch {
+          return false;
+        }
+
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
+
     const appendLlmsPublicFile = (query, chunks) => {
       if (normalizeQuery(query) !== "llms.txt") return;
 
@@ -350,7 +374,7 @@ const endpoint = "https://66a032cb-79af-46cb-82f1-2576f76bae9d.search.ai.cloudfl
     const renderResults = (chunks, query) => {
       clearResults();
 
-      const rankedChunks = applyExactTitleBoost(chunks, query).slice(0, 10);
+      const rankedChunks = uniqueDestinations(applyExactTitleBoost(chunks, query)).slice(0, 10);
       if (rankedChunks.length === 0) {
         setStatus("No matching public surfaces found.");
       } else {
