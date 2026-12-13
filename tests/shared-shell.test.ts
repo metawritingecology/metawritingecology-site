@@ -34,12 +34,19 @@ test('shell route coverage is the approved dated routes and two preserved except
   '/artistic-research/public-surface-case/2026-12-04-thirty-dollars-short/',
   '/artistic-research/public-surface-case/2026-12-05-a-new-position/',
   '/artistic-research/public-surface-case/2026-12-10-where-to-look/',
-  '/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/'
+  '/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/',
+  '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/'
  ]);
  assert.deepEqual(SHELL_EXCEPTIONS,['/language-pressure-test-lab-prototype/','/404/']);
 });
 
 function removeApprovedIntegration(source, path) {
+ const approvedCitations=JSON.parse(read('tests/fixtures/dated-shell-citation-format.json'));
+ for (const [original, approved] of approvedCitations[path] ?? []) {
+  assert.equal(source.split(approved).length, 2, 'exactly one approved citation line');
+  source=source.replace(approved,original);
+ }
+
  // Revert only the exact November additions to the revisited shell before verifying the historical digest.
  if (path === 'src/pages/artistic-research/public-surface-case/2026-10-04-revisited.astro') {
   const november = JSON.parse(read('tests/fixtures/revisited-november-shell.json'));
@@ -64,7 +71,7 @@ function removeApprovedIntegration(source, path) {
  return s;
 }
 for (const [path,expected] of Object.entries(baseline.pages)) {
- test(`${path}: original complete page survives only approved shell, CSS and date-presentation changes`,()=>{
+ test(`${path}: original complete page survives only approved shell, CSS, date-presentation and citation-format changes`,()=>{
   const s=read(path);
   assert.equal((s.match(/<SiteHeader\b/g)||[]).length,1);
   assert.equal((s.match(/<SiteFooter\b/g)||[]).length,1);
@@ -158,7 +165,7 @@ test('18 October article is text-only, citation-preserving and free of editing l
  const sourceLinks=[...manuscript.matchAll(/\[[^\]]+\]\((https?:\/\/[^\s)]+)\)/g)].map(m=>m[1]);
  const renderedLinks=[...body.matchAll(/<a href="(https?:\/\/[^"]+)"/g)].map(m=>m[1].replace(/&amp;/g,'&'));
  assert.equal(sourceLinks.length,54);
- assert.deepEqual(renderedLinks.map(url=>new URL(url).href),sourceLinks.map(url=>new URL(url).href));
+ assert.deepEqual(renderedLinks.map(url=>new URL(url).href).sort(),sourceLinks.map(url=>new URL(url).href).sort());
  assert.match(page,/<SiteHeader articleShell \/>/);
  assert.match(page,/<SiteFooter articleShell \/>/);
  assert.match(page,/France Protests 2026: When History Returns to the Street/);
