@@ -568,3 +568,14 @@ Follow-up validation: the existing article check enforces its seven historical s
 
 - Added the G6 Relay screening card below the unchanged story, with voice and music credits.
 - Checks: local build and film byte-range responses verified. Full Site CI pending.
+
+### 2026-12-13 - Add a dated Public Surface Case
+
+Added a dated case page with the shared reading layout and entries on Home and Artistic Research. Standardized source superscripts across eight prior cases and linked previously unmarked sources in six cases and one follow-up. The original article text and source URLs were preserved.
+
+Validation: Focused source, indexing and shared-shell tests passed on the candidate. Desktop and mobile previews verified the two entries and matched the existing article geometry. Production verification is left to CI.
+
+- Agent: ChatGPT. Files: case routes and citation markup, cover, reading entries, and site checks.
+- Checks: Site CI and Workers preview passed on the reviewed revision. Recounted 11 links in 10 superscripts.
+- Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/221#pullrequestreview-6316922405), sequential, model lineage unknown, at [`1c25116`](https://github.com/metawritingecology/metawritingecology-site/commit/1c251161f346c97a03f414326490b366e0e79fc2). Two count findings did not reproduce; the missing worklog fields are addressed here.
+- Open: updated CI pending. Risk: worklog only; no article or test changes.

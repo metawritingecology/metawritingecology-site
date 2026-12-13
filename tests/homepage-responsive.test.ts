@@ -46,6 +46,8 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-12-10-where-to-look/',
     '/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/',
     '/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/',
+    '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
+    '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
     '/artistic-research/public-surface-case/2026-12-04/',
     '/artistic-research/public-surface-case/2026-08-18/',
     '/artistic-research/public-surface-case/2026-09-19/',
@@ -69,12 +71,13 @@ function assertReadingLinks(markup: string) {
   ].sort());
 }
 
-test('the poster and two full-width latest slices precede twenty unique archive tiles', () => {
+test('the poster and three full-width latest slices precede twenty unique archive tiles', () => {
   const start = source.indexOf('<article class="nc-card"');
+  const newest = source.indexOf('aria-labelledby="the-age-of-those-who-speak-title"');
   const latest = source.indexOf('aria-labelledby="after-the-count-title"');
   const preceding = source.indexOf('aria-labelledby="purpose-of-payment-title"');
   const archive = source.indexOf('<ul id="mwe-archive"');
-  assert.ok(start > 0 && start < latest && latest < preceding && preceding < archive);
+  assert.ok(start > 0 && start < newest && newest < latest && latest < preceding && preceding < archive);
   const archiveMarkup = source.slice(archive, source.indexOf('</ul>', archive));
   assert.match(archiveMarkup, /^<ul[^>]+>\s*<li class="mwe-card"><a class="mwe-card-link" href="\/artistic-research\/public-surface-case\/2026-12-10-where-to-look\//);
   assert.doesNotMatch(archiveMarkup, /public-surface-case\/(?:2026-11-28|2026-12-12-purpose-of-payment)\//);
@@ -103,7 +106,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-01', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
+  const dates = ['2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-01', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -113,6 +116,7 @@ test('dated readings share the homepage date convention and remain in order', ()
   const pages = [
     ...['2026-07-25', '2026-07-31', '2026-08-07'].map(d => [d, `pages/artistic-research/public-slice/${d}.astro`]),
     ...['2026-08-18', '2026-08-22', '2026-09-19', '2026-10-04', '2026-10-04-revisited'].map(d => [d.slice(0, 10), `pages/artistic-research/public-surface-case/${d}.astro`]),
+    ['2026-12-13', 'data/public-surface-case/the-age-of-those-who-speak/rendered-body.en.html'],
     ['2026-12-12', 'data/public-surface-case/purpose-of-payment/rendered-body.en.html'],
     ['2026-12-10', 'data/public-surface-case/where-to-look/rendered-body.en.html'],
     ['2026-12-05', 'data/public-surface-case/a-new-position/rendered-body.en.html'],
@@ -204,7 +208,9 @@ test('How Taiwan Is Seen uses the shared reading layout and ends with four sourc
   assert.equal(XMLValidator.validate(svg), true);
   const groups = ['s1', 's2', 's3', 's4'];
   assert.ok(groups.every(id => article.indexOf('id="' + id + '"') > article.indexOf('id="sources"')));
-  assert.ok(!article.slice(0, article.indexOf('id="sources"')).includes('<a '));
+  const citations = article.slice(0, article.indexOf('id="sources"'));
+  assert.doesNotMatch(citations, /href="https?:/);
+  assert.deepEqual([...new Set([...citations.matchAll(/href="#(s\d+)"/g)].map(m => m[1]))], groups);
 });
 
 test('After the Count has one homepage cover, a text-only research entry, and a dated Korean follow-up', () => {
@@ -479,7 +485,7 @@ test('Purpose of Payment uses the reading shelf art and keeps sources after the 
   assert.equal((notes.match(/href="https:/g) ?? []).length, 5);
 });
 
-test('In Transit stays between the two featured readings and Bellwater, with a separate Fiction entry', () => {
+test('In Transit stays between the featured readings and Bellwater, with a separate Fiction entry', () => {
   const entry = '<ShortFictionEntries placement="home" />';
   const after = source.indexOf('aria-labelledby="purpose-of-payment-title"');
   assert.ok(after >= 0 && after < source.indexOf(entry));
@@ -527,4 +533,43 @@ test('A Correction follows the two existing stories and uses the same reading wi
   assert.match(newStory, /<em>A man dressed as The Mask outside City Hall\.<\/em>/);
   assert.match(newStory, /“Ya, ya, ya\. You even gave your character a family backstory\.”/);
   assert.doesNotMatch(newStory, /preview|\bdraft\b|\bSources\b/i);
+});
+
+test('The Age of Those Who Speak uses the shared case layout and both reading entries', () => {
+ const route = '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/';
+ const asset = '/assets/public-surface-case/the-age-of-those-who-speak/cover.webp';
+ const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+ const page = readFileSync(new URL('../src/pages' + route.replace(/\/$/, '.astro'), import.meta.url), 'utf8');
+ const body = readFileSync(new URL('../src/data/public-surface-case/the-age-of-those-who-speak/rendered-body.en.html', import.meta.url), 'utf8');
+ assert.equal(source.split(asset).length - 1, 1);
+ assert.ok(art.includes('[Enter Public Surface Case — The Age of Those Who Speak](' + route + ')'));
+ assert.ok(!art.includes(asset) && !body.includes(asset));
+ assert.ok(page.includes('public-surface-case-2026-11-26.css'));
+ const [prose, notes] = body.split('<h2 id="sources">Sources</h2>');
+ assert.match(prose, /Age of Those Who Speak for All That Lives\./);
+ assert.equal((notes.match(/<li id="source-\d+">/g) ?? []).length, 9);
+ assert.equal((prose.match(/href="#source-\d+"/g) ?? []).length, 11);
+});
+
+test('Public Surface Case citations use unbracketed superscript labels and valid targets', () => {
+ const counts: [string, number][] = [
+  ['2026-11-15', 9], ['2026-11-18', 18], ['2026-11-21', 23], ['2026-11-22', 17],
+  ['2026-11-23', 9], ['2026-11-26', 14], ['after-the-count', 9], ['between-two-pairs-of-hands', 8],
+  ['the-age-of-those-who-speak', 10], ['purpose-of-payment', 4], ['where-to-look', 4],
+  ['makes-no-difference-to-me', 8], ['how-taiwan-is-seen', 5], ['2026-10-18', 36], ['2026-08-18', 1], ['2026-09-19', 5],
+ ];
+ for (const [name,count] of counts) {
+  const path = ['2026-08-18','2026-09-19'].includes(name)
+   ? '../src/pages/artistic-research/public-surface-case/' + name + '.astro'
+   : '../src/data/public-surface-case/' + name + '/rendered-body.en.html';
+  const markup = readFileSync(new URL(path, import.meta.url), 'utf8');
+  const markers = ['2026-11-15','2026-11-18'].includes(name)
+   ? [...markup.matchAll(/<a\b(?=[^>]*\bclass="(?:ref|source-citation)")(?=[^>]*\bhref="#source-\d+")[^>]*>[^<]*<\/a>/g)]
+   : [...markup.matchAll(/<sup\b[^>]*>[\s\S]*?<\/sup>/g)].filter(([m]) => /href="#(?:s\d+|source-\d+|recount-source-\d+)"/.test(m));
+  assert.equal(markers.length,count,name);
+  for (const [marker] of markers) {
+   assert.match(marker.replace(/<[^>]+>/g,'').trim(),/^R?\d+(?:,\s*R?\d+)*$/,name);
+   for (const [,id] of marker.matchAll(/href="#([^"]+)"/g)) assert.equal(markup.split('id="' + id + '"').length,2,name + ': #' + id);
+  }
+ }
 });
