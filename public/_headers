@@ -30,3 +30,6 @@
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex, nofollow, nosnippet
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
