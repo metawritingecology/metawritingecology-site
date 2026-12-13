@@ -587,3 +587,8 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Files: `AGENT_WORKLOG.md`, `public/llms.txt`, `src/components/DesktopArticleEntries.astro`, `src/components/PublicSearchModal.astro`, `src/layouts/BaseLayout.astro`, `src/pages/artistic-research.md`, `src/pages/fiction.mdx`, `src/styles/global.css`, `tests/homepage-responsive.test.ts`, and `tests/indexing-discovery.test.ts`.
 - Validation: 338 focused tests, Site CI, and the Workers preview passed on the reviewed revision. Open: CI for this worklog-only follow-up. Search indexing settings were unchanged; reader uptake of the `llms.txt` hint was not tested.
 - Review: [Copilot Lite pull-request review](https://github.com/metawritingecology/metawritingecology-site/pull/222#pullrequestreview-6317593191), sequential, lineage unknown, on [`2b0a710b`](https://github.com/metawritingecology/metawritingecology-site/commit/2b0a710bda0812f7a7f7534a0592af11e7c4a08b). The only finding concerned this worklog.
+
+### 2026-12-13 - Serve llms.txt as UTF-8
+
+- Agent: ChatGPT. In `public/_headers`, set the UTF-8 charset for `/llms.txt` only; its text is unchanged.
+- Checks: confirmed valid UTF-8 source, the exact header rule, and the preserved worklog prefix. Workers preview pending; no site-wide header change.
