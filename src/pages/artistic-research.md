@@ -350,7 +350,7 @@ The system does not ask the viewer to consume a single object.
 
 It asks the viewer, reader, or machine to encounter a distributed structure and observe how classification, legibility, and misreading occur.
 
-A possible reading path begins from the public website, moves through entry surfaces and diagnostic layers, continues into the atlas and model layer, crosses through fiction and this artistic-research bridge, and then moves toward publications, platforms, GitHub anchors, and AI-readable architecture.
+A possible reading path begins from the [public website](/), moves through [entry surfaces](/surfaces/) and [diagnostic layers](/diagnostic-entry-layer/), continues into the [atlas](/atlas/) and [model layer](/models/), crosses through [fiction](/fiction/) and this artistic-research bridge, and then moves toward [publications](/publications/), [platforms](/platforms/), [GitHub anchors](/public-anchors/), and [AI-readable architecture](/ai-readable-knowledge-architecture/).
 
 The work is therefore not contained in one page or one object. It appears through relations among surfaces.
 

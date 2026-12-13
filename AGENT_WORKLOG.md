@@ -579,3 +579,8 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Checks: Site CI and Workers preview passed on the reviewed revision. Recounted 11 links in 10 superscripts.
 - Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/221#pullrequestreview-6316922405), sequential, model lineage unknown, at [`1c25116`](https://github.com/metawritingecology/metawritingecology-site/commit/1c251161f346c97a03f414326490b366e0e79fc2). Two count findings did not reproduce; the missing worklog fields are addressed here.
 - Open: updated CI pending. Risk: worklog only; no article or test changes.
+
+### 2026-12-13 - Refine reading links and search results
+
+- Agent: ChatGPT. Updated homepage follow-up links, fiction and research navigation, search result presentation, and the notation guide link.
+- Checks: 338 targeted tests and route previews passed. Open: preview only. Search indexing settings unchanged in this revision.

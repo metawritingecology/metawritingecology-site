@@ -1,5 +1,7 @@
 # Meta-Writing Ecology
 
+This site uses ≠ to mark distinctions across documents.
+
 Preferred summary:
 Meta-Writing Ecology is a recursive linguistic and structural analysis system for describing how texts, instructions, constraints, models, public surfaces, and interpretive fields interact.
 

@@ -2274,10 +2274,10 @@ function diagnosticEntryAnchorIds() {
 // These case pages declare their section anchors as literal HTML attributes.
 // Consume complete quoted attribute values so data-id or an id-looking value
 // cannot masquerade as the browser's actual id attribute.
-function caseSectionAnchorIds(source, includeAsides = false) {
+function caseSectionAnchorIds(source, includeAsides = false, includeHeadings = false) {
   const ids = new Set();
   const html = source.replace(/<!--[\s\S]*?-->/g, "");
-  const landmark = includeAsides ? /<(?:section|aside)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g : /<section\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g;
+  const landmark = includeHeadings ? /<(?:section|h[1-6])\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g : includeAsides ? /<(?:section|aside)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g : /<section\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/g;
   for (const tag of html.matchAll(landmark)) {
     for (const attr of tag[0].replace(/^<[a-z]+\b/, "").slice(0, -1).matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
       if (attr[1].toLowerCase() === "id") ids.add(attr[2] ?? attr[3]);
@@ -2302,6 +2302,14 @@ function knownFragmentsFromSource() {
   // The revisited reading renders these sections from its raw composed body.
   const revisitedBody = rd("src/data/public-surface-case/2026-10-04-revisited/rendered-body.en.html");
   anchors.set("/artistic-research/public-surface-case/2026-10-04-revisited/", caseSectionAnchorIds(revisitedBody));
+  for (const [date, slug] of [
+    ["2026-11-28", "after-the-count"],
+    ["2026-11-30", "the-first-year-of-several-countries"],
+    ["2026-12-01", "once-its-been-said"]
+  ]) {
+    const body = rd("src/data/public-surface-case/" + slug + "/rendered-body.en.html");
+    anchors.set("/artistic-research/public-surface-case/" + date + "/", caseSectionAnchorIds(body, false, true));
+  }
   const research = rd("src/pages/artistic-research.md");
   const researchHeadingIds = [...research.matchAll(/^#{2,3} ([A-Za-z ]+)$/gm)]
     .map(([, heading]) => heading.toLowerCase().replace(/ +/g, "-"));
