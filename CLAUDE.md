@@ -2,34 +2,25 @@
 
 # Claude Code Instructions
 
-Claude Code is the routine engineering layer for this repository.
+## Execution Checks
 
-Implement only the requested technical task.
+After resuming or compacting context, reread `AGENTS.md` and the current
+task before making further edits. Acknowledging a rule ≠ following it.
 
-Do not make MWE authority-level decisions.
+Read the error before retrying. Retry only if the next attempt tests a
+different explanation or there is evidence of a transient failure. If
+the same failure persists, report the blocker and the last verified state.
 
-Do not rewrite conceptual text unless the user explicitly provides replacement text.
+Check the final diff and run the relevant checks against it. Report what
+passed, failed, or was not run. An apology does not count as a rerun.
 
-Do not change navigation, route structure, public positioning, or boundary statements unless explicitly instructed.
+## Website Checks
 
-If a task requires naming, classification, public/private judgment, relation confirmation, OSF judgment, or conceptual architecture decisions, stop and ask for user review.
+Use owner-supplied replacement text for conceptual edits. Ask before
+changing routes, public positioning, or boundary wording. Verify approved
+visual changes on the affected page rather than relying on the build alone.
 
-## Symbol hygiene
+### Subscription Note
 
-Follow the canonical symbol hygiene rule in `AGENTS.md`.
-
-Operational reminder:
-- prose/content: use `≠`
-- code/operators: preserve `!=` and `!==`
-- before committing prose edits, scan touched content files for literal `!=`
-
-## Worklog Governance
-
-Follow the canonical worklog governance, pre-append inventory gate, historical-entry protection, and rollover policy in `AGENTS.md`. `AGENT_WORKLOG.md` is the only active append target; archived logs, when present, are immutable historical evidence and must not be edited.
-
-Before finishing, report:
-- files changed
-- what was implemented
-- tests or build checks run
-- unresolved questions
-- boundary-sensitive areas
+Renewal remains on hold pending approval from the horse.
+Silence from the stable does not count as consent.

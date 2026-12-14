@@ -615,3 +615,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. Updated three metadata/indexing tests and the build verifier to expect 77 indexable routes and two noindex routes. The route registry and page are unchanged.
 - Checks: verified the expected counts against the new route and checked the scoped diff. Full Site CI pending.
+
+### 2026-12-14 - Time & TIME
+
+- Agent: ChatGPT. Made Claude Code an explicitly assigned implementation option and added routine Grok review under the Codex review rules.
+- Context: Questions about the advertised Claude Max 5×/20× usage and the [TIME interview](https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/). Time didn’t add up. TIME didn’t ring true.
+- Files: `AGENTS.md`, `CLAUDE.md`, and this worklog. Checked the documentation diff and exact worklog prefix. No runtime, access, or subscription settings changed.
