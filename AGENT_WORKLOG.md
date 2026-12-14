@@ -604,3 +604,14 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Allowed the YouTube privacy-enhanced frame only in the paper lotus page's Report-Only CSP. Enforced headers and the static default are unchanged.
 - Files: `src/middleware.ts`, `src/lib/reportOnlyCsp.ts`, `tests/security-resilience.test.ts`, and this worklog. 473 targeted tests passed; Site CI and deployed playback are pending.
 - Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/224#discussion_r4905069587), sequential, model lineage unknown, on `128fa38f6c79eeb02f3988554cdb690f07d48685`. This follow-up addresses the one frame-policy finding.
+
+### 2026-12-14 - Add The Sign
+
+- Agent: ChatGPT. Added the dated case with a 04:30 Taiwan time source cutoff, its approved cover on Home, and a text entry in Artistic Research.
+- Files: case route and body, cover, Home and Artistic Research entries, shared-shell and indexing checks, and this worklog.
+- Checks: Chromium preview matched the previous case's reading width at 320, 390, 768 and 1440px, without horizontal overflow. Checked the source anchors and entry targets. Full Site CI pending; no shared style or policy changes.
+
+### 2026-12-14 - Sync index counts for The Sign
+
+- Agent: ChatGPT. Updated three metadata/indexing tests and the build verifier to expect 77 indexable routes and two noindex routes. The route registry and page are unchanged.
+- Checks: verified the expected counts against the new route and checked the scoped diff. Full Site CI pending.

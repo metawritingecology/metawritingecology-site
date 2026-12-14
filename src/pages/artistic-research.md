@@ -73,6 +73,12 @@ It only states how the same system may be read when approached through artistic 
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. The original dated specimen is preserved as written. Later readings may appear on a separate follow-up page or as a dated addition on the original page, distinct from its text and sources.
 
+#### 14 December 2026 — The Sign
+
+A sign in the street, a seat at the table.
+
+[Enter Public Surface Case — The Sign](/artistic-research/public-surface-case/2026-12-14-the-sign/)
+
 #### 13 December 2026 — The Age of Those Who Speak
 
 Two graphics cards, a horse, and four chickens.
