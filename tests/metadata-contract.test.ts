@@ -49,7 +49,7 @@ const INTERACTIVE = "/public-surface-map/interactive/";
 const EXPANDED = "/public-surface-map/expanded/";
 
 // The two noindex interactive previews. Every other registered route is one of
-// the 76 indexable routes.
+// the 77 indexable routes.
 const NOINDEX_PREVIEWS = [INTERACTIVE, EXPANDED];
 // An explicit technical metadata scope; no genre is inferred for these pages.
 const CASE_ROUTES = [
@@ -105,8 +105,8 @@ test("approved production origin equals Package C PRODUCTION_ORIGIN", () => {
 
 // --- 1 / 3: registration count and cardinality -----------------------------
 
-test("registry has exactly 76 indexable routes and 2 interactive noindex routes", () => {
-  assert.equal(indexableRegistered.length, 76);
+test("registry has exactly 77 indexable routes and 2 interactive noindex routes", () => {
+  assert.equal(indexableRegistered.length, 77);
   for (const route of NOINDEX_PREVIEWS) {
     const policy = getRoutePolicy(route);
     assert.ok(policy, route);
@@ -117,8 +117,8 @@ test("registry has exactly 76 indexable routes and 2 interactive noindex routes"
     assert.equal(policy.structuredData.type, "WebPage", route);
     assert.equal(policy.language, "en", route);
   }
-  // total registered = 78
-  assert.equal(registeredRoutes.length, 78);
+  // total registered = 79
+  assert.equal(registeredRoutes.length, 79);
   // Each noindex preview is registered exactly once.
   for (const route of NOINDEX_PREVIEWS) {
     assert.equal(registeredRoutes.filter((r) => r === route).length, 1, route);

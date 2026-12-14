@@ -610,3 +610,8 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Added the dated case with a 04:30 Taiwan time source cutoff, its approved cover on Home, and a text entry in Artistic Research.
 - Files: case route and body, cover, Home and Artistic Research entries, shared-shell and indexing checks, and this worklog.
 - Checks: Chromium preview matched the previous case's reading width at 320, 390, 768 and 1440px, without horizontal overflow. Checked the source anchors and entry targets. Full Site CI pending; no shared style or policy changes.
+
+### 2026-12-14 - Sync index counts for The Sign
+
+- Agent: ChatGPT. Updated three metadata/indexing tests and the build verifier to expect 77 indexable routes and two noindex routes. The route registry and page are unchanged.
+- Checks: verified the expected counts against the new route and checked the scoped diff. Full Site CI pending.
