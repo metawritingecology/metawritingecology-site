@@ -615,3 +615,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. Updated three metadata/indexing tests and the build verifier to expect 77 indexable routes and two noindex routes. The route registry and page are unchanged.
 - Checks: verified the expected counts against the new route and checked the scoped diff. Full Site CI pending.
+
+### 2026-12-14 - Add The Name They Marched Under
+
+- Agent: ChatGPT. Added the dated case and cover, plus entries on Home and Artistic Research.
+- Files: case page, article body, cover, reading entries, route checks, and this worklog.
+- Checks: 351 focused tests passed. Chromium previews matched The Sign’s reading width from 320 to 1440px, with no horizontal overflow. Both entry links and all six source links worked. Full Site CI pending; shared styles unchanged.
