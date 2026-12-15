@@ -621,3 +621,8 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Added the dated case and cover, plus entries on Home and Artistic Research.
 - Files: case page, article body, cover, reading entries, route checks, and this worklog.
 - Checks: 351 focused tests passed. Chromium previews matched The Sign’s reading width from 320 to 1440px, with no horizontal overflow. Both entry links and all six source links worked. Full Site CI pending; shared styles unchanged.
+
+### 2026-12-15 - Add the Geneva follow-up
+
+- Agent: ChatGPT. Added a dated Geneva note and two citations to the revisited page; restored a Home feature linking to the follow-up. The original October page and earlier update layers remain unchanged.
+- Checks: confirmed the insert point, citation targets, and preserved source markup. Site CI and review pending.

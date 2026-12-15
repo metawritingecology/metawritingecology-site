@@ -11,6 +11,7 @@ import "../../../styles/public-surface-case-2026-11-21-additions.css";
 import "../../../styles/public-surface-case-2010-historical-reference.css";
 import SchemaJsonLd from "../../../components/SchemaJsonLd.astro";
 import { resolvePublicMetadata, buildJsonLd, APPROVED_PRODUCTION_ORIGIN } from "../../../lib/publicMetadata";
+import decemberHTML from "../../../data/public-surface-case/2026-10-04-revisited/december-geneva.en.html?raw";
 import bodyHTML from "../../../data/public-surface-case/2026-10-04-revisited/rendered-body.en.html?raw";
 import reviewMetadata from "../../../data/public-surface-case/2026-10-04-revisited/metadata.en.json";
 import review from "../../../data/public-surface-case/2026-10-04-revisited/annotations.en.json";
@@ -32,6 +33,15 @@ const dataJSON = JSON.stringify(data)
   .replace(/\u2028/g, "\\u2028")
   .replace(/\u2029/g, "\\u2029");
 const { ui } = data;
+const [decemberReading, decemberSources] = decemberHTML.trim().split("<!-- december-source-items -->");
+const sourcesHeading = '<h2 id="sources">';
+const sourceTail = /(<li id="source-40"[^>]*>[\s\S]*?<\/li>)(<\/ol>)/;
+if (!decemberReading || !decemberSources || bodyHTML.split(sourcesHeading).length !== 2 || !sourceTail.test(bodyHTML)) {
+  throw new Error("December follow-up requires the original sources heading and source 40.");
+}
+const articleHTML = bodyHTML
+  .replace(sourcesHeading, () => decemberReading.trim() + "\n" + sourcesHeading)
+  .replace(sourceTail, (_match, lastSource, endList) => lastSource + decemberSources.trim() + endList);
 ---
 
 <!doctype html>
@@ -65,6 +75,7 @@ const { ui } = data;
         <a href="#sources">Original sources</a>
         <a class="latest-nav" href={"#"+latest.blocks[0].id}>5 October additions</a>
         <a class="november-nav" href="#november-harm-reduction">21 November follow-up</a>
+        <a class="geneva-nav" href="#geneva-followup">15 December follow-up</a>
       </nav>
       <div class="review-framing">
         <p>The original essay is preserved. Later readings appear next to the passages they revisit, with their own sources and dates. All dates and times use Taiwan time (UTC+8).</p>
@@ -81,7 +92,7 @@ const { ui } = data;
       </header>
       <p class="reading-intro">{ui.readingIntro}</p>
       <div class="read-layout">
-        <article class="article" id="article" aria-label="Preserved essay with visible later additions" set:html={bodyHTML} />
+        <article class="article" id="article" aria-label="Preserved essay with visible later additions" set:html={articleHTML} />
       </div>
       <div id="event-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     </main>
