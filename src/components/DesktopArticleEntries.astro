@@ -232,7 +232,8 @@ import ShortFictionEntries from "./ShortFictionEntries.astro";
 .scene-entry>.homecoming-plate img{aspect-ratio:3/2;object-fit:contain;align-self:center}
 .scene-entry>[aria-labelledby="who-stays-title"] .guandu-image{transform:scaleX(-1)}
 .guandu-plate .rent-cover-link{order:2;display:block;min-width:0;align-self:center}
-.guandu-plate .rent-cover-link img{display:block;width:100%;height:auto;min-height:0}
+.guandu-plate .rent-cover-link img,.guandu-plate .rent-cover-link>svg{display:block;width:100%;height:auto;min-height:0}
+.guandu-plate .rent-cover-link:has(>svg){width:100%}
 .scene-entry article .rent-title-link{color:inherit;font:inherit;text-underline-offset:.15em}
 .guandu-plate .rent-cover-link:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
 .nc-card .mwe-event-update{display:inline-block;margin:0 0 1rem;padding:.22rem .55rem;border:1px solid #e4b564;color:#f3d8a8;background:#10252c;font:650 .76rem/1.4 ui-monospace,monospace;letter-spacing:.055em;text-decoration:none;text-transform:uppercase}
