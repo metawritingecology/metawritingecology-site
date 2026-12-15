@@ -640,3 +640,8 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Replaced the extra Geneva card with one text link above the cards. The original archive links and artwork remain unchanged.
 - Files: Home entry component, homepage link test, and worklog.
 - Checks: verified the existing Home markup is unchanged apart from the new link and its styles. Site CI and review pending.
+
+### 2026-12-16 - Preserve the revisited page navigation
+
+- Agent: ChatGPT. Removed the redundant in-page December shortcut; Home still links directly to the Geneva note.
+- Files: revisited page template and worklog. Verified byte-for-byte equality between the template and main. Site CI and review pending.
