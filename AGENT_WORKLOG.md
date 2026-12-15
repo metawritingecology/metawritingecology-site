@@ -634,3 +634,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Moved the December note and sources into the revisited reading’s existing dated-insertion format. The homepage, wording, and colors are unchanged.
 - Files: revisited page and composed text, composition test, and worklog; removed the separate fragment.
 - Checks: removing the two December insertions recovers the earlier composition byte-for-byte. Extended the original preservation test to cover the new anchors and citations; Site CI and review pending.
+
+### 2026-12-15 - Keep the Geneva entry compact on Home
+
+- Agent: ChatGPT. Replaced the extra Geneva card with one text link above the cards. The original archive links and artwork remain unchanged.
+- Files: Home entry component, homepage link test, and worklog.
+- Checks: verified the existing Home markup is unchanged apart from the new link and its styles. Site CI and review pending.

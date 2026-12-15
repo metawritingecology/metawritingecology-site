@@ -59,6 +59,7 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-10-04/',
     '/artistic-research/public-surface-case/2026-10-04-revisited/#latest-disciplinary-levels',
     '/artistic-research/public-surface-case/2026-10-04-revisited/#november-harm-reduction',
+    '/artistic-research/public-surface-case/2026-10-04-revisited/#geneva-followup',
     '/artistic-research/public-surface-case/2026-10-04-revisited/',
     '/artistic-research/public-surface-case/2026-10-18/',
     '/artistic-research/public-surface-case/2026-11-15/',
@@ -94,6 +95,9 @@ test('the poster and five full-width latest slices precede twenty unique archive
   assert.equal(new Set(archiveLinks.map(([, href]) => href)).size, 20);
   assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 20);
   assertReadingLinks(source);
+  const geneva = source.indexOf('class="geneva-home-note"');
+  assert.ok(geneva > 0 && geneva < start, 'the follow-up is visible above the current cards');
+  assert.match(source.slice(geneva, start), /Geneva follow-up<\/a>/);
   const first = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/)![0];
   assert.throws(() => assertReadingLinks(source + first));
   assert.match(source, /\.mwe-rail \.mwe-card\{flex:0 0 calc\(\(100% - \.55rem\)\/2\)/);
