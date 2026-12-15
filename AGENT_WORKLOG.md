@@ -621,3 +621,27 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Added the dated case and cover, plus entries on Home and Artistic Research.
 - Files: case page, article body, cover, reading entries, route checks, and this worklog.
 - Checks: 351 focused tests passed. Chromium previews matched The Sign’s reading width from 320 to 1440px, with no horizontal overflow. Both entry links and all six source links worked. Full Site CI pending; shared styles unchanged.
+
+### 2026-12-15 - Add the Geneva follow-up
+
+- Agent: ChatGPT. Added a dated Geneva note and two citations to the revisited page; restored a Home feature linking to the follow-up. The original October page and earlier update layers remain unchanged.
+- Files: revisited page, December reading fragment, scoped styles, Home entry component, and worklog.
+- Checks: confirmed the insert point, citation targets, and exact preservation of the earlier reading after removing the insertions.
+- Open: rendered preview, Site CI, and review pending. No route or shared-style changes.
+
+### 2026-12-15 - Restore the revisited page’s static composition
+
+- Agent: ChatGPT. Moved the December note and sources into the revisited reading’s existing dated-insertion format. The homepage, wording, and colors are unchanged.
+- Files: revisited page and composed text, composition test, and worklog; removed the separate fragment.
+- Checks: removing the two December insertions recovers the earlier composition byte-for-byte. Extended the original preservation test to cover the new anchors and citations; Site CI and review pending.
+
+### 2026-12-15 - Keep the Geneva entry compact on Home
+
+- Agent: ChatGPT. Replaced the extra Geneva card with one text link above the cards. The original archive links and artwork remain unchanged.
+- Files: Home entry component, homepage link test, and worklog.
+- Checks: verified the existing Home markup is unchanged apart from the new link and its styles. Site CI and review pending.
+
+### 2026-12-16 - Preserve the revisited page navigation
+
+- Agent: ChatGPT. Removed the redundant in-page December shortcut; Home still links directly to the Geneva note.
+- Files: revisited page template and worklog. Verified byte-for-byte equality between the template and main. Site CI and review pending.

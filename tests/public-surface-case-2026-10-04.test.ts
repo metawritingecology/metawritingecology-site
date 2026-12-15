@@ -199,13 +199,20 @@ test('revisited composition preserves the original, fourteen additions and a his
  const latest=JSON.parse(read(dir+'latest-updates.en.json')).blocks;
  const decode=s=>s.replace(/<[^>]+>/g,'').replace(/&#(?:39|x27);/g,"'").replace(/&quot;/g,'"').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
  const verify=body=>{
-  const blocks=[...body.matchAll(/\n<!-- BEGIN (REVIEW|LATEST|HISTORICAL|FILM|NOVEMBER) INSERTION ([a-z0-9-]+) -->\n([\s\S]*?)\n<!-- END \1 INSERTION \2 -->/g)];
+  const blocks=[...body.matchAll(/\n<!-- BEGIN (REVIEW|LATEST|HISTORICAL|FILM|NOVEMBER|DECEMBER) INSERTION ([a-z0-9-]+) -->\n([\s\S]*?)\n<!-- END \1 INSERTION \2 -->/g)];
   assert.equal(blocks.filter(m=>m[1]==='REVIEW').length,7);
   assert.equal(blocks.filter(m=>m[1]==='LATEST').length,3);
   assert.equal(blocks.filter(m=>m[1]==='HISTORICAL').length,1);
   assert.equal(blocks.filter(m=>m[1]==='FILM').length,1);
   assert.equal(blocks.filter(m=>m[1]==='NOVEMBER').length,4);
-  assert.equal(new Set(blocks.map(m=>m[2])).size,16);
+  assert.deepEqual(blocks.filter(m=>m[1]==='DECEMBER').map(m=>m[2]), ['geneva-followup', 'geneva-sources']);
+  assert.equal(new Set(blocks.map(m=>m[2])).size,18);
+  const geneva = blocks.find(m=>m[2]==='geneva-followup')!;
+  const genevaSources = blocks.find(m=>m[2]==='geneva-sources')!;
+  assert(body.indexOf(geneva[0]) < body.indexOf('<h2 id="sources">'));
+  assert(body.indexOf(genevaSources[0]) > body.indexOf('id="source-40"'));
+  assert.deepEqual([...geneva[3].matchAll(/<sup><a[^>]+href="#source-(\d+)"/g)].map(m=>m[1]), ['41', '42', '42']);
+  assert.deepEqual([...genevaSources[3].matchAll(/<li id="source-(\d+)"/g)].map(m=>m[1]), ['41', '42']);
   let stripped=body; for(const m of blocks) stripped=stripped.replace(m[0],'');
   assert.equal(stripped,html,'removing all dated insertions recovers the original bytes');
   const ids=[...body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

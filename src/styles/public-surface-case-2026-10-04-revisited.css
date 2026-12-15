@@ -19,3 +19,32 @@
 @media(max-width:760px){.review-2026-10-04 .review-insertion{margin:24px 0;padding:16px 14px}.review-2026-10-04 .original-head{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){html.review-2026-10-04{scroll-behavior:auto}}
 @media print{.review-2026-10-04 .review-insertion{background:#f0f5f5;color:#122d30;border-left-color:#52777b;break-inside:auto}.review-2026-10-04 .review-insertion p,.review-2026-10-04 .review-insertion a,.review-2026-10-04 .review-insertion a:hover,.review-2026-10-04 .review-insertion summary,.review-2026-10-04 .review-insertion .review-label{color:#122d30}.review-2026-10-04 .review-insertion details > :not(summary){display:block!important}.review-2026-10-04 .review-insertion details::details-content{content-visibility:visible!important;display:block!important}}
+
+/* Mark the December addition without changing the earlier reading layers. */
+@media screen {
+  .review-2026-10-04 .geneva-nav { color: #b6d6a7; }
+  .review-2026-10-04 .geneva-followup {
+    margin-block: 3rem;
+    padding: 1.4rem clamp(1rem, 3vw, 2rem);
+    border: 1px solid #425342;
+    border-inline-start: 3px solid #8da87c;
+    background: #1c261c;
+    color: #e3eadf;
+    scroll-margin-top: 85px;
+  }
+  .review-2026-10-04 .geneva-followup .followup-date {
+    margin: 0 0 .6rem;
+    color: #b6d6a7;
+    font: 650 .73rem/1.5 system-ui, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .review-2026-10-04 .geneva-followup h2 {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    color: #cfe3c4;
+  }
+  .review-2026-10-04 .geneva-followup a { color: #b6d6a7; }
+  .review-2026-10-04 .geneva-followup p:last-child { margin-bottom: .25rem; }
+}
