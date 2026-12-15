@@ -628,3 +628,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Files: revisited page, December reading fragment, scoped styles, Home entry component, and worklog.
 - Checks: confirmed the insert point, citation targets, and exact preservation of the earlier reading after removing the insertions.
 - Open: rendered preview, Site CI, and review pending. No route or shared-style changes.
+
+### 2026-12-15 - Restore the revisited page’s static composition
+
+- Agent: ChatGPT. Moved the December note and sources into the revisited reading’s existing dated-insertion format. The homepage, wording, and colors are unchanged.
+- Files: revisited page and composed text, composition test, and worklog; removed the separate fragment.
+- Checks: removing the two December insertions recovers the earlier composition byte-for-byte. Extended the original preservation test to cover the new anchors and citations; Site CI and review pending.
