@@ -625,4 +625,6 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 ### 2026-12-15 - Add the Geneva follow-up
 
 - Agent: ChatGPT. Added a dated Geneva note and two citations to the revisited page; restored a Home feature linking to the follow-up. The original October page and earlier update layers remain unchanged.
-- Checks: confirmed the insert point, citation targets, and preserved source markup. Site CI and review pending.
+- Files: revisited page, December reading fragment, scoped styles, Home entry component, and worklog.
+- Checks: confirmed the insert point, citation targets, and exact preservation of the earlier reading after removing the insertions.
+- Open: rendered preview, Site CI, and review pending. No route or shared-style changes.
