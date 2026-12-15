@@ -239,7 +239,7 @@ test('After the Count has one homepage cover, a text-only research entry, and a 
   assert.ok(tile);
   assert.ok(tile.includes('<time class="mwe-date" datetime="2026-12-12">12 December 2026</time>'));
   assert.ok(tile.includes('<span class="mwe-date">Recount update</span>'));
-  assert.ok(tile.includes(`href="${route}">Original article</a>`));
+  assert.ok(tile.includes(`href="${route}" aria-label="Original article: After the Count">Original article</a>`));
   assert.equal(tile.split(`href="${route}#recount-followup-heading"`).length - 1, 1);
   assert.ok(art.includes(route) && !art.includes(asset));
   assert.ok(!article.includes('<img') && !article.includes('<svg'));
