@@ -241,6 +241,7 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/": casePage(),
   "/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/": casePage(),
   "/artistic-research/public-surface-case/2026-12-14-the-sign/": casePage(),
+  "/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/": casePage(),
   "/artistic-research/public-surface-case/the-first-northern-championships/": casePage(),
   "/northern-championships-registration/": casePage(),
   "/atlas/": en(),

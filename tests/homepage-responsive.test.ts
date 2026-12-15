@@ -51,6 +51,8 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
     '/artistic-research/public-surface-case/2026-12-14-the-sign/',
     '/artistic-research/public-surface-case/2026-12-14-the-sign/',
+    '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
+    '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
     '/artistic-research/public-surface-case/2026-12-04/',
     '/artistic-research/public-surface-case/2026-08-18/',
     '/artistic-research/public-surface-case/2026-09-19/',
@@ -76,14 +78,15 @@ function assertReadingLinks(markup: string) {
   ].sort());
 }
 
-test('the poster and four full-width latest slices precede twenty unique archive tiles', () => {
+test('the poster and five full-width latest slices precede twenty unique archive tiles', () => {
   const start = source.indexOf('<article class="nc-card"');
-  const newest = source.indexOf('aria-labelledby="the-sign-title"');
+  const newest = source.indexOf('aria-labelledby="the-name-they-marched-under-title"');
+  const sameDay = source.indexOf('aria-labelledby="the-sign-title"');
   const prior = source.indexOf('aria-labelledby="the-age-of-those-who-speak-title"');
   const latest = source.indexOf('aria-labelledby="after-the-count-title"');
   const preceding = source.indexOf('aria-labelledby="purpose-of-payment-title"');
   const archive = source.indexOf('<ul id="mwe-archive"');
-  assert.ok(start > 0 && start < newest && newest < prior && prior < latest && latest < preceding && preceding < archive);
+  assert.ok(start > 0 && start < newest && newest < sameDay && sameDay < prior && prior < latest && latest < preceding && preceding < archive);
   const archiveMarkup = source.slice(archive, source.indexOf('</ul>', archive));
   assert.match(archiveMarkup, /^<ul[^>]+>\s*<li class="mwe-card"><a class="mwe-card-link" href="\/artistic-research\/public-surface-case\/2026-12-10-where-to-look\//);
   assert.doesNotMatch(archiveMarkup, /public-surface-case\/(?:2026-11-28|2026-12-12-purpose-of-payment)\//);
@@ -112,7 +115,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
+  const dates = ['2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-10-04', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -122,6 +125,7 @@ test('dated readings share the homepage date convention and remain in order', ()
   const pages = [
     ...['2026-07-25', '2026-07-31', '2026-08-07'].map(d => [d, `pages/artistic-research/public-slice/${d}.astro`]),
     ...['2026-08-18', '2026-08-22', '2026-09-19', '2026-10-04', '2026-10-04-revisited'].map(d => [d.slice(0, 10), `pages/artistic-research/public-surface-case/${d}.astro`]),
+    ['2026-12-14', 'data/public-surface-case/the-name-they-marched-under/rendered-body.en.html'],
     ['2026-12-14', 'data/public-surface-case/the-sign/rendered-body.en.html'],
     ['2026-12-13', 'data/public-surface-case/the-age-of-those-who-speak/rendered-body.en.html'],
     ['2026-12-12', 'data/public-surface-case/purpose-of-payment/rendered-body.en.html'],
@@ -569,7 +573,7 @@ test('Public Surface Case citations use unbracketed superscript labels and valid
  const counts: [string, number][] = [
   ['2026-11-15', 9], ['2026-11-18', 18], ['2026-11-21', 23], ['2026-11-22', 17],
   ['2026-11-23', 9], ['2026-11-26', 14], ['after-the-count', 9], ['between-two-pairs-of-hands', 8],
-  ['the-sign', 8], ['the-age-of-those-who-speak', 10], ['purpose-of-payment', 4], ['where-to-look', 4],
+  ['the-name-they-marched-under', 6], ['the-sign', 8], ['the-age-of-those-who-speak', 10], ['purpose-of-payment', 4], ['where-to-look', 4],
   ['makes-no-difference-to-me', 8], ['how-taiwan-is-seen', 5], ['2026-10-18', 36], ['2026-08-18', 1], ['2026-09-19', 5],
  ];
  for (const [name,count] of counts) {
@@ -600,4 +604,18 @@ test('The Sign has two entry points, the existing article width and a Taipei sou
  assert.ok(!art.includes(asset) && !body.includes(asset));
  assert.match(body, /<time datetime="2026-12-14T04:30:00\+08:00">14 December 2026, 04:30 \(Taiwan time\)<\/time>/);
  assert.ok(body.indexOf('There’s already a slogan.') < body.indexOf('<h2 id="sources">Sources</h2>'));
+});
+
+test('The Name They Marched Under uses the shared reading width, dated cutoff, and two entry points', () => {
+ const route = '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/';
+ const asset = '/assets/public-surface-case/the-name-they-marched-under/cover.webp';
+ const art = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+ const page = readFileSync(new URL('../src/pages' + route.replace(/\/$/, '.astro'), import.meta.url), 'utf8');
+ const body = readFileSync(new URL('../src/data/public-surface-case/the-name-they-marched-under/rendered-body.en.html', import.meta.url), 'utf8');
+ assert.ok(page.includes('public-surface-case-2026-11-26.css'));
+ assert.ok(art.includes('[Enter Public Surface Case — The Name They Marched Under](' + route + ')'));
+ assert.equal(source.split(asset).length - 1, 1);
+ assert.ok(!art.includes(asset) && !body.includes(asset));
+ assert.match(body, /<time datetime="2026-12-14T15:30:00\+08:00">14 December 2026, 15:30 \(Taiwan time\)<\/time>/);
+ assert.ok(body.indexOf('Chiang Kai-shek wouldn’t have approved.') < body.indexOf('<h2 id="sources">Sources</h2>'));
 });
