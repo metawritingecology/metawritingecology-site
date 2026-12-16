@@ -48,9 +48,8 @@ const WORKERS = "https://mwe-site.workers.dev";
 const INTERACTIVE = "/public-surface-map/interactive/";
 const EXPANDED = "/public-surface-map/expanded/";
 
-// The two noindex interactive previews. Every other registered route is one of
-// the 78 indexable routes.
-const NOINDEX_PREVIEWS = [INTERACTIVE, EXPANDED];
+const FIELD_OF_READINGS = "/artistic-research/a-field-of-readings/";
+const NOINDEX_PREVIEWS = [INTERACTIVE, EXPANDED, FIELD_OF_READINGS];
 // An explicit technical metadata scope; no genre is inferred for these pages.
 const CASE_ROUTES = [
   "/artistic-research/public-slice/2026-11-28/",
@@ -106,7 +105,7 @@ test("approved production origin equals Package C PRODUCTION_ORIGIN", () => {
 
 // --- 1 / 3: registration count and cardinality -----------------------------
 
-test("registry has exactly 78 indexable routes and 2 interactive noindex routes", () => {
+test("registry has exactly 78 indexable routes and 3 interactive noindex routes", () => {
   assert.equal(indexableRegistered.length, 78);
   for (const route of NOINDEX_PREVIEWS) {
     const policy = getRoutePolicy(route);
@@ -118,8 +117,7 @@ test("registry has exactly 78 indexable routes and 2 interactive noindex routes"
     assert.equal(policy.structuredData.type, "WebPage", route);
     assert.equal(policy.language, "en", route);
   }
-  // total registered = 80
-  assert.equal(registeredRoutes.length, 80);
+  assert.equal(registeredRoutes.length, 81);
   // Each noindex preview is registered exactly once.
   for (const route of NOINDEX_PREVIEWS) {
     assert.equal(registeredRoutes.filter((r) => r === route).length, 1, route);
@@ -145,7 +143,7 @@ test("registry indexable routes exactly equal Package C's independent expected s
   const expectedSorted = [...expected].sort();
   const registeredSorted = [...indexableRegistered].sort();
   assert.deepEqual(registeredSorted, expectedSorted);
-  // Neither noindex preview is in the indexable oracle.
+  // No noindex preview is in the indexable oracle.
   for (const route of NOINDEX_PREVIEWS) {
     assert.ok(!expected.has(route), route);
   }
@@ -558,7 +556,7 @@ test("robots values derive only from the typed indexing policy", () => {
   assert.equal(robotsFromIndexing({ kind: "indexable" }), undefined);
   assert.equal(robotsFromIndexing({ kind: "noindex", follow: true }), "noindex, follow");
   assert.equal(robotsFromIndexing({ kind: "noindex", follow: false }), "noindex, nofollow");
-  // Indexable registered routes emit no robots; both noindex previews emit
+  // Indexable registered routes emit no robots; the noindex previews emit
   // exactly "noindex, nofollow".
   for (const route of indexableRegistered) {
     const resolved = resolvePublicMetadata(input(route));

@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/a-field-of-readings.css";
+---
+
+<BaseLayout
+  title="A Field of Readings | Artistic Research"
+  description="An interactive study of how station readings appear as a field."
+  robots="noindex, nofollow"
+  mainClass="field-main"
+>
+<p class="research-link"><a href="/artistic-research/#other-work">← Artistic Research</a></p>
+<div class="field-page">
+<header class="field-hero"><p class="eyebrow">FIELD STUDY · 2025</p><h1>A Field of Readings</h1><p class="intro">A year of station observations, shown through PM<sub>2.5</sub>.</p></header>
+<div class="toolbar"><div class="date-controls">
+<button id="prev" aria-label="Previous day" type="button">‹</button><label class="sr" for="date">Observation date</label>
+<input id="date" type="date" min="2025-01-01" max="2025-12-31" value="2025-01-01">
+<button id="next" aria-label="Next day" type="button">›</button>
+<button id="play" type="button" aria-pressed="false">Play</button>
+</div><div class="view-controls" aria-label="Map controls">
+<button id="view" type="button" aria-pressed="true">2.5D</button>
+<label class="tilt-control" for="tilt">Tilt <input id="tilt" type="range" min="0" max="55" value="42" aria-valuetext="42 degrees"><output id="tilt-value" for="tilt">42°</output></label>
+<button id="cloud-toggle" type="button" aria-pressed="true">4 km field</button>
+<button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="reset-map" type="button">Reset view</button>
+</div></div>
+<div class="layout">
+ <section class="map-panel" aria-label="Kaohsiung air monitoring map">
+  <svg id="map" tabindex="0" viewBox="0 0 850 650" role="group" aria-label="Interactive PM₂.₅ station map. Scroll to zoom and drag to move.">
+   <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#352941" stroke-width=".6"/></pattern><clipPath id="frame"><rect x="0" y="0" width="850" height="650"/></clipPath></defs>
+   <rect width="850" height="650" fill="#1a1424"/><rect width="850" height="650" fill="url(#grid)" opacity=".38"/>
+   <g id="map-world" clip-path="url(#frame)"><g id="camera"><g id="base"></g><g id="clouds" aria-hidden="true"></g><g id="pins"></g></g></g>
+   <g class="map-caption" aria-hidden="true"><text x="25" y="37">PM₂.₅ / DAILY MEAN</text><text x="25" y="56">STATION OBSERVATIONS · 2025</text></g>
+  </svg>
+  <div class="legend"><span>PM<sub>2.5</sub> · daily mean (µg/m³)</span><div><span class="ramp"></span><span class="scale"><span>0</span><span>15</span><span>30</span><span>45</span><span>62</span></span></div><span class="empty-key"><i></i>No value</span></div><p class="map-help">Scroll or pinch to zoom · drag to move. The 4 km field is illustrative, not a dispersion model.</p>
+ </section>
+ <section class="detail" aria-labelledby="station-name">
+  <p class="eyebrow">SELECTED STATION</p><h2 id="station-name">Zuoying</h2>
+  <p id="measure" class="measure" aria-live="polite">Loading</p><p class="meta" id="coverage"></p>
+  <label for="stations">Station</label><select id="stations"></select>
+  <h3>Daily means across 2025</h3><svg id="chart" viewBox="0 0 340 172" role="img" aria-label="Daily PM₂.₅ means for the selected station"></svg>
+  <p class="meta" id="annual"></p>
+ </section>
+</div>
+<label for="timeline" class="timeline-caption"><span>Jan</span><span>Browse 2025</span><span>Dec</span></label>
+<input id="timeline" type="range" min="0" max="364" value="0" aria-label="Day of 2025">
+<p id="status" role="status"></p>
+<details class="method"><summary>Data and method</summary>
+<p>This preview uses PM<sub>2.5</sub> as an example of how point observations can be shown on a city map. The source is the Taiwan Ministry of Environment’s 2025 hourly archive for 11 stations in urban Kaohsiung and its outskirts. The map is cropped to 5 km beyond the outermost stations in each cardinal direction, showing the portions of Kaohsiung districts within those bounds. A daily mean is shown only when at least 18 hourly readings are valid. Invalid flags and blanks are excluded; missing days are not filled. The 18-hour threshold is a display rule here, not a regulatory test.</p>
+<p><strong>Why 4 km?</strong> The earlier visualisation chose a fixed 4 km radius around each station, taking the upper end of the U.S. EPA’s 0.5–4 km neighbourhood-scale dimensions as a design reference. Those dimensions are not a prescribed radius. On this map, each station’s dots share the colour of its measured daily mean; only dot size and density taper outward. Overlaps show both readings without mixing them. There is no wind-driven dispersion, spatial interpolation, or estimate of concentrations between stations. The 2.5D lift is a visual device, not a measured altitude.</p>
+<p>Sources: <a href="https://airtw.moenv.gov.tw/CHT/Query/His_Data.aspx">Taiwan Ministry of Environment, historical observations</a>; <a href="https://data.moenv.gov.tw/dataset/detail/AQX_P_07">station metadata</a>; <a href="https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol6/pdf/CFR-2025-title40-vol6-part58-appD.pdf">U.S. EPA network design criteria</a>. Map: Taiwan National Land Surveying and Mapping Center district boundaries and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.</p></details>
+<section class="preview-end" aria-labelledby="end-title">
+  <div class="preview-ghost" aria-hidden="true">
+    <p class="eyebrow">OTHER WAYS TO READ THE FIELD</p>
+    <div class="ghost-row"><span>Observation window</span><i></i><i></i></div>
+    <div class="ghost-row"><span>Measurement layer</span><i></i><i></i></div>
+    <div class="ghost-row"><span>Station comparison</span><i></i><i></i></div>
+  </div>
+  <div class="preview-end-copy"><h2 id="end-title">End of preview</h2><p>This preview isolates one pollutant and one year from a broader environmental observatory.</p></div>
+</section>
+
+<p class="reuse"><strong>Reuse:</strong> This page follows Meta-Writing Ecology’s <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0 license</a>, except where otherwise noted. Please credit Meta-Writing Ecology, link to the license, and indicate any changes. Third-party material remains subject to its own terms.</p></div>
+  <script is:inline defer src="/assets/a-field-of-readings/app.js"></script>
+</BaseLayout>

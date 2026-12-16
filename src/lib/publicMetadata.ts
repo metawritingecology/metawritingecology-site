@@ -285,8 +285,14 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/zh/": zh(),
   "/zh/boundary/": zh(),
 
-  // --- 2 interactive noindex previews (self-canonical, JSON-LD enabled) -----
+  // --- Interactive noindex previews (self-canonical, JSON-LD enabled) -----
   "/public-surface-map/interactive/": {
+    language: "en",
+    canonical: { kind: "self" },
+    indexing: { kind: "noindex", follow: false },
+    structuredData: { enabled: true, type: "WebPage", genre: DEFAULT_GENRE }
+  },
+  "/artistic-research/a-field-of-readings/": {
     language: "en",
     canonical: { kind: "self" },
     indexing: { kind: "noindex", follow: false },

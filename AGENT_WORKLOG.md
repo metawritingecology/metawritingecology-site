@@ -645,3 +645,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. Removed the redundant in-page December shortcut; Home still links directly to the Geneva note.
 - Files: revisited page template and worklog. Verified byte-for-byte equality between the template and main. Site CI and review pending.
+
+### 2026-12-16 - Add A Field of Readings
+
+- Agent: ChatGPT. Added the air-quality preview and its Artistic Research → Other Work entry. Home is unchanged. The page is excluded from indexing and sitemaps.
+- Files: preview route, scoped styles, public-data assets, Artistic Research entry, indexing rules and tests, and this worklog.
+- Checks: 299 focused tests passed. The payload contains public 2025 daily PM₂.₅ means and valid-hour counts for 11 stations plus cropped basemap geometry. No hourly measurements or project records are included. Local compilation reached Cloudflare prerendering but was blocked by environment permissions; full Site CI and independent PR review pending (reviewer, lineage, mode, reviewed commit and evidence not yet available).

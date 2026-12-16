@@ -392,3 +392,5 @@ It should present a controlled public surface through which the system's behavio
 ## Other Work
 
 [A Missing Angle](/artistic-research/a-missing-angle/)
+
+[A Field of Readings](/artistic-research/a-field-of-readings/)

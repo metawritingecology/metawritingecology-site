@@ -1956,6 +1956,7 @@ test("buildExpectedRouteSet: real repo yields 78 routes, includes /about/, exclu
   assert.ok(expected.has("/about/"));
   assert.ok(expected.has("/fiction/in-transit/"));
   assert.ok(expected.has("/artistic-research/a-missing-angle/"));
+  assert.ok(!expected.has("/artistic-research/a-field-of-readings/"));
   assert.ok(expected.has("/fiction/one-address-four-doors/"));
   assert.ok(expected.has("/fiction/a-correction/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/"));
@@ -3438,4 +3439,43 @@ test("GitHub syntax: only the exact pinned original website manuscript is admitt
     original + "?raw=1", original + "#L1", original + "/",
     "https://github.com/metawritingecology/metawritingecology-site"
   ]) assert.equal(isValidGithubSourceUrl(invalid), false, invalid);
+});
+
+test("A Field of Readings ships only the bounded public measurements and basemap", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const assets = join(root, "public/assets/a-field-of-readings");
+  assert.deepEqual(readdirSync(assets).sort(), ["app.js", "basemap.json", "pm25.json"]);
+  const air = JSON.parse(readFileSync(join(assets, "pm25.json"), "utf8"));
+  assert.deepEqual(Object.keys(air).sort(), ["days", "stations"]);
+  assert.deepEqual(air.days, Array.from({ length: 365 }, (_, i) =>
+    new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10)));
+  assert.deepEqual(air.stations.map(s => s.id), ["48", "49", "50", "51", "52", "53", "54", "56", "57", "58", "71"]);
+  const basemap = JSON.parse(readFileSync(join(assets, "basemap.json"), "utf8"));
+  assert.deepEqual(Object.keys(basemap).sort(), ["bounds", "districts", "roads", "water"]);
+  assert.equal(basemap.districts.length, 25);
+  const [west, south, east, north] = basemap.bounds;
+  const inFrame = ([lon, lat]) => lon >= west && lon <= east && lat >= south && lat <= north;
+  for (const station of air.stations) {
+    assert.deepEqual(Object.keys(station).sort(), ["coords", "daily", "hours", "id", "name"]);
+    assert.ok(inFrame(station.coords));
+    assert.equal(station.daily.length, 365);
+    assert.equal(station.hours.length, 365);
+    station.hours.forEach((h, i) => {
+      assert.ok(Number.isInteger(h) && h >= 0 && h <= 24);
+      assert.ok(h >= 18
+        ? Number.isFinite(station.daily[i]) && station.daily[i] >= 0
+        : station.daily[i] === null);
+    });
+  }
+  for (const path of [...basemap.districts.flatMap(([, rings]) => rings), ...basemap.roads, ...basemap.water]) {
+    assert.ok(path.every(inFrame));
+  }
+  const route = "/artistic-research/a-field-of-readings/";
+  const landing = readFileSync(join(root, "src/pages/artistic-research.md"), "utf8");
+  assert.ok(landing.split("## Other Work")[1]?.includes("[A Field of Readings](" + route + ")"));
+  const page = readFileSync(join(root, "src/pages/artistic-research/a-field-of-readings.astro"), "utf8");
+  assert.ok(page.includes('rel="license"'));
+  assert.match(page, /robots="noindex, nofollow"/);
+  assert.doesNotMatch(page, /chatgpt\.site|<iframe|localhost|127\.0\.0\.1/);
+  assert.ok(!isSitemapEligible(route));
 });
