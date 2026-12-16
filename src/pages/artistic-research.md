@@ -394,3 +394,5 @@ It should present a controlled public surface through which the system's behavio
 [A Missing Angle](/artistic-research/a-missing-angle/)
 
 [Soil & Groundwater Policy Atlas](/artistic-research/soil-groundwater-policy-atlas/)
+
+[A Field of Readings](/artistic-research/a-field-of-readings/)

@@ -298,6 +298,12 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
     indexing: { kind: "noindex", follow: false },
     structuredData: { enabled: true, type: "WebPage", genre: DEFAULT_GENRE }
   },
+  "/artistic-research/a-field-of-readings/": {
+    language: "en",
+    canonical: { kind: "self" },
+    indexing: { kind: "noindex", follow: false },
+    structuredData: { enabled: true, type: "WebPage", genre: DEFAULT_GENRE }
+  },
   "/public-surface-map/expanded/": {
     language: "en",
     canonical: { kind: "self" },

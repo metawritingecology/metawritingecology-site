@@ -664,3 +664,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Updated the atlas sunburst script so selecting a work type or example below the mobile viewport scrolls the page to it. The desktop list still scrolls within its own panel. Chart data and presentation copy are unchanged.
 - Checks: JavaScript syntax and eight focused scroll cases passed. Browser layout was not part of these checks; full Site CI pending.
 - Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/232#discussion_r4945916003), sequential review of `d8e2dc8022017b1bb47525ed16cf8009db4063a7`; model family not disclosed. The review identified the missing page scroll, not a data issue.
+
+### 2026-12-16 - Add A Field of Readings
+
+- Agent: ChatGPT. Added the air-quality preview and its Artistic Research → Other Work entry. Home is unchanged. The page is excluded from indexing and sitemaps.
+- Files: preview route, scoped styles, public-data assets, Artistic Research entry, indexing rules and tests, and this worklog.
+- Checks: 299 focused tests passed. The payload contains public 2025 daily PM₂.₅ means and valid-hour counts for 11 stations plus cropped basemap geometry. No hourly measurements or project records are included. Local compilation reached Cloudflare prerendering but was blocked by environment permissions; full Site CI and independent PR review pending (reviewer, lineage, mode, reviewed commit and evidence not yet available).

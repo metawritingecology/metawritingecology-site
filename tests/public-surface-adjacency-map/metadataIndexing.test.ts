@@ -145,12 +145,12 @@ test("the JSON endpoints are extension-bearing and never enter the sitemap", () 
   }
 });
 
-test("route counts were updated mechanically: 78 indexable, 3 noindex previews", () => {
+test("route counts were updated mechanically: 78 indexable, 4 noindex previews", () => {
   const routes = getRegisteredRoutes();
   const noindex = routes.filter((route) => getRoutePolicy(route).indexing.kind === "noindex");
-  assert.deepEqual(noindex.sort(), [EXPANDED_ROUTE, AUTHORITY_ROUTE, "/artistic-research/soil-groundwater-policy-atlas/"].sort());
+  assert.deepEqual(noindex.sort(), [EXPANDED_ROUTE, AUTHORITY_ROUTE, "/artistic-research/soil-groundwater-policy-atlas/", "/artistic-research/a-field-of-readings/"].sort());
   assert.equal(routes.length - noindex.length, 78);
-  assert.equal(routes.length, 81);
+  assert.equal(routes.length, 82);
   assert.equal(getRoutePolicy("/fiction/in-transit/").indexing.kind, "indexable");
   assert.equal(isSitemapEligible("/fiction/in-transit/"), true);
   assert.equal(getRoutePolicy("/fiction/one-address-four-doors/").indexing.kind, "indexable");
