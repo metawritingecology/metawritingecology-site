@@ -56,7 +56,8 @@ export const SITEMAP_EXCLUDED_PATHS = new Set([
   // noindex,nofollow bounded public surface case, second-order machine reading (not in feed)
   "/artistic-research/public-surface-case/2026-08-22/",
   // noindex,nofollow expanded adjacency view (self-canonical, not in feed)
-  "/public-surface-map/expanded/"
+  "/public-surface-map/expanded/",
+  "/artistic-research/soil-groundwater-policy-atlas/"
 ]);
 
 // Normalized path of the custom 404 / unmatched-route representation. Excluded

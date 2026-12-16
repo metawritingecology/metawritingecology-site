@@ -1956,6 +1956,7 @@ test("buildExpectedRouteSet: real repo yields 78 routes, includes /about/, exclu
   assert.ok(expected.has("/about/"));
   assert.ok(expected.has("/fiction/in-transit/"));
   assert.ok(expected.has("/artistic-research/a-missing-angle/"));
+  assert.ok(!expected.has("/artistic-research/soil-groundwater-policy-atlas/"));
   assert.ok(expected.has("/fiction/one-address-four-doors/"));
   assert.ok(expected.has("/fiction/a-correction/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/"));

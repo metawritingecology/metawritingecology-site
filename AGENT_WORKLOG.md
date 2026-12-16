@@ -645,3 +645,10 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. Removed the redundant in-page December shortcut; Home still links directly to the Geneva note.
 - Files: revisited page template and worklog. Verified byte-for-byte equality between the template and main. Site CI and review pending.
+
+### 2026-12-16 - Add the Soil & Groundwater Policy Atlas preview
+
+- Agent: ChatGPT. Added a title link under Artistic Research → Other Work and the preview page with its own chart assets and route metadata. Home and site-wide navigation are unchanged.
+- Boundary: The charts use illustrative data only. Project records, reported outcomes and source references are excluded. The preview is not included in the sitemap.
+- Checks: 287 metadata and indexing tests passed. The worklog append and preview asset scope were checked. Local compilation completed before an environment limitation stopped Cloudflare prerendering; full Site CI remains pending.
+- Review: A private review assessed placement and presentation of an earlier preview, not this pull-request revision.
