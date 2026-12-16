@@ -652,3 +652,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Boundary: The charts use illustrative data only. Project records, reported outcomes and source references are excluded. The preview is not included in the sitemap.
 - Checks: 287 metadata and indexing tests passed. The worklog append and preview asset scope were checked. Local compilation completed before an environment limitation stopped Cloudflare prerendering; full Site CI remains pending.
 - Review: A private review assessed placement and presentation of an earlier preview, not this pull-request revision.
+
+### 2026-12-16 - Keep mobile atlas selections visible
+
+- Agent: ChatGPT. Updated the atlas sunburst script so selecting a work type or example below the mobile viewport scrolls the page to it. The desktop list still scrolls within its own panel. Chart data and presentation copy are unchanged.
+- Checks: JavaScript syntax and eight focused scroll cases passed. Browser layout was not part of these checks; full Site CI pending.
+- Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/232#discussion_r4945916003), sequential review of `d8e2dc8022017b1bb47525ed16cf8009db4063a7`; model family not disclosed. The review identified the missing page scroll, not a data issue.

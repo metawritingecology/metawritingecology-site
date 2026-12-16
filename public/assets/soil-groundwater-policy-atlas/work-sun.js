@@ -83,11 +83,13 @@ function drawAnnualSun(panel,y,groups,chosen){
  function placeRow(node){
   if(!node?.isConnected)return;
   const box=scroller.getBoundingClientRect(),r=node.getBoundingClientRect();
+  // The responsive list is part of the page rather than an internal scroller.
+  if(window.getComputedStyle(scroller).overflowY==='visible'){
+   if(r.top<0||r.bottom>window.innerHeight)node.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+   return;
+  }
   if(scroller.scrollHeight>scroller.clientHeight){
    if(r.top<box.top||r.bottom>box.bottom-(node.matches('summary')?95:0))scroller.scrollTop+=r.top-box.top-(node.matches('summary')?0:Math.max(78,(box.height-r.height)*.42));
-  }else{
-   const h=dialog.getBoundingClientRect(),rr=node.closest('.work-row').getBoundingClientRect();
-   if(r.bottom>h.bottom-75||r.top<h.top+30)dialog.scrollTop+=Math.max(rr.top,r.top-110)-h.top-25;
   }
  }
  function sync(d,scroll=true){
@@ -137,7 +139,6 @@ function drawAnnualSun(panel,y,groups,chosen){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const workTitle=p=>p.label;
 const groupInk=g=>g.ink;
-const dialog={getBoundingClientRect:()=>({top:0,bottom:window.innerHeight}),get scrollTop(){return 0},set scrollTop(v){}};
 const names=[
  ['Rules and reporting','Rules','#b3c9b8','Reporting requirements and administrative procedures.'],
  ['Pollution prevention','Prevention','#57bea6','Prevention and early identification of potential pollution.'],
