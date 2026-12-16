@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/soil-groundwater-policy-atlas.css";
+---
+
+<BaseLayout
+  title="Soil &amp; Groundwater Policy Atlas | Artistic Research"
+  description="An illustrative preview of the completed Soil & Groundwater Policy Atlas."
+  robots="noindex, nofollow"
+  mainClass="soil-groundwater-atlas-main"
+>
+  <p class="atlas-research-link"><a href="/artistic-research/">← Artistic Research</a></p>
+<div id="atlas-frame"><div id="atlas-content" class="atlas-preview"><div class="atlas-section-bar"><nav class="wrap atlas-section-links" aria-label="Atlas sections"><a href="#overview">Overview</a><a href="#years">Timeline</a><a href="#work-by-year">Work by year</a><a href="#relationship-map">Relationship map</a></nav></div><section class="hero wrap" id="overview"><div class="intro"><p class="label">INDEPENDENT PROJECT</p><h1>Soil &amp; Groundwater<br><em>Policy Atlas</em></h1><p>A preview of the completed Soil &amp; Groundwater Policy Atlas. The interactive examples use illustrative data; the full archive is not included here.</p><a class="button" href="#years">Try the interactive preview</a></div><aside class="strata"><svg aria-hidden="true" viewBox="0 0 550 320" preserveAspectRatio="xMidYMid slice"><defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#adccc1" opacity=".21"></circle></pattern></defs><rect width="550" height="320" fill="url(#dots)"></rect><path d="M0 112Q140 16 300 120T570 85V320H0Z" fill="#24372f"></path><path d="M0 163Q142 63 299 168T570 123V320H0Z" fill="#2c4138"></path><path d="M0 217Q142 117 300 213T570 167V320H0Z" fill="#26424b"></path><path d="M0 263Q151 178 300 244T570 212V320H0Z" fill="#1e3038"></path><g fill="none" stroke="#aac1ae" opacity=".43"><path d="M0 112Q140 16 300 120T570 85"></path><path d="M0 163Q142 63 299 168T570 123"></path><path d="M0 217Q142 117 300 213T570 167"></path><path d="M0 263Q151 178 300 244T570 212"></path></g><path d="M140 48V141m94-64v101m126-69v117" stroke="#a4c5cb" stroke-dasharray="3 5" opacity=".54"></path></svg><div class="strata-caption">Investigation · Prevention · Remediation</div></aside></section>
+<section class="facts wrap" aria-label="Archive scope"><div><b>2001–2025</b><span>Years covered · ROC 90–114</span></div><div><b>Six themes</b><span>A view across changing classifications</span></div><div><b>From policy planning to follow-up</b></div></section><section id="years" class="wrap panel"><div class="heading"><div><p class="label">ANNUAL PROGRAMS · 2001–2025</p><h2>From early investigations to implementation</h2></div><p>Browse the archive five years at a time.</p></div>
+<div class="annual-panel flow-compact"><p class="label">ANNUAL TIMELINE</p><div class="flow-period-nav"><button id="prev-year" type="button" aria-label="Previous five years">‹</button><select id="demo-period" aria-label="Five-year period"></select><button id="next-year" type="button" aria-label="Next five years">›</button></div><p id="flow-year" class="subnote" aria-live="polite"></p>
+<div class="flow-grid-shell" tabindex="0" aria-label="Scrollable five-year chart"><div class="flow-grid"><div class="flow-label-column"><div id="demo-labels"></div></div><div class="flow-window"><div id="demo-flow-scroll" tabindex="0" aria-label="Five-year timeline"><svg id="demo-flow" height="301" role="img" aria-label="Illustrative colored policy ribbons. Widths do not represent project counts."></svg></div></div></div>
+</div><p class="subnote">Illustrative preview. Band widths do not encode project counts.</p></div></section>
+<section class="wrap panel" id="work-by-year"><div class="heading"><div><p class="label">WORK BY YEAR</p><h2>From work types to individual projects</h2></div><p>Choose a year. The inner ring opens a work type; the outer ring selects a project in the list.</p></div>
+<div class="annual-panel"><div id="sun-preview"></div><p class="subnote">Interactive demonstration using illustrative project entries. Sector sizes and counts do not represent the archive.</p></div></section>
+<section class="wrap panel" id="relationship-map"><div class="heading"><div><p class="label">RELATIONSHIP MAP</p><h2>A closer look at linked topics</h2></div><p>Select a topic or example to highlight its immediate connections.</p></div><figure class="net-sample"><div class="net-sample-frame" id="net-preview"></div><figcaption class="subnote" id="net-caption" aria-live="polite">Illustrative detail. Nodes and links do not represent individual records or measured relationships.</figcaption><button type="button" id="net-reset">Reset view</button></figure></section><section class="wall wrap" aria-labelledby="wall-title">
+<div class="ghost" aria-hidden="true"><p class="label">INSIDE THE ATLAS</p><h2>Projects, findings and source records</h2><div class="ghost-table"><div><b>Year</b><b>Topic</b><b>Source</b></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div>
+<div class="wall-overlay"></div>
+<div class="wall-copy"><h2 id="wall-title">End of preview</h2><p>Project records, reported outcomes and source references are not included in this preview.</p></div>
+</section></div></div>
+  <p class="atlas-research-return"><a href="/artistic-research/#other-work">Back to Other Work</a></p>
+  <p class="atlas-research-return"><strong>Reuse:</strong> This page follows Meta-Writing Ecology’s <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0 license</a>, except where otherwise noted. Please credit Meta-Writing Ecology, link to the license, and indicate any changes. Third-party material remains subject to its own terms.</p>
+  <script is:inline defer src="/assets/public-surface-case/2026-10-04/d3.v7.9.0.min.js"></script>
+  <script is:inline defer src="/assets/soil-groundwater-policy-atlas/timeline.js"></script>
+  <script is:inline defer src="/assets/soil-groundwater-policy-atlas/work-sun.js"></script>
+  <script is:inline defer src="/assets/soil-groundwater-policy-atlas/network.js"></script>
+</BaseLayout>
+
+<style>
+  :global(main.soil-groundwater-atlas-main) { padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .atlas-research-link { font-size: .85rem; margin: 0 0 .7rem; }
+  .atlas-research-return { font-size: .92rem; margin: 1.15rem 0 0; }
+</style>

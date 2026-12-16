@@ -646,6 +646,25 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Removed the redundant in-page December shortcut; Home still links directly to the Geneva note.
 - Files: revisited page template and worklog. Verified byte-for-byte equality between the template and main. Site CI and review pending.
 
+### 2026-12-14 - Time & TIME
+
+- Agent: ChatGPT. Made Claude Code an explicitly assigned implementation option and added routine Grok review under the Codex review rules.
+- Context: Questions about the advertised Claude Max 5×/20× usage and the [TIME interview](https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/). Time didn’t add up. TIME didn’t ring true.
+- Files: `AGENTS.md`, `CLAUDE.md`, and this worklog. Checked the documentation diff and exact worklog prefix. No runtime, access, or subscription settings changed.
+
+### 2026-12-16 - Add the Soil & Groundwater Policy Atlas preview
+
+- Agent: ChatGPT. Added a title link under Artistic Research → Other Work and the preview page with its own chart assets and route metadata. Home and site-wide navigation are unchanged.
+- Boundary: The charts use illustrative data only. Project records, reported outcomes and source references are excluded. The preview is not included in the sitemap.
+- Checks: 287 metadata and indexing tests passed. The worklog append and preview asset scope were checked. Local compilation completed before an environment limitation stopped Cloudflare prerendering; full Site CI remains pending.
+- Review: A private review assessed placement and presentation of an earlier preview, not this pull-request revision.
+
+### 2026-12-16 - Keep mobile atlas selections visible
+
+- Agent: ChatGPT. Updated the atlas sunburst script so selecting a work type or example below the mobile viewport scrolls the page to it. The desktop list still scrolls within its own panel. Chart data and presentation copy are unchanged.
+- Checks: JavaScript syntax and eight focused scroll cases passed. Browser layout was not part of these checks; full Site CI pending.
+- Review: [Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/232#discussion_r4945916003), sequential review of `d8e2dc8022017b1bb47525ed16cf8009db4063a7`; model family not disclosed. The review identified the missing page scroll, not a data issue.
+
 ### 2026-12-16 - Add A Field of Readings
 
 - Agent: ChatGPT. Added the air-quality preview and its Artistic Research → Other Work entry. Home is unchanged. The page is excluded from indexing and sitemaps.

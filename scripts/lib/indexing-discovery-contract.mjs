@@ -58,7 +58,8 @@ export const SITEMAP_EXCLUDED_PATHS = new Set([
   // Bounded interactive work, omitted from discovery feeds.
   "/artistic-research/a-field-of-readings/",
   // noindex,nofollow expanded adjacency view (self-canonical, not in feed)
-  "/public-surface-map/expanded/"
+  "/public-surface-map/expanded/",
+  "/artistic-research/soil-groundwater-policy-atlas/"
 ]);
 
 // Normalized path of the custom 404 / unmatched-route representation. Excluded
