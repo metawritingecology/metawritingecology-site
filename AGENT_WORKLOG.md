@@ -686,3 +686,9 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. Fixed the Site CI route-classification failure by registering the case as a dated route without a separate article footer. Updated the matching route-coverage test. Article content and page layout are unchanged.
 - Checks: 22 shared-shell tests and 32 homepage tests passed; the article body with the dated shell markers passes the footer contract. Full Site CI will rerun on the PR branch.
+
+### 2026-12-22 - Correct the Steinegger citation
+
+- Agent: ChatGPT. Replaced the LinkedIn profile with Steinegger's public Bluesky statement and aligned the wording with what the post actually discloses about the unsolicited emails. No changes to layout, cover, navigation, or other citations.
+- Checks: verified the primary post and the article's numbered endnote. GitHub Site CI and review of this revision are pending.
+- Review: [GitHub Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/235#pullrequestreview-6445438555), sequential review of `d91b69aa2e3c58966e8dbb9f6431e39d22995aa6`; model family not disclosed. The review identified the citation mismatch in that earlier revision.
