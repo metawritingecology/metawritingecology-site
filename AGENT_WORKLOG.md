@@ -681,3 +681,8 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 
 - Agent: ChatGPT. Following owner feedback, removed the source-cutoff line and inline cover from the case. Its article date, endnotes and shared layout remain unchanged. The homepage card retains the original illustration.
 - Files and checks: case body and route styles, homepage regression test, and this worklog. All 32 focused homepage tests passed. Private preview only; no publication or full CI run.
+
+### 2026-12-22 - Register the new case with shared-shell verification
+
+- Agent: ChatGPT. Fixed the Site CI route-classification failure by registering the case as a dated route without a separate article footer. Updated the matching route-coverage test. Article content and page layout are unchanged.
+- Checks: 22 shared-shell tests and 32 homepage tests passed; the article body with the dated shell markers passes the footer contract. Full Site CI will rerun on the PR branch.
