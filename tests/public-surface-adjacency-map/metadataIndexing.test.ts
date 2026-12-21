@@ -145,12 +145,12 @@ test("the JSON endpoints are extension-bearing and never enter the sitemap", () 
   }
 });
 
-test("route counts were updated mechanically: 78 indexable, 4 noindex previews", () => {
+test("route counts were updated mechanically: 79 indexable, 4 noindex previews", () => {
   const routes = getRegisteredRoutes();
   const noindex = routes.filter((route) => getRoutePolicy(route).indexing.kind === "noindex");
   assert.deepEqual(noindex.sort(), [EXPANDED_ROUTE, AUTHORITY_ROUTE, "/artistic-research/soil-groundwater-policy-atlas/", "/artistic-research/a-field-of-readings/"].sort());
-  assert.equal(routes.length - noindex.length, 78);
-  assert.equal(routes.length, 82);
+  assert.equal(routes.length - noindex.length, 79);
+  assert.equal(routes.length, 83);
   assert.equal(getRoutePolicy("/fiction/in-transit/").indexing.kind, "indexable");
   assert.equal(isSitemapEligible("/fiction/in-transit/"), true);
   assert.equal(getRoutePolicy("/fiction/one-address-four-doors/").indexing.kind, "indexable");
@@ -177,5 +177,5 @@ test("Recent dated readings are included in named rendered metadata verification
     assert.ok(namedCases[1].includes(JSON.stringify(route)), route);
     assert.equal(getRoutePolicy(route).indexing.kind, "indexable", route);
   }
-  assert.match(verifier, /indexableRoutes\.length === 78/);
+  assert.match(verifier, /indexableRoutes\.length === 79/);
 });

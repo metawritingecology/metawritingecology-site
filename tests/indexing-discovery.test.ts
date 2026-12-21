@@ -1721,7 +1721,8 @@ test("canonical parity: eligible pages use BaseLayout or the exact standalone me
   "/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/",
   "/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/",
   "/artistic-research/public-surface-case/2026-12-14-the-sign/",
-  "/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/"
+  "/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/",
+  "/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/"
   ]);
   const known = knownRouteSet();
   for (const route of known) {
@@ -1944,10 +1945,10 @@ test("classifyRobots: duplicate name/content WITHIN one meta tag fails closed (n
   );
 });
 
-test("buildExpectedRouteSet: real repo yields 78 routes, includes /about/, excludes prototype/interactive/404", () => {
+test("buildExpectedRouteSet: real repo yields 79 routes, includes /about/, excludes prototype/interactive/404", () => {
   const { expected, findings } = buildExpectedRouteSet({ pagesDir: DEFAULT_PAGES_DIR });
   assert.deepEqual(findings, [], `unexpected robots findings: ${findings.map((f) => f.message).join("; ")}`);
-  assert.equal(expected.size, 78);
+  assert.equal(expected.size, 79);
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-08-18/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-09-19/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-10-04/"));
@@ -1964,6 +1965,7 @@ test("buildExpectedRouteSet: real repo yields 78 routes, includes /about/, exclu
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-14-the-sign/"));
   assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/"));
+  assert.ok(expected.has("/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/"));
   assert.ok(expected.has("/"));
   assert.ok(!expected.has("/language-pressure-test-lab-prototype/"));
   assert.ok(!expected.has("/public-surface-map/interactive/"));
