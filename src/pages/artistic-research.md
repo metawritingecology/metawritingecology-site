@@ -73,6 +73,12 @@ It only states how the same system may be read when approached through artistic 
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. The original dated specimen is preserved as written. Later readings may appear on a separate follow-up page or as a dated addition on the original page, distinct from its text and sources.
 
+#### 22 December 2026 — Who Should Be Protected?
+
+A hard drive, a set of safeguards, and somewhere else to go.
+
+[Enter Public Surface Case — Who Should Be Protected?](/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/)
+
 #### 14 December 2026 — The Name They Marched Under
 
 A history book, an Olympic placard, and the name of an island.

@@ -670,3 +670,14 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Added the air-quality preview and its Artistic Research → Other Work entry. Home is unchanged. The page is excluded from indexing and sitemaps.
 - Files: preview route, scoped styles, public-data assets, Artistic Research entry, indexing rules and tests, and this worklog.
 - Checks: 299 focused tests passed. The payload contains public 2025 daily PM₂.₅ means and valid-hour counts for 11 stations plus cropped basemap geometry. No hourly measurements or project records are included. Local compilation reached Cloudflare prerendering but was blocked by environment permissions; full Site CI and independent PR review pending (reviewer, lineage, mode, reviewed commit and evidence not yet available).
+
+### 2026-12-22 - Prepare Who Should Be Protected? for preview
+
+- Agent: ChatGPT. Prepared the English public-surface case with the selected cover, endnotes, and the shared reading layout and date style. Added an Artistic Research entry and placed its homepage card after the Northern Championships. The draft retains two featured readings and moves The Name They Marched Under to the top of the archive without removing its entry or image. Navigation is unchanged.
+- Files: homepage entries, Artistic Research index, case route and body, cover, route metadata and corresponding focused tests and verification list.
+- Checks: 352 focused homepage, route metadata, indexing, adjacency metadata and shared-shell tests passed. Width was checked against the shared stylesheet, not measured in a browser. Local compilation reached Cloudflare prerendering, which was blocked by the environment. Full Site CI and owner approval remain pending. Nothing was published.
+
+### 2026-12-22 - Keep the new illustration on the homepage only
+
+- Agent: ChatGPT. Following owner feedback, removed the source-cutoff line and inline cover from the case. Its article date, endnotes and shared layout remain unchanged. The homepage card retains the original illustration.
+- Files and checks: case body and route styles, homepage regression test, and this worklog. All 32 focused homepage tests passed. Private preview only; no publication or full CI run.
