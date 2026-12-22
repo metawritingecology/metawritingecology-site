@@ -717,3 +717,10 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Files: homepage and reading index, new Astro route and HTML fragment, existing preview cover, route metadata, rendered metadata and shared-shell contracts, focused tests, and this worklog. The staged case would join the existing sitemap through the standard route policy upon approval; the offline preview remains noindex. No change to the global navigation, featured cards, crawler guidance files, or search configuration.
 - Checks: 354 focused tests passed. Chromium matched the previous case at all five viewport sizes (320, 390, 768, 1024, and 1440 px), with no horizontal overflow. All eleven endnotes resolve in the page. Prior Worklog bytes and earlier case files are unchanged. Full Site CI and post-deployment search discovery have not been run.
 - Pre-append inventory: remote non-dependency refs are unchanged from the last review, and the open PR queue still contains only dependency updates. No PR, push, merge, or deployment for this local review.
+
+### 2026-12-22 - Correct the featured homepage reading order
+
+- Agent: ChatGPT. Placed What Comes Next on the Syllabus? directly under the Championships poster with the existing notebook cover, followed by Who Should Be Protected? with its existing hard-drive cover. Moved the Geneva follow-up, The Syringe Changes Its Place in the Sentence, to the first archive card and kept its illustration and related links.
+- Files: homepage entry component, homepage regression tests, and this append-only worklog. Article bodies, routes, Artistic Research index, and shared styles are unchanged.
+- Checks: 55 homepage and shared-shell tests passed. The local production build compiled the entries but hit the sandbox's network-interface restriction during Cloudflare prerender; the full build remains for Site CI.
+- Pre-append inventory: the related work is merged via PRs #160, #164, #230, #231, #235, and #236. The open queue contains dependency PRs only (#194, #229, #234). No unrelated integration or deployment in this change.
