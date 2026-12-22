@@ -692,3 +692,28 @@ Validation: Focused source, indexing and shared-shell tests passed on the candid
 - Agent: ChatGPT. Replaced the LinkedIn profile with Steinegger's public Bluesky statement and aligned the wording with what the post actually discloses about the unsolicited emails. No changes to layout, cover, navigation, or other citations.
 - Checks: verified the primary post and the article's numbered endnote. GitHub Site CI and review of this revision are pending.
 - Review: [GitHub Copilot Lite](https://github.com/metawritingecology/metawritingecology-site/pull/235#pullrequestreview-6445438555), sequential review of `d91b69aa2e3c58966e8dbb9f6431e39d22995aa6`; model family not disclosed. The review identified the citation mismatch in that earlier revision.
+
+### 2026-12-22 - Prepare What Comes Next on the Syllabus? for preview
+
+- Agent: ChatGPT. Prepared a separate English Public Surface Case with the existing dark article shell, a single case date, and linked endnotes. The rooftop illustration is a separate cover asset, not part of the reading column. The previous case, shared CSS, navigation, and homepage are unchanged.
+- Files: the new dated preview route, rendered article fragment, WebP cover, and this worklog. The preview is marked noindex and remains local. No branch push, production route registration, publication, or deployment.
+- Checks: 54 existing homepage and shared-shell tests passed. Chromium compared the standalone rendering against the published previous case using its compiled site styles at 320, 390, 768, 1024, and 1440 px. Reading widths matched at all five widths without horizontal overflow; the eleven endnotes and all in-text citation targets were present.
+- Pre-append inventory: the relevant dated-case and reading-layout branches were matched to merged PRs, including #235. The open queue held only dependency PRs (#194, #229, #234), excluded from this content preview. Historical worklog bytes were preserved; rollover threshold not reached.
+- Open: owner preview and cover placement. Site CI has not been run for this local preview; the full Cloudflare dev environment did not start.
+
+### 2026-12-22 - Simplify the Syllabus preview cover
+
+- Agent: ChatGPT. Replaced the rooftop scene in the local preview with one unlettered exercise book against a dark, quiet background, following the visual scale of The Sign and The Name They Marched Under.
+- Files and checks: updated only the new WebP cover and appended this entry. Checked the 3:2 master and the 160 × 100 thumbnail. Article copy, reading width, older artwork, and the live site are untouched. Owner cover approval and Site CI remain pending.
+
+### 2026-12-22 - Use a cool palette for the Syllabus cover
+
+- Agent: ChatGPT. Following owner feedback, replaced the existing preview cover palette with dark indigo and dusty lavender-grey. The notebook composition, article, layout, and live site are unchanged.
+- Checks: verified the 1536 × 1024 cover and preserved worklog prefix. Preview only; no PR or publication.
+
+### 2026-12-22 - Synchronize the Syllabus slice for review
+
+- Agent: ChatGPT. Added the indigo notebook card at the top of the existing homepage archive without disturbing the two featured cards, and added the dated text entry to Artistic Research. Divided the article into reading sections without changing its paragraphs, date, source order, width, or typography; the cover remains outside the article.
+- Files: homepage and reading index, new Astro route and HTML fragment, existing preview cover, route metadata, rendered metadata and shared-shell contracts, focused tests, and this worklog. The staged case would join the existing sitemap through the standard route policy upon approval; the offline preview remains noindex. No change to the global navigation, featured cards, crawler guidance files, or search configuration.
+- Checks: 354 focused tests passed. Chromium matched the previous case at all five viewport sizes (320, 390, 768, 1024, and 1440 px), with no horizontal overflow. All eleven endnotes resolve in the page. Prior Worklog bytes and earlier case files are unchanged. Full Site CI and post-deployment search discovery have not been run.
+- Pre-append inventory: remote non-dependency refs are unchanged from the last review, and the open PR queue still contains only dependency updates. No PR, push, merge, or deployment for this local review.

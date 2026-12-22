@@ -49,6 +49,7 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
     '/artistic-research/public-surface-case/2026-12-14-the-sign/',
     '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
+    '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
     '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
     '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
     '/artistic-research/public-surface-case/2026-12-04/',
@@ -90,7 +91,8 @@ test('the standalone Championships poster precedes two illustrated readings and 
   assert.doesNotMatch(source, /geneva-home-note/);
   const archiveMarkup = source.slice(archive, source.indexOf('</ul>', archive));
   const archiveLinks = [...archiveMarkup.matchAll(/<a class="mwe-card-link" href="([^"]+)"/g)].map(([, href]) => href);
-  assert.deepEqual(archiveLinks.slice(0, 6), [
+  assert.deepEqual(archiveLinks.slice(0, 7), [
+    '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
     '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
     '/artistic-research/public-surface-case/2026-12-14-the-sign/',
     '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
@@ -98,8 +100,8 @@ test('the standalone Championships poster precedes two illustrated readings and 
     '/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/',
     '/artistic-research/public-surface-case/2026-12-10-where-to-look/',
   ]);
-  assert.equal(new Set(archiveLinks).size, 24);
-  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 24);
+  assert.equal(new Set(archiveLinks).size, 25);
+  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 25);
   assertReadingLinks(source);
   const first = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/)![0];
   assert.throws(() => assertReadingLinks(source + first));
@@ -122,7 +124,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-22', '2026-12-15', '2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-08-18'];
+  const dates = ['2026-12-22', '2026-12-15', '2026-12-22', '2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -132,6 +134,7 @@ test('dated readings share the homepage date convention and remain in order', ()
   const pages = [
     ...['2026-07-25', '2026-07-31', '2026-08-07'].map(d => [d, `pages/artistic-research/public-slice/${d}.astro`]),
     ...['2026-08-18', '2026-08-22', '2026-09-19', '2026-10-04', '2026-10-04-revisited'].map(d => [d.slice(0, 10), `pages/artistic-research/public-surface-case/${d}.astro`]),
+    ['2026-12-22', 'data/public-surface-case/what-comes-next-on-the-syllabus/rendered-body.en.html'],
     ['2026-12-22', 'data/public-surface-case/who-should-be-protected/rendered-body.en.html'],
     ['2026-12-14', 'data/public-surface-case/the-name-they-marched-under/rendered-body.en.html'],
     ['2026-12-14', 'data/public-surface-case/the-sign/rendered-body.en.html'],
@@ -636,4 +639,14 @@ test('Who Should Be Protected keeps its cover on the homepage and its article da
   assert.doesNotMatch(body, /Source cutoff|<figure\b|<img\b/i);
   assert.match(body, /<time datetime="2026-12-22">22 December 2026<\/time>/);
   assert.equal((body.match(/<li id="source-\d+"/g) ?? []).length, 10);
+});
+
+test('Syllabus adds a cover to the archive only and preserves the eleven endnotes', () => {
+  const body = readFileSync(new URL('../src/data/public-surface-case/what-comes-next-on-the-syllabus/rendered-body.en.html', import.meta.url), 'utf8');
+  const listing = readFileSync(new URL('../src/pages/artistic-research.md', import.meta.url), 'utf8');
+  assert.equal(source.split('/assets/public-surface-case/what-comes-next-on-the-syllabus/cover.webp').length - 1, 1);
+  assert.ok(listing.includes('/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/'));
+  assert.doesNotMatch(body, /<img\b|Source cutoff/i);
+  assert.equal((body.match(/<li id="source-\d+"/g) ?? []).length, 11);
+  for (let i=1;i<=11;i++) assert.ok(body.includes('href="#source-'+i+'"'));
 });
