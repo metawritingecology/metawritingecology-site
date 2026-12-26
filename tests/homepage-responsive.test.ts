@@ -52,7 +52,6 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
     '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
     '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
-    '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
     '/artistic-research/public-surface-case/2026-12-04/',
     '/artistic-research/public-surface-case/2026-08-18/',
     '/artistic-research/public-surface-case/2026-09-19/',
@@ -75,6 +74,8 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-11-29-makes-no-difference-to-me/',
     '/artistic-research/public-surface-case/2026-11-30/',
     '/artistic-research/public-surface-case/2026-11-30/#tamsui-register-update',
+    '/artistic-research/public-surface-case/2026-11-30/#zhongli-register-correction',
+    '/artistic-research/public-surface-case/2026-11-30/#zhongli-register-correction',
   ].sort());
 }
 
@@ -83,13 +84,15 @@ test('the standalone Championships poster precedes two illustrated readings and 
   const archive = source.indexOf('<ul id="mwe-archive"');
   const main = source.slice(start, archive);
   const featured = [...main.matchAll(/<article class="guandu-plate homecoming-plate" aria-labelledby="([^"]+)"[\s\S]*?<\/article>/g)];
-  assert.deepEqual(featured.map(([, id]) => id), ['what-comes-next-on-the-syllabus-title', 'who-should-be-protected-title']);
-  assert.match(featured[0][0], /what-comes-next-on-the-syllabus\/cover\.webp/);
-  assert.match(featured[1][0], /who-should-be-protected\/cover\.webp/);
+  assert.deepEqual(featured.map(([, id]) => id), ['the-first-year-of-several-countries-title', 'what-comes-next-on-the-syllabus-title']);
+  assert.match(featured[0][0], /the-first-year-of-several-countries\/cover\.webp/);
+  assert.match(featured[0][0], /#zhongli-register-correction/);
+  assert.match(featured[1][0], /what-comes-next-on-the-syllabus\/cover\.webp/);
   assert.doesNotMatch(source, /geneva-home-note/);
   const archiveMarkup = source.slice(archive, source.indexOf('</ul>', archive));
   const archiveLinks = [...archiveMarkup.matchAll(/<a class="mwe-card-link" href="([^"]+)"/g)].map(([, href]) => href);
-  assert.deepEqual(archiveLinks.slice(0, 7), [
+  assert.deepEqual(archiveLinks.slice(0, 8), [
+    '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
     '/artistic-research/public-surface-case/2026-10-04-revisited/#geneva-followup',
     '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
     '/artistic-research/public-surface-case/2026-12-14-the-sign/',
@@ -122,7 +125,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-22', '2026-12-22', '2026-12-15', '2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-08-18'];
+  const dates = ['2026-12-26', '2026-12-22', '2026-12-22', '2026-12-15', '2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -280,11 +283,21 @@ test('The First Year of Several Countries uses the existing entry pattern and re
   const refs = [...article.matchAll(/href="#source-(\d+)"/g)].map(match => match[1]);
   assert.equal(new Set(refs).size, 9);
   for (const id of refs) assert.ok(article.includes('id="source-' + id + '"'));
-  assert.ok(source.includes('class="mwe-card-link" href="' + route + '#tamsui-register-update"'));
+  assert.ok(source.includes('class="rent-title-link" href="' + route + '#zhongli-register-correction"'));
+  assert.ok(source.includes('href="' + route + '#tamsui-register-update">6 December update</a>'));
   assert.ok(source.includes('href="' + route + '" aria-label="Original article: The First Year of Several Countries">Original article</a>'));
   const update = article.indexOf('id="tamsui-register-update"');
   const sources = article.indexOf('id="sources"');
-  assert.ok(article.indexOf('29 November, 00:10.') < update && update < sources);
+  const correction = article.indexOf('id="zhongli-register-correction"');
+  assert.ok(article.indexOf('29 November, 00:10.') < update && update < correction && correction < sources);
+  const correctionCopy = article.slice(correction, sources);
+  assert.match(correctionCopy, /The correct entry is FloLiDa\. Li from ZhongLi\./);
+  assert.match(correctionCopy, /For the record, ZhongLi is ZhongLi\. Taoyuan is Taoyuan\./);
+  assert.doesNotMatch(correctionCopy, /[\u3400-\u9fff]/);
+  const page = readFileSync(new URL('../src/pages/artistic-research/public-surface-case/2026-11-30.astro', import.meta.url), 'utf8');
+  assert.match(page, /\.neutrality-case \.register-correction h2 \{ color: #9aac91; \}/);
+  assert.match(article.slice(sources), /ZhongLi correction: Public comments, 26 December 2026\./);
+  assert.doesNotMatch(article.slice(sources), /ZhongLi correction:.*(?:social media|SNS)/i);
   assert.match(article.slice(update, sources), /<p lang="es"><i>Figuraba como Comisaría Central del Fuerte de Santo Domingo\.<\/i><\/p>/);
   assert.ok(article.slice(sources).includes('<!-- Upon review of the evidence presented, the allegation that this entry constitutes satire was not sustained. -->'));
   assert.doesNotMatch(article.slice(sources).replace(/<!--[\s\S]*?-->/g, ''), /The precinct entry is satirical|the allegation that this entry constitutes satire/);
@@ -429,7 +442,7 @@ test('Bellwater sits before the archive and opens only the first published issue
   const index = readFileSync(new URL('../src/pages/comics/bellwater/index.astro', import.meta.url), 'utf8');
   const reader = readFileSync(new URL('../src/pages/comics/bellwater/01.astro', import.meta.url), 'utf8');
   const styles = readFileSync(new URL('../src/styles/bellwater.css', import.meta.url), 'utf8');
-  const latest = source.indexOf('aria-labelledby="who-should-be-protected-title"');
+  const latest = source.indexOf('aria-labelledby="what-comes-next-on-the-syllabus-title"');
   assert.ok(latest >= 0 && latest < source.indexOf('<BellwaterHomepageEntry />'));
   assert.ok(source.indexOf('<BellwaterHomepageEntry />') < source.indexOf('id="mwe-archive-title"'));
   assert.match(component, /class="bellwater-banner" href="\/comics\/bellwater\/"/);
@@ -516,7 +529,7 @@ test('Purpose of Payment uses the reading shelf art and keeps sources after the 
 
 test('In Transit stays between the featured readings and Bellwater, with a separate Fiction entry', () => {
   const entry = '<ShortFictionEntries placement="home" />';
-  const after = source.indexOf('aria-labelledby="who-should-be-protected-title"');
+  const after = source.indexOf('aria-labelledby="what-comes-next-on-the-syllabus-title"');
   assert.ok(after >= 0 && after < source.indexOf(entry));
   assert.ok(source.includes(entry + '\n<BellwaterHomepageEntry />'));
   const fiction = readFileSync(new URL('../src/pages/fiction.mdx', import.meta.url), 'utf8');
