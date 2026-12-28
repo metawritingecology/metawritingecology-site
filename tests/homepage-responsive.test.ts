@@ -49,7 +49,8 @@ function assertReadingLinks(markup: string) {
     '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
     '/artistic-research/public-surface-case/2026-12-14-the-sign/',
     '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
-    '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
+    '/artistic-research/public-surface-case/2026-12-27-the-second-contract/',
+    '/artistic-research/public-surface-case/2026-12-27-the-second-contract/',
     '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
     '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
     '/artistic-research/public-surface-case/2026-12-04/',
@@ -84,14 +85,15 @@ test('the standalone Championships poster precedes two illustrated readings and 
   const archive = source.indexOf('<ul id="mwe-archive"');
   const main = source.slice(start, archive);
   const featured = [...main.matchAll(/<article class="guandu-plate homecoming-plate" aria-labelledby="([^"]+)"[\s\S]*?<\/article>/g)];
-  assert.deepEqual(featured.map(([, id]) => id), ['the-first-year-of-several-countries-title', 'what-comes-next-on-the-syllabus-title']);
-  assert.match(featured[0][0], /the-first-year-of-several-countries\/cover\.webp/);
-  assert.match(featured[0][0], /#zhongli-register-correction/);
-  assert.match(featured[1][0], /what-comes-next-on-the-syllabus\/cover\.webp/);
+  assert.deepEqual(featured.map(([, id]) => id), ['the-second-contract-title', 'the-first-year-of-several-countries-title']);
+  assert.match(featured[1][0], /the-first-year-of-several-countries\/cover\.webp/);
+  assert.match(featured[1][0], /#zhongli-register-correction/);
+  assert.match(featured[0][0], /the-second-contract\/cover\.webp/);
   assert.doesNotMatch(source, /geneva-home-note/);
   const archiveMarkup = source.slice(archive, source.indexOf('</ul>', archive));
   const archiveLinks = [...archiveMarkup.matchAll(/<a class="mwe-card-link" href="([^"]+)"/g)].map(([, href]) => href);
   assert.deepEqual(archiveLinks.slice(0, 8), [
+    '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
     '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
     '/artistic-research/public-surface-case/2026-10-04-revisited/#geneva-followup',
     '/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/',
@@ -99,10 +101,9 @@ test('the standalone Championships poster precedes two illustrated readings and 
     '/artistic-research/public-surface-case/2026-12-13-the-age-of-those-who-speak/',
     '/artistic-research/public-surface-case/2026-11-28/#recount-followup-heading',
     '/artistic-research/public-surface-case/2026-12-12-purpose-of-payment/',
-    '/artistic-research/public-surface-case/2026-12-10-where-to-look/',
   ]);
-  assert.equal(new Set(archiveLinks).size, 25);
-  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 25);
+  assert.equal(new Set(archiveLinks).size, 26);
+  assert.equal((source.match(/<li class="mwe-card">/g) ?? []).length, 26);
   assertReadingLinks(source);
   const first = source.match(/<a\b[^>]*>[\s\S]*?<\/a>/)![0];
   assert.throws(() => assertReadingLinks(source + first));
@@ -125,7 +126,7 @@ test('Kaohsiung uses the same reading link at all widths and keeps its picture o
 });
 
 test('dated readings share the homepage date convention and remain in order', () => {
-  const dates = ['2026-12-26', '2026-12-22', '2026-12-22', '2026-12-15', '2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-08-18'];
+  const dates = ['2026-12-27', '2026-12-26', '2026-12-22', '2026-12-22', '2026-12-15', '2026-12-14', '2026-12-14', '2026-12-13', '2026-12-12', '2026-12-12', '2026-12-10', '2026-12-05', '2026-12-04', '2026-12-04', '2026-12-04', '2026-12-02', '2026-12-02', '2026-11-29', '2026-11-27', '2026-11-26', '2026-11-26', '2026-11-23', '2026-11-22', '2026-11-21', '2026-11-18', '2026-11-15', '2026-10-18', '2026-08-18'];
   const times = [...source.matchAll(/<time (?:class="mwe-date" )?datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert.deepEqual(times.map(m => m[1]), dates);
   const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -136,6 +137,7 @@ test('dated readings share the homepage date convention and remain in order', ()
     ...['2026-07-25', '2026-07-31', '2026-08-07'].map(d => [d, `pages/artistic-research/public-slice/${d}.astro`]),
     ...['2026-08-18', '2026-08-22', '2026-09-19', '2026-10-04', '2026-10-04-revisited'].map(d => [d.slice(0, 10), `pages/artistic-research/public-surface-case/${d}.astro`]),
     ['2026-12-22', 'data/public-surface-case/what-comes-next-on-the-syllabus/rendered-body.en.html'],
+    ['2026-12-27', 'data/public-surface-case/the-second-contract/rendered-body.en.html'],
     ['2026-12-22', 'data/public-surface-case/who-should-be-protected/rendered-body.en.html'],
     ['2026-12-14', 'data/public-surface-case/the-name-they-marched-under/rendered-body.en.html'],
     ['2026-12-14', 'data/public-surface-case/the-sign/rendered-body.en.html'],
@@ -442,7 +444,7 @@ test('Bellwater sits before the archive and opens only the first published issue
   const index = readFileSync(new URL('../src/pages/comics/bellwater/index.astro', import.meta.url), 'utf8');
   const reader = readFileSync(new URL('../src/pages/comics/bellwater/01.astro', import.meta.url), 'utf8');
   const styles = readFileSync(new URL('../src/styles/bellwater.css', import.meta.url), 'utf8');
-  const latest = source.indexOf('aria-labelledby="what-comes-next-on-the-syllabus-title"');
+  const latest = source.indexOf('aria-labelledby="the-first-year-of-several-countries-title"');
   assert.ok(latest >= 0 && latest < source.indexOf('<BellwaterHomepageEntry />'));
   assert.ok(source.indexOf('<BellwaterHomepageEntry />') < source.indexOf('id="mwe-archive-title"'));
   assert.match(component, /class="bellwater-banner" href="\/comics\/bellwater\/"/);
@@ -529,7 +531,7 @@ test('Purpose of Payment uses the reading shelf art and keeps sources after the 
 
 test('In Transit stays between the featured readings and Bellwater, with a separate Fiction entry', () => {
   const entry = '<ShortFictionEntries placement="home" />';
-  const after = source.indexOf('aria-labelledby="what-comes-next-on-the-syllabus-title"');
+  const after = source.indexOf('aria-labelledby="the-first-year-of-several-countries-title"');
   assert.ok(after >= 0 && after < source.indexOf(entry));
   assert.ok(source.includes(entry + '\n<BellwaterHomepageEntry />'));
   const fiction = readFileSync(new URL('../src/pages/fiction.mdx', import.meta.url), 'utf8');
@@ -660,4 +662,15 @@ test('Syllabus uses the notebook cover only on the homepage and preserves the el
   assert.doesNotMatch(body, /<img\b|Source cutoff/i);
   assert.equal((body.match(/<li id="source-\d+"/g) ?? []).length, 11);
   for (let i=1;i<=11;i++) assert.ok(body.includes('href="#source-'+i+'"'));
+});
+
+test('The Second Contract uses its approved cover outside the article and nine linked endnotes', () => {
+  const body=readFileSync(new URL('../src/data/public-surface-case/the-second-contract/rendered-body.en.html',import.meta.url),'utf8');
+  const listing=readFileSync(new URL('../src/pages/artistic-research.md',import.meta.url),'utf8');
+  assert.equal(source.split('/assets/public-surface-case/the-second-contract/cover.webp').length-1,1);
+  assert.ok(listing.indexOf('27 December 2026 — The Second Contract') < listing.indexOf('22 December 2026 — What Comes Next on the Syllabus?'));
+  assert.ok(listing.includes('/artistic-research/public-surface-case/2026-12-27-the-second-contract/'));
+  assert.doesNotMatch(body, /<img\b|Source cutoff/i);
+  assert.equal((body.match(/<li id="source-\d+"/g) ?? []).length,9);
+  for(let i=1;i<=9;i++) assert.ok(body.includes('href="#source-'+i+'"'));
 });
