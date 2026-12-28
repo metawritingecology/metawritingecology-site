@@ -73,6 +73,12 @@ It only states how the same system may be read when approached through artistic 
 
 A Public Surface Case reads an external public-discourse field as a bounded, dated, verify-only specimen. Its material is external observation, not repository evidence. The original dated specimen is preserved as written. Later readings may appear on a separate follow-up page or as a dated addition on the original page, distinct from its text and sources.
 
+#### 27 December 2026 — The Second Contract
+
+The work waiting on the other side of a border.
+
+[Enter Public Surface Case — The Second Contract](/artistic-research/public-surface-case/2026-12-27-the-second-contract/)
+
 #### 22 December 2026 — What Comes Next on the Syllabus?
 
 What Taiwan’s public keeps having to learn.
