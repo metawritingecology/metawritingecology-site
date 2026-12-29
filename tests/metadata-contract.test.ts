@@ -84,6 +84,7 @@ const CASE_ROUTES = [
   "/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/",
   "/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/",
   "/artistic-research/public-surface-case/2026-12-27-the-second-contract/",
+  "/artistic-research/public-surface-case/2026-12-29-who-signs-who-answers/",
   "/artistic-research/public-surface-case/the-first-northern-championships/",
   "/northern-championships-registration/"
 ];
@@ -109,8 +110,8 @@ test("approved production origin equals Package C PRODUCTION_ORIGIN", () => {
 
 // --- 1 / 3: registration count and cardinality -----------------------------
 
-test("registry has exactly 81 indexable routes and 4 interactive noindex routes", () => {
-  assert.equal(indexableRegistered.length, 81);
+test("registry has exactly 82 indexable routes and 4 interactive noindex routes", () => {
+  assert.equal(indexableRegistered.length, 82);
   for (const route of NOINDEX_PREVIEWS) {
     const policy = getRoutePolicy(route);
     assert.ok(policy, route);
@@ -121,7 +122,7 @@ test("registry has exactly 81 indexable routes and 4 interactive noindex routes"
     assert.equal(policy.structuredData.type, "WebPage", route);
     assert.equal(policy.language, "en", route);
   }
-  assert.equal(registeredRoutes.length, 85);
+  assert.equal(registeredRoutes.length, 86);
   // Each noindex preview is registered exactly once.
   for (const route of NOINDEX_PREVIEWS) {
     assert.equal(registeredRoutes.filter((r) => r === route).length, 1, route);

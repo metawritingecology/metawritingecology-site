@@ -243,6 +243,7 @@ export const ROUTE_METADATA_REGISTRY: Readonly<Record<string, RouteMetadataPolic
   "/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/": casePage(),
   "/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/": casePage(),
   "/artistic-research/public-surface-case/2026-12-27-the-second-contract/": casePage(),
+  "/artistic-research/public-surface-case/2026-12-29-who-signs-who-answers/": casePage(),
   "/artistic-research/public-surface-case/2026-12-14-the-sign/": casePage(),
   "/artistic-research/public-surface-case/2026-12-14-the-name-they-marched-under/": casePage(),
   "/artistic-research/public-surface-case/the-first-northern-championships/": casePage(),
