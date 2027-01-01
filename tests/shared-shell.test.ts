@@ -41,7 +41,8 @@ test('shell route coverage is the approved dated routes and two preserved except
   '/artistic-research/public-surface-case/2026-12-22-who-should-be-protected/',
   '/artistic-research/public-surface-case/2026-12-22-what-comes-next-on-the-syllabus/',
   '/artistic-research/public-surface-case/2026-12-27-the-second-contract/',
-  '/artistic-research/public-surface-case/2026-12-29-who-signs-who-answers/'
+  '/artistic-research/public-surface-case/2026-12-29-who-signs-who-answers/',
+  '/artistic-research/public-surface-case/2027-01-01-a-place-still-reserved/'
  ]);
  assert.deepEqual(SHELL_EXCEPTIONS,['/language-pressure-test-lab-prototype/','/404/']);
 });
